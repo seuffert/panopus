@@ -1,5 +1,7 @@
 package org.seuffert.panopus;
 
+import org.seuffert.panopus.internal.OpusLib;
+
 /**
  * Top-level Opus library utilities.
  *

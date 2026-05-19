@@ -1,5 +1,7 @@
 package org.seuffert.panopus;
 
+import org.seuffert.panopus.internal.OpusLib;
+
 public enum OpusApplication {
 
     VOIP(OpusLib.OPUS_APPLICATION_VOIP()),

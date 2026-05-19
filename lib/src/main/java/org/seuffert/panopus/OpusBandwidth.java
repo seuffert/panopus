@@ -1,5 +1,7 @@
 package org.seuffert.panopus;
 
+import org.seuffert.panopus.internal.OpusLib;
+
 /** Type-safe representation of the Opus bandwidth modes. */
 public enum OpusBandwidth {
 

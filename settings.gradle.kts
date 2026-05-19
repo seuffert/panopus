@@ -5,3 +5,4 @@ plugins {
 
 rootProject.name = "panopus"
 include("lib")
+project(":lib").name = "panopus"

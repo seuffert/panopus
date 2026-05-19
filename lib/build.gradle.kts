@@ -3,6 +3,9 @@ plugins {
     `java-library`
 }
 
+group = providers.gradleProperty("group").get()
+version = providers.gradleProperty("version").get()
+
 repositories {
     // Use Maven Central for resolving dependencies.
     mavenCentral()

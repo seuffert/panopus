@@ -17,11 +17,6 @@ repositories {
 }
 
 dependencies {
-    // This dependency is exported to consumers, that is to say found on their compile classpath.
-    api(libs.commons.math3)
-
-    // This dependency is used internally, and not exposed to consumers on their own compile classpath.
-    implementation(libs.guava)
 }
 
 testing {
@@ -46,11 +41,4 @@ java {
     toolchain {
         languageVersion = JavaLanguageVersion.of(25)
     }
-}
-
-tasks.register<JavaExec>("runPanopusTest") {
-    classpath = sourceSets["main"].runtimeClasspath
-    mainClass = "org.seuffert.PanopusTest"
-    jvmArgs("--enable-native-access=ALL-UNNAMED")
-    // systemProperty("java.library.path", "/usr/lib/x86_64-linux-gnu")
 }

@@ -25,7 +25,8 @@ public enum OpusBandwidth {
 
     public static OpusBandwidth fromValue(int value) {
         for (OpusBandwidth b : values()) {
-            if (b.value == value) return b;
+            if (b.value == value)
+                return b;
         }
         throw new OpusException("Unknown bandwidth value: " + value, value);
     }

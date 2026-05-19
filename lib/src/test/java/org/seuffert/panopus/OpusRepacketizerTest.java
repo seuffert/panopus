@@ -1,23 +1,24 @@
 package org.seuffert.panopus;
 
-import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
-import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.Test;
 
 /**
  * Tests for the Opus repacketizer.
  *
  * In WebRTC / SFU deployments the repacketizer is used to:
- *  - Aggregate multiple 20 ms frames into a single larger packet (lower
- *    header overhead on good-quality links).
- *  - Split a received 60 ms packet back into individual 20 ms frames for
- *    per-frame jitter-buffer processing or re-forwarding.
+ * - Aggregate multiple 20 ms frames into a single larger packet (lower
+ * header overhead on good-quality links).
+ * - Split a received 60 ms packet back into individual 20 ms frames for
+ * per-frame jitter-buffer processing or re-forwarding.
  */
 class OpusRepacketizerTest {
 
     private static final int SAMPLE_RATE = 48_000;
-    private static final int CHANNELS    = 2;
-    private static final int FRAME_SIZE  = 960; // 20 ms at 48 kHz
+    private static final int CHANNELS = 2;
+    private static final int FRAME_SIZE = 960; // 20 ms at 48 kHz
 
     // -------------------------------------------------------------------------
     // Helpers
@@ -52,7 +53,7 @@ class OpusRepacketizerTest {
     @Test
     void catThreeFramesCountsCorrectly() {
         try (var enc = new OpusEncoder(SAMPLE_RATE, CHANNELS, OpusApplication.AUDIO);
-             var rp  = new OpusRepacketizer()) {
+                var rp = new OpusRepacketizer()) {
 
             rp.cat(encodeFrame(enc));
             rp.cat(encodeFrame(enc));
@@ -65,8 +66,8 @@ class OpusRepacketizerTest {
     @Test
     void mergedPacketCanBeDecoded() {
         try (var enc = new OpusEncoder(SAMPLE_RATE, CHANNELS, OpusApplication.AUDIO);
-             var rp  = new OpusRepacketizer();
-             var dec = new OpusDecoder(SAMPLE_RATE, CHANNELS)) {
+                var rp = new OpusRepacketizer();
+                var dec = new OpusDecoder(SAMPLE_RATE, CHANNELS)) {
 
             rp.cat(encodeFrame(enc));
             rp.cat(encodeFrame(enc));
@@ -83,7 +84,7 @@ class OpusRepacketizerTest {
     @Test
     void mergedPacketReportsThreeFrames() {
         try (var enc = new OpusEncoder(SAMPLE_RATE, CHANNELS, OpusApplication.AUDIO);
-             var rp  = new OpusRepacketizer()) {
+                var rp = new OpusRepacketizer()) {
 
             rp.cat(encodeFrame(enc));
             rp.cat(encodeFrame(enc));
@@ -97,7 +98,7 @@ class OpusRepacketizerTest {
     @Test
     void outResetsFrameCount() {
         try (var enc = new OpusEncoder(SAMPLE_RATE, CHANNELS, OpusApplication.AUDIO);
-             var rp  = new OpusRepacketizer()) {
+                var rp = new OpusRepacketizer()) {
 
             rp.cat(encodeFrame(enc));
             rp.cat(encodeFrame(enc));
@@ -115,8 +116,8 @@ class OpusRepacketizerTest {
     @Test
     void splitMergedPacketIntoThreeFrames() {
         try (var enc = new OpusEncoder(SAMPLE_RATE, CHANNELS, OpusApplication.AUDIO);
-             var rp  = new OpusRepacketizer();
-             var dec = new OpusDecoder(SAMPLE_RATE, CHANNELS)) {
+                var rp = new OpusRepacketizer();
+                var dec = new OpusDecoder(SAMPLE_RATE, CHANNELS)) {
 
             rp.cat(encodeFrame(enc));
             rp.cat(encodeFrame(enc));
@@ -127,7 +128,7 @@ class OpusRepacketizerTest {
             byte[] f1 = rp.outRange(1, 2);
             byte[] f2 = rp.outRange(2, 3);
 
-            for (byte[] frame : new byte[][]{f0, f1, f2}) {
+            for (byte[] frame : new byte[][] { f0, f1, f2 }) {
                 assertEquals(1, OpusPacket.getNbFrames(frame));
                 assertEquals(FRAME_SIZE, OpusPacket.getNbSamples(frame, SAMPLE_RATE));
 
@@ -140,7 +141,7 @@ class OpusRepacketizerTest {
     @Test
     void repacketizerCanBeReusedAfterOut() {
         try (var enc = new OpusEncoder(SAMPLE_RATE, CHANNELS, OpusApplication.AUDIO);
-             var rp  = new OpusRepacketizer()) {
+                var rp = new OpusRepacketizer()) {
 
             // First batch
             rp.cat(encodeFrame(enc));

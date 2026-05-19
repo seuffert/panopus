@@ -1,42 +1,48 @@
 package org.seuffert.panopus;
 
-import org.seuffert.panopus.internal.OpusLib;
 import java.lang.foreign.Arena;
 import java.lang.foreign.MemorySegment;
 import java.lang.foreign.ValueLayout;
 import java.util.Objects;
 
+import org.seuffert.panopus.internal.OpusLib;
+
 /**
  * High-level wrapper for an Opus decoder.
  *
- * <p>Typical usage:
+ * <p>
+ * Typical usage:
+ * 
  * <pre>{@code
  * try (OpusDecoder dec = new OpusDecoder(48000, 2)) {
  *     short[] pcm = dec.decode(packet, 960);
  * }
  * }</pre>
  *
- * <p>When a packet is lost, call {@link #decodePLC} instead of {@link #decode} to
- * generate concealment audio. The maximum safe frame size is 5760 samples (120 ms at 48 kHz).
+ * <p>
+ * When a packet is lost, call {@link #decodePLC} instead of {@link #decode} to
+ * generate concealment audio. The maximum safe frame size is 5760 samples (120
+ * ms at 48 kHz).
  */
 public final class OpusDecoder implements AutoCloseable {
 
-    private static final OpusLib.opus_decoder_ctl SET_INT_CTL =
-            OpusLib.opus_decoder_ctl.makeInvoker(OpusLib.C_INT);
-    private static final OpusLib.opus_decoder_ctl GET_INT_CTL =
-            OpusLib.opus_decoder_ctl.makeInvoker(OpusLib.C_POINTER);
-    private static final OpusLib.opus_decoder_ctl RESET_CTL =
-            OpusLib.opus_decoder_ctl.makeInvoker();
+    private static final OpusLib.opus_decoder_ctl SET_INT_CTL = OpusLib.opus_decoder_ctl.makeInvoker(OpusLib.C_INT);
+    private static final OpusLib.opus_decoder_ctl GET_INT_CTL = OpusLib.opus_decoder_ctl.makeInvoker(OpusLib.C_POINTER);
+    private static final OpusLib.opus_decoder_ctl RESET_CTL = OpusLib.opus_decoder_ctl.makeInvoker();
 
     private final MemorySegment decoder;
     private final int channels;
-    /** Per-channel soft-clip state; lazily initialised when {@link #softClip} is first called. */
+    /**
+     * Per-channel soft-clip state; lazily initialised when {@link #softClip} is
+     * first called.
+     */
     private float[] softclipMem;
 
     /**
      * Creates a new decoder.
      *
-     * @param sampleRate output sampling rate in Hz (8000, 12000, 16000, 24000, or 48000)
+     * @param sampleRate output sampling rate in Hz (8000, 12000, 16000, 24000, or
+     *                   48000)
      * @param channels   number of channels (1 = mono, 2 = stereo)
      * @throws OpusException if libopus rejects the parameters
      */
@@ -62,7 +68,8 @@ public final class OpusDecoder implements AutoCloseable {
      * @param data         encoded Opus packet
      * @param maxFrameSize maximum number of samples per channel to decode;
      *                     use {@link #getNbSamples} for an exact value
-     * @return interleaved signed 16-bit PCM ({@code samplesDecoded * channels} elements)
+     * @return interleaved signed 16-bit PCM ({@code samplesDecoded * channels}
+     *         elements)
      * @throws OpusException        if decoding fails
      * @throws NullPointerException if {@code data} is null
      */
@@ -76,7 +83,7 @@ public final class OpusDecoder implements AutoCloseable {
                 throw new OpusException(Opus.strerror(samples), samples);
             }
             return pcm.asSlice(0, (long) samples * channels * Short.BYTES)
-                      .toArray(ValueLayout.JAVA_SHORT);
+                    .toArray(ValueLayout.JAVA_SHORT);
         }
     }
 
@@ -97,7 +104,7 @@ public final class OpusDecoder implements AutoCloseable {
                 throw new OpusException(Opus.strerror(samples), samples);
             }
             return pcm.asSlice(0, (long) samples * channels * Short.BYTES)
-                      .toArray(ValueLayout.JAVA_SHORT);
+                    .toArray(ValueLayout.JAVA_SHORT);
         }
     }
 
@@ -107,7 +114,8 @@ public final class OpusDecoder implements AutoCloseable {
      *
      * @param data         encoded Opus packet
      * @param maxFrameSize maximum number of samples per channel to decode
-     * @return interleaved float PCM samples in [-1.0, 1.0] ({@code samplesDecoded * channels} elements)
+     * @return interleaved float PCM samples in [-1.0, 1.0]
+     *         ({@code samplesDecoded * channels} elements)
      * @throws OpusException        if decoding fails
      * @throws NullPointerException if {@code data} is null
      */
@@ -121,12 +129,13 @@ public final class OpusDecoder implements AutoCloseable {
                 throw new OpusException(Opus.strerror(samples), samples);
             }
             return pcm.asSlice(0, (long) samples * channels * Float.BYTES)
-                      .toArray(ValueLayout.JAVA_FLOAT);
+                    .toArray(ValueLayout.JAVA_FLOAT);
         }
     }
 
     /**
-     * PLC variant of {@link #decodeFloat}: generates concealment audio for a lost packet.
+     * PLC variant of {@link #decodeFloat}: generates concealment audio for a lost
+     * packet.
      *
      * @param frameSize expected frame size in samples per channel
      * @return concealed float PCM samples
@@ -141,7 +150,7 @@ public final class OpusDecoder implements AutoCloseable {
                 throw new OpusException(Opus.strerror(samples), samples);
             }
             return pcm.asSlice(0, (long) samples * channels * Float.BYTES)
-                      .toArray(ValueLayout.JAVA_FLOAT);
+                    .toArray(ValueLayout.JAVA_FLOAT);
         }
     }
 
@@ -149,7 +158,8 @@ public final class OpusDecoder implements AutoCloseable {
      * Decodes FEC data embedded in {@code nextPacket} to reconstruct a previously
      * lost packet as 16-bit PCM.
      *
-     * <p>Call this <em>after</em> {@link #decodePLC} for the lost frame slot, once the
+     * <p>
+     * Call this <em>after</em> {@link #decodePLC} for the lost frame slot, once the
      * following packet arrives, to improve audio quality for the lost period. FEC
      * data is only present when the encoder had in-band FEC enabled
      * ({@link OpusEncoder#setInbandFec}) and the packet actually carries redundancy
@@ -167,12 +177,13 @@ public final class OpusDecoder implements AutoCloseable {
         try (Arena arena = Arena.ofConfined()) {
             MemorySegment pcm = arena.allocate((long) frameSize * channels * Short.BYTES);
             int samples = OpusLib.opus_decode(
-                    decoder, arena.allocateFrom(ValueLayout.JAVA_BYTE, nextPacket), nextPacket.length, pcm, frameSize, 1);
+                    decoder, arena.allocateFrom(ValueLayout.JAVA_BYTE, nextPacket), nextPacket.length, pcm, frameSize,
+                    1);
             if (samples < 0) {
                 throw new OpusException(Opus.strerror(samples), samples);
             }
             return pcm.asSlice(0, (long) samples * channels * Short.BYTES)
-                      .toArray(ValueLayout.JAVA_SHORT);
+                    .toArray(ValueLayout.JAVA_SHORT);
         }
     }
 
@@ -191,12 +202,13 @@ public final class OpusDecoder implements AutoCloseable {
         try (Arena arena = Arena.ofConfined()) {
             MemorySegment pcm = arena.allocate((long) frameSize * channels * Float.BYTES);
             int samples = OpusLib.opus_decode_float(
-                    decoder, arena.allocateFrom(ValueLayout.JAVA_BYTE, nextPacket), nextPacket.length, pcm, frameSize, 1);
+                    decoder, arena.allocateFrom(ValueLayout.JAVA_BYTE, nextPacket), nextPacket.length, pcm, frameSize,
+                    1);
             if (samples < 0) {
                 throw new OpusException(Opus.strerror(samples), samples);
             }
             return pcm.asSlice(0, (long) samples * channels * Float.BYTES)
-                      .toArray(ValueLayout.JAVA_FLOAT);
+                    .toArray(ValueLayout.JAVA_FLOAT);
         }
     }
 
@@ -237,7 +249,9 @@ public final class OpusDecoder implements AutoCloseable {
         return OpusBandwidth.fromValue(getInt(OpusLib.OPUS_GET_BANDWIDTH_REQUEST()));
     }
 
-    /** Returns the final range of the entropy coder — useful for bit-exact testing. */
+    /**
+     * Returns the final range of the entropy coder — useful for bit-exact testing.
+     */
     public long getFinalRange() {
         return Integer.toUnsignedLong(getInt(OpusLib.OPUS_GET_FINAL_RANGE_REQUEST()));
     }
@@ -252,7 +266,10 @@ public final class OpusDecoder implements AutoCloseable {
         return getInt(OpusLib.OPUS_GET_SAMPLE_RATE_REQUEST());
     }
 
-    /** Returns the number of channels this decoder was created with (1 = mono, 2 = stereo). */
+    /**
+     * Returns the number of channels this decoder was created with (1 = mono, 2 =
+     * stereo).
+     */
     public int getChannels() {
         return channels;
     }
@@ -301,20 +318,29 @@ public final class OpusDecoder implements AutoCloseable {
     // -------------------------------------------------------------------------
 
     /**
-     * Applies soft-clipping to bring a float PCM frame within the [-1.0, 1.0] range.
-     * If every sample is already within range nothing is done; values outside the range
-     * are smoothly limited using a cubic soft-clipper rather than hard-clipped, avoiding
+     * Applies soft-clipping to bring a float PCM frame within the [-1.0, 1.0]
+     * range.
+     * If every sample is already within range nothing is done; values outside the
+     * range
+     * are smoothly limited using a cubic soft-clipper rather than hard-clipped,
+     * avoiding
      * the spectral artefacts of hard clipping.
      *
-     * <p>This is typically applied after {@link #decodeFloat} or {@link #decodeFloatPLC}
-     * when the decoder's gain has been set above unity ({@link #setGain}) or the source
-     * material is close to 0 dBFS. The clipper maintains per-channel state across calls
+     * <p>
+     * This is typically applied after {@link #decodeFloat} or
+     * {@link #decodeFloatPLC}
+     * when the decoder's gain has been set above unity ({@link #setGain}) or the
+     * source
+     * material is close to 0 dBFS. The clipper maintains per-channel state across
+     * calls
      * so that transitions at frame boundaries remain smooth:
+     * 
      * <pre>{@code
      * float[] pcm = dec.softClip(dec.decodeFloat(packet, frameSize), frameSize);
      * }</pre>
      *
-     * @param pcm       interleaved float PCM to clip ({@code frameSize * channels} elements);
+     * @param pcm       interleaved float PCM to clip ({@code frameSize * channels}
+     *                  elements);
      *                  modified in-place
      * @param frameSize number of samples per channel
      * @return the same {@code pcm} array, now soft-clipped

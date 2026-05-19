@@ -1,15 +1,18 @@
 package org.seuffert.panopus;
 
-import org.seuffert.panopus.internal.OpusLib;
 import java.lang.foreign.Arena;
 import java.lang.foreign.MemorySegment;
 import java.lang.foreign.ValueLayout;
 import java.util.Objects;
 
+import org.seuffert.panopus.internal.OpusLib;
+
 /**
  * High-level wrapper for an Opus encoder.
  *
- * <p>Typical usage:
+ * <p>
+ * Typical usage:
+ * 
  * <pre>{@code
  * try (OpusEncoder enc = new OpusEncoder(48000, 2, OpusApplication.AUDIO)) {
  *     enc.setBitrate(128_000);
@@ -17,7 +20,8 @@ import java.util.Objects;
  * }
  * }</pre>
  *
- * <p>Frame size must be one of: 120, 240, 480, 960, 1920, 2880 samples (at 48 kHz:
+ * <p>
+ * Frame size must be one of: 120, 240, 480, 960, 1920, 2880 samples (at 48 kHz:
  * 2.5 / 5 / 10 / 20 / 40 / 60 ms). The {@code pcm} array must have
  * {@code frameSize * channels} elements.
  */
@@ -29,16 +33,16 @@ public final class OpusEncoder implements AutoCloseable {
     /** Pass to {@link #setBitrate} to target the maximum possible bitrate. */
     public static final int BITRATE_MAX = OpusLib.OPUS_BITRATE_MAX();
 
-    /** Pass to {@link #setBitrate} to let the encoder choose the bitrate automatically. */
+    /**
+     * Pass to {@link #setBitrate} to let the encoder choose the bitrate
+     * automatically.
+     */
     public static final int BITRATE_AUTO = OpusLib.OPUS_AUTO();
 
     // Reusable CTL invokers — one for set (int arg) and one for get (pointer arg).
-    private static final OpusLib.opus_encoder_ctl SET_INT_CTL =
-            OpusLib.opus_encoder_ctl.makeInvoker(OpusLib.C_INT);
-    private static final OpusLib.opus_encoder_ctl GET_INT_CTL =
-            OpusLib.opus_encoder_ctl.makeInvoker(OpusLib.C_POINTER);
-    private static final OpusLib.opus_encoder_ctl RESET_CTL =
-            OpusLib.opus_encoder_ctl.makeInvoker();
+    private static final OpusLib.opus_encoder_ctl SET_INT_CTL = OpusLib.opus_encoder_ctl.makeInvoker(OpusLib.C_INT);
+    private static final OpusLib.opus_encoder_ctl GET_INT_CTL = OpusLib.opus_encoder_ctl.makeInvoker(OpusLib.C_POINTER);
+    private static final OpusLib.opus_encoder_ctl RESET_CTL = OpusLib.opus_encoder_ctl.makeInvoker();
 
     private final int channels;
     private final MemorySegment encoder;
@@ -68,7 +72,8 @@ public final class OpusEncoder implements AutoCloseable {
     /**
      * Encodes a frame of PCM audio.
      *
-     * @param pcm       interleaved signed 16-bit PCM samples ({@code frameSize * channels} elements)
+     * @param pcm       interleaved signed 16-bit PCM samples
+     *                  ({@code frameSize * channels} elements)
      * @param frameSize number of samples per channel
      * @return encoded Opus packet
      * @throws OpusException        if encoding fails
@@ -91,7 +96,8 @@ public final class OpusEncoder implements AutoCloseable {
      * Encodes a frame of floating-point PCM audio.
      * Convenient when the source is Web Audio API or any float pipeline.
      *
-     * @param pcm       interleaved float PCM samples in [-1.0, 1.0] ({@code frameSize * channels} elements)
+     * @param pcm       interleaved float PCM samples in [-1.0, 1.0]
+     *                  ({@code frameSize * channels} elements)
      * @param frameSize number of samples per channel
      * @return encoded Opus packet
      * @throws OpusException        if encoding fails
@@ -124,7 +130,8 @@ public final class OpusEncoder implements AutoCloseable {
     }
 
     /**
-     * Sets the signal type hint, allowing the encoder to optimise for voice or music.
+     * Sets the signal type hint, allowing the encoder to optimise for voice or
+     * music.
      * Use {@link OpusSignal#AUTO} to let the encoder decide.
      */
     public void setSignal(OpusSignal signal) {
@@ -185,7 +192,8 @@ public final class OpusEncoder implements AutoCloseable {
     /**
      * Enables in-band forward error correction (FEC).
      * When enabled, the encoder embeds redundant data so the decoder can
-     * recover a lost packet from the next one. Pair with {@link #setPacketLossPerc}.
+     * recover a lost packet from the next one. Pair with
+     * {@link #setPacketLossPerc}.
      */
     public void setInbandFec(boolean enable) {
         setInt(OpusLib.OPUS_SET_INBAND_FEC_REQUEST(), enable ? 1 : 0);
@@ -226,7 +234,8 @@ public final class OpusEncoder implements AutoCloseable {
     }
 
     /**
-     * Enables constrained VBR — the bitrate never exceeds the target set by {@link #setBitrate}.
+     * Enables constrained VBR — the bitrate never exceeds the target set by
+     * {@link #setBitrate}.
      * Useful when a strict bandwidth budget must be honoured.
      */
     public void setVbrConstraint(boolean enable) {
@@ -272,7 +281,8 @@ public final class OpusEncoder implements AutoCloseable {
 
     /**
      * Forces the number of output channels.
-     * Use 1 for mono downmix, 2 for stereo, or {@code OpusLib.OPUS_AUTO()} to follow the input.
+     * Use 1 for mono downmix, 2 for stereo, or {@code OpusLib.OPUS_AUTO()} to
+     * follow the input.
      */
     public void setForceChannels(int channels) {
         setInt(OpusLib.OPUS_SET_FORCE_CHANNELS_REQUEST(), channels);
@@ -306,7 +316,10 @@ public final class OpusEncoder implements AutoCloseable {
         return getInt(OpusLib.OPUS_GET_PHASE_INVERSION_DISABLED_REQUEST()) != 0;
     }
 
-    /** Disables prediction, making every frame independently decodable (reduces compression). */
+    /**
+     * Disables prediction, making every frame independently decodable (reduces
+     * compression).
+     */
     public void setPredictionDisabled(boolean disabled) {
         setInt(OpusLib.OPUS_SET_PREDICTION_DISABLED_REQUEST(), disabled ? 1 : 0);
     }
@@ -329,12 +342,17 @@ public final class OpusEncoder implements AutoCloseable {
         return getInt(OpusLib.OPUS_GET_SAMPLE_RATE_REQUEST());
     }
 
-    /** Returns the number of channels this encoder was created with (1 = mono, 2 = stereo). */
+    /**
+     * Returns the number of channels this encoder was created with (1 = mono, 2 =
+     * stereo).
+     */
     public int getChannels() {
         return channels;
     }
 
-    /** Returns the final range of the entropy coder — useful for bit-exact testing. */
+    /**
+     * Returns the final range of the entropy coder — useful for bit-exact testing.
+     */
     public long getFinalRange() {
         return Integer.toUnsignedLong(getInt(OpusLib.OPUS_GET_FINAL_RANGE_REQUEST()));
     }

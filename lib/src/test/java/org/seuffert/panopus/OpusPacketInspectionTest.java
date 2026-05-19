@@ -1,9 +1,11 @@
 package org.seuffert.panopus;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 class OpusPacketInspectionTest {
 
@@ -17,9 +19,9 @@ class OpusPacketInspectionTest {
     @BeforeAll
     static void encodePackets() {
         try (var stereoEnc = new OpusEncoder(SAMPLE_RATE, 2, OpusApplication.AUDIO);
-             var monoEnc  = new OpusEncoder(SAMPLE_RATE, 1, OpusApplication.VOIP)) {
+                var monoEnc = new OpusEncoder(SAMPLE_RATE, 1, OpusApplication.VOIP)) {
             stereoPacket = stereoEnc.encode(new short[FRAME_SIZE * 2], FRAME_SIZE);
-            monoPacket   = monoEnc.encode(new short[FRAME_SIZE], FRAME_SIZE);
+            monoPacket = monoEnc.encode(new short[FRAME_SIZE], FRAME_SIZE);
         }
     }
 

@@ -20,7 +20,8 @@ public enum OpusApplication {
 
     public static OpusApplication fromValue(int value) {
         for (OpusApplication a : values()) {
-            if (a.value == value) return a;
+            if (a.value == value)
+                return a;
         }
         throw new OpusException("Unknown application value: " + value, value);
     }

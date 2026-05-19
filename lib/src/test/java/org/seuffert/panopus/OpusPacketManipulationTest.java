@@ -1,9 +1,11 @@
 package org.seuffert.panopus;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Tests for OpusPacket static utilities beyond basic inspection.
@@ -14,8 +16,8 @@ import static org.junit.jupiter.api.Assertions.*;
 class OpusPacketManipulationTest {
 
     private static final int SAMPLE_RATE = 48_000;
-    private static final int CHANNELS    = 2;
-    private static final int FRAME_SIZE  = 960;
+    private static final int CHANNELS = 2;
+    private static final int FRAME_SIZE = 960;
 
     private static byte[] packet;
 
@@ -27,7 +29,7 @@ class OpusPacketManipulationTest {
     }
 
     // -------------------------------------------------------------------------
-    // Padding / unpadding  (used by SRTP / RTP padding mode)
+    // Padding / unpadding (used by SRTP / RTP padding mode)
     // -------------------------------------------------------------------------
 
     @Test
@@ -40,7 +42,7 @@ class OpusPacketManipulationTest {
     @Test
     void unpaddingRestoresOriginalLength() {
         int targetLen = packet.length + 16;
-        byte[] padded  = OpusPacket.pad(packet, targetLen);
+        byte[] padded = OpusPacket.pad(packet, targetLen);
         byte[] unpadded = OpusPacket.unpad(padded);
         assertEquals(packet.length, unpadded.length);
     }
@@ -101,7 +103,7 @@ class OpusPacketManipulationTest {
         // Build a 3-frame (60 ms) packet via the repacketizer
         byte[] merged;
         try (var enc = new OpusEncoder(SAMPLE_RATE, CHANNELS, OpusApplication.AUDIO);
-             var rp  = new OpusRepacketizer()) {
+                var rp = new OpusRepacketizer()) {
             for (int i = 0; i < 3; i++) {
                 rp.cat(enc.encode(new short[FRAME_SIZE * CHANNELS], FRAME_SIZE));
             }

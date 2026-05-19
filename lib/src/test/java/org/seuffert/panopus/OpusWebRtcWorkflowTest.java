@@ -1,27 +1,30 @@
 package org.seuffert.panopus;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Scenario-level tests modelling real WebRTC streaming workflows.
  *
  * Covers:
- *  - Multi-frame PLC sequences (burst packet loss)
- *  - Decoder state reset between streams
- *  - SoftClip post-processing for float PCM pipelines
- *  - Multiple standard sample rates used in WebRTC (8 / 16 / 48 kHz)
- *  - Gain adjustment at the receiver
- *  - Phase-inversion control for mono-compatibility
+ * - Multi-frame PLC sequences (burst packet loss)
+ * - Decoder state reset between streams
+ * - SoftClip post-processing for float PCM pipelines
+ * - Multiple standard sample rates used in WebRTC (8 / 16 / 48 kHz)
+ * - Gain adjustment at the receiver
+ * - Phase-inversion control for mono-compatibility
  */
 class OpusWebRtcWorkflowTest {
 
     private static final int SAMPLE_RATE = 48_000;
-    private static final int CHANNELS    = 2;
-    private static final int FRAME_SIZE  = 960; // 20 ms at 48 kHz
+    private static final int CHANNELS = 2;
+    private static final int FRAME_SIZE = 960; // 20 ms at 48 kHz
 
     // -------------------------------------------------------------------------
     // Burst packet loss / PLC sequence
@@ -30,12 +33,12 @@ class OpusWebRtcWorkflowTest {
     /**
      * Simulates a typical burst-loss scenario:
      * decode 2 good frames, then conceal 3 consecutive lost frames,
-     * then resume normal decode.  Each call must yield the expected PCM length.
+     * then resume normal decode. Each call must yield the expected PCM length.
      */
     @Test
     void plcBurstSequenceProducesConsistentOutput() {
         try (var enc = new OpusEncoder(SAMPLE_RATE, CHANNELS, OpusApplication.AUDIO);
-             var dec = new OpusDecoder(SAMPLE_RATE, CHANNELS)) {
+                var dec = new OpusDecoder(SAMPLE_RATE, CHANNELS)) {
 
             // Two good frames
             for (int i = 0; i < 2; i++) {
@@ -57,7 +60,7 @@ class OpusWebRtcWorkflowTest {
     @Test
     void floatPlcBurstSequenceProducesConsistentOutput() {
         try (var enc = new OpusEncoder(SAMPLE_RATE, CHANNELS, OpusApplication.AUDIO);
-             var dec = new OpusDecoder(SAMPLE_RATE, CHANNELS)) {
+                var dec = new OpusDecoder(SAMPLE_RATE, CHANNELS)) {
 
             byte[] pkt = enc.encode(new short[FRAME_SIZE * CHANNELS], FRAME_SIZE);
             dec.decodeFloat(pkt, FRAME_SIZE);
@@ -70,13 +73,13 @@ class OpusWebRtcWorkflowTest {
     }
 
     // -------------------------------------------------------------------------
-    // Decoder reset  (ICE restart / mid-session codec reinitialisation)
+    // Decoder reset (ICE restart / mid-session codec reinitialisation)
     // -------------------------------------------------------------------------
 
     @Test
     void decoderResetThenDecodeSucceeds() {
         try (var enc = new OpusEncoder(SAMPLE_RATE, CHANNELS, OpusApplication.AUDIO);
-             var dec = new OpusDecoder(SAMPLE_RATE, CHANNELS)) {
+                var dec = new OpusDecoder(SAMPLE_RATE, CHANNELS)) {
 
             byte[] pkt = enc.encode(new short[FRAME_SIZE * CHANNELS], FRAME_SIZE);
             dec.decode(pkt, FRAME_SIZE);
@@ -89,13 +92,13 @@ class OpusWebRtcWorkflowTest {
     }
 
     // -------------------------------------------------------------------------
-    // SoftClip  (float PCM pipeline — e.g. Web Audio API output)
+    // SoftClip (float PCM pipeline — e.g. Web Audio API output)
     // -------------------------------------------------------------------------
 
     @Test
     void softClipKeepsSamplesInNormalisedRange() {
         try (var enc = new OpusEncoder(SAMPLE_RATE, CHANNELS, OpusApplication.AUDIO);
-             var dec = new OpusDecoder(SAMPLE_RATE, CHANNELS)) {
+                var dec = new OpusDecoder(SAMPLE_RATE, CHANNELS)) {
 
             // Use a loud tone to increase chance of clipping
             short[] tone = new short[FRAME_SIZE * CHANNELS];
@@ -116,16 +119,16 @@ class OpusWebRtcWorkflowTest {
     }
 
     // -------------------------------------------------------------------------
-    // Multiple sample rates  (WebRTC may negotiate 8 / 16 / 48 kHz)
+    // Multiple sample rates (WebRTC may negotiate 8 / 16 / 48 kHz)
     // -------------------------------------------------------------------------
 
     @ParameterizedTest
-    @ValueSource(ints = {8_000, 16_000, 24_000, 48_000})
+    @ValueSource(ints = { 8_000, 16_000, 24_000, 48_000 })
     void roundTripAtVariousSampleRates(int sampleRate) {
         // Frame size scales with sample rate: 20 ms worth of samples
         int frameSize = sampleRate / 50; // 20 ms
         try (var enc = new OpusEncoder(sampleRate, 1, OpusApplication.VOIP);
-             var dec = new OpusDecoder(sampleRate, 1)) {
+                var dec = new OpusDecoder(sampleRate, 1)) {
 
             byte[] pkt = enc.encode(new short[frameSize], frameSize);
             short[] pcm = dec.decode(pkt, frameSize);
@@ -134,14 +137,14 @@ class OpusWebRtcWorkflowTest {
     }
 
     // -------------------------------------------------------------------------
-    // Receiver-side gain  (e.g. automatic gain control compensation)
+    // Receiver-side gain (e.g. automatic gain control compensation)
     // -------------------------------------------------------------------------
 
     @Test
     void gainAdjustmentAffectsDecodedOutput() {
         try (var enc = new OpusEncoder(SAMPLE_RATE, CHANNELS, OpusApplication.AUDIO);
-             var decNormal = new OpusDecoder(SAMPLE_RATE, CHANNELS);
-             var decBoosted = new OpusDecoder(SAMPLE_RATE, CHANNELS)) {
+                var decNormal = new OpusDecoder(SAMPLE_RATE, CHANNELS);
+                var decBoosted = new OpusDecoder(SAMPLE_RATE, CHANNELS)) {
 
             // Encode a tone so the signal is detectable
             short[] tone = new short[FRAME_SIZE * CHANNELS];
@@ -152,20 +155,23 @@ class OpusWebRtcWorkflowTest {
 
             decBoosted.setGain(512); // +2 dB in Q8
 
-            short[] normalPcm  = decNormal.decode(pkt, FRAME_SIZE);
+            short[] normalPcm = decNormal.decode(pkt, FRAME_SIZE);
             short[] boostedPcm = decBoosted.decode(pkt, FRAME_SIZE);
 
             // Verify at least some samples differ due to gain
             boolean differ = false;
             for (int i = 0; i < normalPcm.length; i++) {
-                if (normalPcm[i] != boostedPcm[i]) { differ = true; break; }
+                if (normalPcm[i] != boostedPcm[i]) {
+                    differ = true;
+                    break;
+                }
             }
             assertTrue(differ, "Boosted gain should produce different output than 0 dB");
         }
     }
 
     // -------------------------------------------------------------------------
-    // Phase inversion  (mono-compatibility for stereo SFU paths)
+    // Phase inversion (mono-compatibility for stereo SFU paths)
     // -------------------------------------------------------------------------
 
     @Test
@@ -185,7 +191,7 @@ class OpusWebRtcWorkflowTest {
     @Test
     void decoderNbSamplesMatchesPacketFrameSize() {
         try (var enc = new OpusEncoder(SAMPLE_RATE, CHANNELS, OpusApplication.AUDIO);
-             var dec = new OpusDecoder(SAMPLE_RATE, CHANNELS)) {
+                var dec = new OpusDecoder(SAMPLE_RATE, CHANNELS)) {
 
             byte[] pkt = enc.encode(new short[FRAME_SIZE * CHANNELS], FRAME_SIZE);
             assertEquals(FRAME_SIZE, dec.getNbSamples(pkt),

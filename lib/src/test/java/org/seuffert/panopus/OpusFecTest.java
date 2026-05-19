@@ -1,8 +1,10 @@
 package org.seuffert.panopus;
 
-import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.Test;
 
 /**
  * Tests for in-band Forward Error Correction (FEC / LBRR).
@@ -14,8 +16,8 @@ import static org.junit.jupiter.api.Assertions.*;
 class OpusFecTest {
 
     private static final int SAMPLE_RATE = 48_000;
-    private static final int CHANNELS    = 1; // VOIP / FEC works best on mono
-    private static final int FRAME_SIZE  = 960; // 20 ms at 48 kHz
+    private static final int CHANNELS = 1; // VOIP / FEC works best on mono
+    private static final int FRAME_SIZE = 960; // 20 ms at 48 kHz
 
     // -------------------------------------------------------------------------
     // Encoder side
@@ -46,7 +48,8 @@ class OpusFecTest {
     /**
      * After encoding several frames with FEC + high packet-loss hint,
      * at least one packet should carry LBRR data.
-     * (The encoder typically starts embedding LBRR after it has warmed up its internal state.)
+     * (The encoder typically starts embedding LBRR after it has warmed up its
+     * internal state.)
      */
     @Test
     void atLeastOnePacketCarriesLbrrData() {
@@ -64,7 +67,8 @@ class OpusFecTest {
             boolean foundLbrr = false;
             for (int f = 0; f < 10 && !foundLbrr; f++) {
                 byte[] pkt = enc.encode(tone, FRAME_SIZE);
-                if (OpusPacket.hasLbrr(pkt)) foundLbrr = true;
+                if (OpusPacket.hasLbrr(pkt))
+                    foundLbrr = true;
             }
             assertTrue(foundLbrr, "Expected at least one packet to carry LBRR/FEC data");
         }
@@ -76,15 +80,15 @@ class OpusFecTest {
 
     /**
      * Simulates a lost packet scenario:
-     *   1. Encode frame A and frame B with FEC enabled.
-     *   2. Frame A is "lost" (never decoded).
-     *   3. When frame B arrives, use decodeWithFec to reconstruct frame A.
-     *   4. Then decode frame B normally.
+     * 1. Encode frame A and frame B with FEC enabled.
+     * 2. Frame A is "lost" (never decoded).
+     * 3. When frame B arrives, use decodeWithFec to reconstruct frame A.
+     * 4. Then decode frame B normally.
      */
     @Test
     void decodeWithFecReconstructsLostFrame() {
         try (var enc = new OpusEncoder(SAMPLE_RATE, CHANNELS, OpusApplication.VOIP);
-             var dec = new OpusDecoder(SAMPLE_RATE, CHANNELS)) {
+                var dec = new OpusDecoder(SAMPLE_RATE, CHANNELS)) {
 
             enc.setInbandFec(true);
             enc.setPacketLossPerc(100);
@@ -107,7 +111,7 @@ class OpusFecTest {
     @Test
     void decodeFloatWithFecReconstructsLostFrame() {
         try (var enc = new OpusEncoder(SAMPLE_RATE, CHANNELS, OpusApplication.VOIP);
-             var dec = new OpusDecoder(SAMPLE_RATE, CHANNELS)) {
+                var dec = new OpusDecoder(SAMPLE_RATE, CHANNELS)) {
 
             enc.setInbandFec(true);
             enc.setPacketLossPerc(100);
@@ -128,8 +132,8 @@ class OpusFecTest {
     @Test
     void fecRecoveryProducesDifferentOutputThanPurePLC() {
         try (var enc = new OpusEncoder(SAMPLE_RATE, CHANNELS, OpusApplication.VOIP);
-             var decFec = new OpusDecoder(SAMPLE_RATE, CHANNELS);
-             var decPlc = new OpusDecoder(SAMPLE_RATE, CHANNELS)) {
+                var decFec = new OpusDecoder(SAMPLE_RATE, CHANNELS);
+                var decPlc = new OpusDecoder(SAMPLE_RATE, CHANNELS)) {
 
             enc.setInbandFec(true);
             enc.setPacketLossPerc(100);
@@ -151,7 +155,10 @@ class OpusFecTest {
             // The two concealment strategies should produce different audio
             boolean differ = false;
             for (int i = 0; i < fecPcm.length; i++) {
-                if (fecPcm[i] != plcPcm[i]) { differ = true; break; }
+                if (fecPcm[i] != plcPcm[i]) {
+                    differ = true;
+                    break;
+                }
             }
             assertTrue(differ, "FEC recovery and PLC should produce different PCM output");
         }

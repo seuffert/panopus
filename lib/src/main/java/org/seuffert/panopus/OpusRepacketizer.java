@@ -1,21 +1,26 @@
 package org.seuffert.panopus;
 
-import org.seuffert.panopus.internal.OpusLib;
 import java.lang.foreign.Arena;
 import java.lang.foreign.MemorySegment;
 import java.lang.foreign.ValueLayout;
 import java.util.Objects;
 
+import org.seuffert.panopus.internal.OpusLib;
+
 /**
  * High-level wrapper for the Opus repacketizer.
  *
- * <p>The repacketizer allows combining multiple Opus frames (from separate
- * {@link OpusEncoder#encode} calls sharing the same configuration) into a single
+ * <p>
+ * The repacketizer allows combining multiple Opus frames (from separate
+ * {@link OpusEncoder#encode} calls sharing the same configuration) into a
+ * single
  * larger packet, or extracting a sub-range of frames from an existing packet.
  * This is particularly useful in WebRTC SFUs and jitter buffers for packet
  * aggregation and re-framing.
  *
- * <p>Typical aggregation usage (three 20 ms frames → one 60 ms packet):
+ * <p>
+ * Typical aggregation usage (three 20 ms frames → one 60 ms packet):
+ * 
  * <pre>{@code
  * try (OpusRepacketizer rpkt = new OpusRepacketizer()) {
  *     rpkt.cat(frame1);
@@ -25,7 +30,9 @@ import java.util.Objects;
  * }
  * }</pre>
  *
- * <p>Typical splitting usage (one 60 ms packet → three 20 ms frames):
+ * <p>
+ * Typical splitting usage (one 60 ms packet → three 20 ms frames):
+ * 
  * <pre>{@code
  * try (OpusRepacketizer rpkt = new OpusRepacketizer()) {
  *     rpkt.cat(packet60ms);
@@ -35,7 +42,8 @@ import java.util.Objects;
  * }
  * }</pre>
  *
- * <p><b>Constraints:</b> all frames fed into one repacketizer must share the same
+ * <p>
+ * <b>Constraints:</b> all frames fed into one repacketizer must share the same
  * sample rate, channel count, and codec mode. The maximum number of frames that
  * can be accumulated before calling {@link #out()} or {@link #outRange} is 48.
  * Call {@link #reset()} between groups of frames that should not be merged.
@@ -64,12 +72,15 @@ public final class OpusRepacketizer implements AutoCloseable {
     /**
      * Appends a single-frame Opus packet to the repacketizer.
      *
-     * <p>All packets added to a single repacketizer instance must use the same
+     * <p>
+     * All packets added to a single repacketizer instance must use the same
      * configuration (same sample rate, channel count, and mode as the encoder
      * that produced them).
      *
-     * @param packet a single-frame Opus packet as produced by {@link OpusEncoder#encode}
-     * @throws OpusException        if the packet is invalid or incompatible with previously added packets
+     * @param packet a single-frame Opus packet as produced by
+     *               {@link OpusEncoder#encode}
+     * @throws OpusException        if the packet is invalid or incompatible with
+     *                              previously added packets
      * @throws NullPointerException if {@code packet} is null
      */
     public void cat(byte[] packet) {
@@ -105,14 +116,16 @@ public final class OpusRepacketizer implements AutoCloseable {
      * Emits a sub-range of the accumulated frames as a single packet.
      * Indices are zero-based; {@code end} is exclusive.
      *
-     * <p>Does <em>not</em> reset the accumulation state, so you can call
+     * <p>
+     * Does <em>not</em> reset the accumulation state, so you can call
      * {@link #outRange} multiple times to extract different sub-ranges from
      * the same set of accumulated frames.
      *
      * @param begin index of the first frame to include (inclusive, 0-based)
      * @param end   index beyond the last frame to include (exclusive)
      * @return the merged Opus packet covering frames [{@code begin}, {@code end})
-     * @throws OpusException if the range is invalid or the output packet cannot be formed
+     * @throws OpusException if the range is invalid or the output packet cannot be
+     *                       formed
      */
     public byte[] outRange(int begin, int end) {
         try (Arena arena = Arena.ofConfined()) {

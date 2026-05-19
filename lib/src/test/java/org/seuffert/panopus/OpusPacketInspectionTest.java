@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class OpusPacketInspectionTest {
 
     private static final int SAMPLE_RATE = 48_000;
-    private static final int CHANNELS = 2;
+    // private static final int CHANNELS = 2;
     private static final int FRAME_SIZE = 960; // 20 ms at 48 kHz
 
     private static byte[] stereoPacket;

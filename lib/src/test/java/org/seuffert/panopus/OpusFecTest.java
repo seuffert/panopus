@@ -94,10 +94,10 @@ class OpusFecTest {
             enc.setPacketLossPerc(100);
             enc.setBitrate(32_000);
 
-            byte[] frameA = enc.encode(new short[FRAME_SIZE], FRAME_SIZE);
+            enc.encode(new short[FRAME_SIZE], FRAME_SIZE);
             byte[] frameB = enc.encode(new short[FRAME_SIZE], FRAME_SIZE);
 
-            // Frame A is lost — recover from FEC embedded in frame B
+            // Frame A is lost — recover from FEC embedded in frame B            
             short[] reconstructed = dec.decodeWithFec(frameB, FRAME_SIZE);
             assertEquals(FRAME_SIZE * CHANNELS, reconstructed.length,
                     "FEC recovery should yield exactly one frame of PCM");

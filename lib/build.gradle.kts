@@ -11,6 +11,10 @@ repositories {
 dependencies {
 }
 
+tasks.withType<JavaCompile>().configureEach {
+    options.compilerArgs.add("-Werror")
+}
+
 testing {
     suites {
         // Configure the built-in test suite

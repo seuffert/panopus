@@ -1,0 +1,133 @@
+package org.seuffert.panopus;
+
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class OpusEncoderTest {
+
+    private static final int SAMPLE_RATE = 48_000;
+    private static final int CHANNELS = 2;
+    private static final int FRAME_SIZE = 960; // 20 ms at 48 kHz
+
+    @Test
+    void createEncoderSucceeds() {
+        try (var enc = new OpusEncoder(SAMPLE_RATE, CHANNELS, OpusApplication.AUDIO)) {
+            assertNotNull(enc);
+        }
+    }
+
+    @Test
+    void createEncoderWithInvalidSampleRateThrows() {
+        assertThrows(OpusException.class,
+                () -> new OpusEncoder(99999, CHANNELS, OpusApplication.AUDIO).close());
+    }
+
+    @Test
+    void createEncoderNullApplicationThrows() {
+        assertThrows(NullPointerException.class,
+                () -> new OpusEncoder(SAMPLE_RATE, CHANNELS, null).close());
+    }
+
+    @Test
+    void getApplicationReturnsConstructorValue() {
+        try (var enc = new OpusEncoder(SAMPLE_RATE, CHANNELS, OpusApplication.VOIP)) {
+            assertEquals(OpusApplication.VOIP, enc.getApplication());
+        }
+    }
+
+    @Test
+    void setApplicationRoundTrips() {
+        try (var enc = new OpusEncoder(SAMPLE_RATE, CHANNELS, OpusApplication.AUDIO)) {
+            enc.setApplication(OpusApplication.VOIP);
+            assertEquals(OpusApplication.VOIP, enc.getApplication());
+        }
+    }
+
+    @Test
+    void setBitrateRoundTrips() {
+        try (var enc = new OpusEncoder(SAMPLE_RATE, CHANNELS, OpusApplication.AUDIO)) {
+            enc.setBitrate(64_000);
+            assertEquals(64_000, enc.getBitrate());
+        }
+    }
+
+    @Test
+    void setComplexityRoundTrips() {
+        try (var enc = new OpusEncoder(SAMPLE_RATE, CHANNELS, OpusApplication.AUDIO)) {
+            enc.setComplexity(5);
+            assertEquals(5, enc.getComplexity());
+        }
+    }
+
+    @Test
+    void setVbrRoundTrips() {
+        try (var enc = new OpusEncoder(SAMPLE_RATE, CHANNELS, OpusApplication.AUDIO)) {
+            enc.setVbr(false);
+            assertFalse(enc.getVbr());
+            enc.setVbr(true);
+            assertTrue(enc.getVbr());
+        }
+    }
+
+    @Test
+    void setInbandFecRoundTrips() {
+        try (var enc = new OpusEncoder(SAMPLE_RATE, CHANNELS, OpusApplication.AUDIO)) {
+            enc.setInbandFec(true);
+            assertTrue(enc.getInbandFec());
+            enc.setInbandFec(false);
+            assertFalse(enc.getInbandFec());
+        }
+    }
+
+    @Test
+    void setSignalRoundTrips() {
+        try (var enc = new OpusEncoder(SAMPLE_RATE, CHANNELS, OpusApplication.AUDIO)) {
+            enc.setSignal(OpusSignal.VOICE);
+            assertEquals(OpusSignal.VOICE, enc.getSignal());
+            enc.setSignal(OpusSignal.MUSIC);
+            assertEquals(OpusSignal.MUSIC, enc.getSignal());
+        }
+    }
+
+    @Test
+    void setDtxRoundTrips() {
+        try (var enc = new OpusEncoder(SAMPLE_RATE, CHANNELS, OpusApplication.AUDIO)) {
+            enc.setDtx(true);
+            assertTrue(enc.getDtx());
+        }
+    }
+
+    @Test
+    void encodeSilenceProducesNonEmptyPacket() {
+        try (var enc = new OpusEncoder(SAMPLE_RATE, CHANNELS, OpusApplication.AUDIO)) {
+            byte[] packet = enc.encode(new short[FRAME_SIZE * CHANNELS], FRAME_SIZE);
+            assertNotNull(packet);
+            assertTrue(packet.length > 0);
+            assertTrue(packet.length <= OpusEncoder.MAX_PACKET_BYTES);
+        }
+    }
+
+    @Test
+    void encodeFloatSilenceProducesNonEmptyPacket() {
+        try (var enc = new OpusEncoder(SAMPLE_RATE, CHANNELS, OpusApplication.AUDIO)) {
+            byte[] packet = enc.encodeFloat(new float[FRAME_SIZE * CHANNELS], FRAME_SIZE);
+            assertNotNull(packet);
+            assertTrue(packet.length > 0);
+        }
+    }
+
+    @Test
+    void encodeNullPcmThrows() {
+        try (var enc = new OpusEncoder(SAMPLE_RATE, CHANNELS, OpusApplication.AUDIO)) {
+            assertThrows(NullPointerException.class, () -> enc.encode(null, FRAME_SIZE));
+        }
+    }
+
+    @Test
+    void encodeFloatNullPcmThrows() {
+        try (var enc = new OpusEncoder(SAMPLE_RATE, CHANNELS, OpusApplication.AUDIO)) {
+            assertThrows(NullPointerException.class, () -> enc.encodeFloat(null, FRAME_SIZE));
+        }
+    }
+}

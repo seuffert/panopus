@@ -6,6 +6,7 @@ plugins {
     // Apply the java-library plugin for API and implementation separation.
     `java-library`
     checkstyle
+    pmd
     alias(libs.plugins.errorprone)
     alias(libs.plugins.spotbugs)
     alias(libs.plugins.spotless)
@@ -70,6 +71,24 @@ tasks.withType<com.github.spotbugs.snom.SpotBugsTask>().configureEach {
     // internal package is excluded via config/spotbugs/exclude.xml
     reports.create("html") { required.set(true) }
     reports.create("xml") { required.set(true) }
+}
+
+
+// ---------------------------------------------------------------------------
+// PMD (static source analysis)
+// ---------------------------------------------------------------------------
+pmd {
+    toolVersion = libs.versions.pmd.get()
+    ruleSets = emptyList()
+    ruleSetFiles = files(rootProject.file("config/pmd/pmd-ruleset.xml"))
+    isConsoleOutput = true
+    isIgnoreFailures = false
+}
+
+tasks.withType<Pmd>().configureEach {
+    // Skip jextract-generated bindings and module declarations
+    exclude("**/internal/**")
+    exclude("module-info.java")
 }
 
 

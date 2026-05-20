@@ -26,7 +26,7 @@ class OpusFecTest {
     void fecEncoderSettingsRoundTrip() {
         try (var enc = new OpusEncoder(SAMPLE_RATE, CHANNELS, OpusApplication.VOIP)) {
             enc.setInbandFec(true);
-            assertTrue(enc.getInbandFec());
+            assertTrue(enc.isInbandFec());
 
             enc.setPacketLossPerc(10);
             assertEquals(10, enc.getPacketLossPerc());

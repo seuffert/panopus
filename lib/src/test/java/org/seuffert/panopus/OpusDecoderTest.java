@@ -31,7 +31,7 @@ class OpusDecoderTest {
 
     @Test
     void createDecoderWithInvalidSampleRateThrows() {
-        assertThrows(OpusException.class, () -> new OpusDecoder(99999, CHANNELS).close());
+        assertThrows(OpusException.class, () -> new OpusDecoder(99_999, CHANNELS).close());
     }
 
     @Test

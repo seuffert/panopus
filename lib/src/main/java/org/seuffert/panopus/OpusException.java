@@ -3,6 +3,8 @@ package org.seuffert.panopus;
 /** Unchecked exception thrown when a native Opus operation returns an error code. */
 public class OpusException extends RuntimeException {
 
+    private static final long serialVersionUID = 1L;
+
     /** The native Opus error code (a negative integer). */
     private final int errorCode;
 

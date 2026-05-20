@@ -263,7 +263,7 @@ public final class OpusDecoder implements AutoCloseable {
      *
      * @return {@code true} if phase inversion is disabled
      */
-    public boolean getPhaseInversionDisabled() {
+    public boolean isPhaseInversionDisabled() {
         return getInt(OpusLib.OPUS_GET_PHASE_INVERSION_DISABLED_REQUEST()) != 0;
     }
 
@@ -332,7 +332,7 @@ public final class OpusDecoder implements AutoCloseable {
      *
      * @return {@code true} if the decoder is in a DTX silence period
      */
-    public boolean getInDtx() {
+    public boolean isInDtx() {
         return getInt(OpusLib.OPUS_GET_IN_DTX_REQUEST()) != 0;
     }
 

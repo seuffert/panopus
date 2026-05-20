@@ -180,9 +180,9 @@ class OpusWebRtcWorkflowTest {
     void phaseInversionRoundTrips() {
         try (var dec = new OpusDecoder(SAMPLE_RATE, CHANNELS)) {
             dec.setPhaseInversionDisabled(true);
-            assertTrue(dec.getPhaseInversionDisabled());
+            assertTrue(dec.isPhaseInversionDisabled());
             dec.setPhaseInversionDisabled(false);
-            assertFalse(dec.getPhaseInversionDisabled());
+            assertFalse(dec.isPhaseInversionDisabled());
         }
     }
 

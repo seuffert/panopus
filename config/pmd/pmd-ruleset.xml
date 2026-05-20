@@ -11,13 +11,12 @@
     <rule ref="category/java/bestpractices.xml">
         <!-- JUnit rules that don't apply to JUnit Jupiter -->
         <exclude name="JUnit4SuitesShouldUseSuiteAnnotation"/>
-        <exclude name="JUnit4TestShouldUseAfterAnnotation"/>
-        <exclude name="JUnit4TestShouldUseBeforeAnnotation"/>
-        <exclude name="JUnit4TestShouldUseTestAnnotation"/>
-        <!-- Allow non-final method params where needed -->
-        <exclude name="MethodReturnsInternalArray"/>
         <!-- We accept array returns in PCM-centric APIs -->
         <exclude name="ArrayIsStoredDirectly"/>
+        <exclude name="MethodReturnsInternalArray"/>
+        <!-- Too prescriptive for test code -->
+        <exclude name="UnitTestAssertionsShouldIncludeMessage"/>
+        <exclude name="UnitTestContainsTooManyAsserts"/>
     </rule>
 
     <!-- Error Prone patterns -->
@@ -26,16 +25,18 @@
         <exclude name="AssignmentInOperand"/>
         <!-- Avoid false positives on intentional null returns -->
         <exclude name="NullAssignment"/>
-        <!-- Data class records don't need this -->
-        <exclude name="BeanMembersShouldSerialize"/>
         <!-- Triggered by intentional patterns in Panama code -->
         <exclude name="AvoidLiteralsInIfCondition"/>
+        <!-- Enum value() method matching field 'value' is idiomatic Java -->
+        <exclude name="AvoidFieldNameMatchingMethodName"/>
     </rule>
 
     <!-- Performance -->
     <rule ref="category/java/performance.xml">
         <!-- Avoid blocking StringBuilder warnings on string concatenation in log/exception messages -->
         <exclude name="InsufficientStringBufferDeclaration"/>
+        <!-- Test code legitimately creates objects in loops -->
+        <exclude name="AvoidInstantiatingObjectsInLoops"/>
     </rule>
 
     <!-- Design -->
@@ -70,6 +71,13 @@
         <exclude name="CommentDefaultAccessModifier"/>
         <!-- package-private test classes are idiomatic JUnit Jupiter -->
         <exclude name="UseExplicitTypes"/>
+        <!-- Too noisy: every local variable / parameter would need 'final' -->
+        <exclude name="LocalVariableCouldBeFinal"/>
+        <exclude name="MethodArgumentCouldBeFinal"/>
+        <!-- Test files legitimately need many static assertion imports -->
+        <exclude name="TooManyStaticImports"/>
+        <!-- False positives: test methods named getXxx() that return void -->
+        <exclude name="LinguisticNaming"/>
     </rule>
 
     <!-- Multithreading -->

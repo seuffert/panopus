@@ -25,7 +25,7 @@ class OpusEncoderTest {
     void createEncoderWithInvalidSampleRateThrows() {
         assertThrows(
                 OpusException.class,
-                () -> new OpusEncoder(99999, CHANNELS, OpusApplication.AUDIO).close());
+                () -> new OpusEncoder(99_999, CHANNELS, OpusApplication.AUDIO).close());
     }
 
     @Test
@@ -71,9 +71,9 @@ class OpusEncoderTest {
     void setVbrRoundTrips() {
         try (var enc = new OpusEncoder(SAMPLE_RATE, CHANNELS, OpusApplication.AUDIO)) {
             enc.setVbr(false);
-            assertFalse(enc.getVbr());
+            assertFalse(enc.isVbr());
             enc.setVbr(true);
-            assertTrue(enc.getVbr());
+            assertTrue(enc.isVbr());
         }
     }
 
@@ -81,9 +81,9 @@ class OpusEncoderTest {
     void setInbandFecRoundTrips() {
         try (var enc = new OpusEncoder(SAMPLE_RATE, CHANNELS, OpusApplication.AUDIO)) {
             enc.setInbandFec(true);
-            assertTrue(enc.getInbandFec());
+            assertTrue(enc.isInbandFec());
             enc.setInbandFec(false);
-            assertFalse(enc.getInbandFec());
+            assertFalse(enc.isInbandFec());
         }
     }
 
@@ -101,7 +101,7 @@ class OpusEncoderTest {
     void setDtxRoundTrips() {
         try (var enc = new OpusEncoder(SAMPLE_RATE, CHANNELS, OpusApplication.AUDIO)) {
             enc.setDtx(true);
-            assertTrue(enc.getDtx());
+            assertTrue(enc.isDtx());
         }
     }
 

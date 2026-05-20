@@ -238,7 +238,7 @@ public final class OpusEncoder implements AutoCloseable {
      *
      * @return {@code true} if VBR is enabled
      */
-    public boolean getVbr() {
+    public boolean isVbr() {
         return getInt(OpusLib.OPUS_GET_VBR_REQUEST()) != 0;
     }
 
@@ -258,7 +258,7 @@ public final class OpusEncoder implements AutoCloseable {
      *
      * @return {@code true} if in-band FEC is enabled
      */
-    public boolean getInbandFec() {
+    public boolean isInbandFec() {
         return getInt(OpusLib.OPUS_GET_INBAND_FEC_REQUEST()) != 0;
     }
 
@@ -283,7 +283,7 @@ public final class OpusEncoder implements AutoCloseable {
 
     /**
      * Enables discontinuous transmission (DTX). The encoder emits no packets during silence, saving
-     * bandwidth. Check {@link #getInDtx()} to know when a silence period is active.
+     * bandwidth. Check {@link #isInDtx()} to know when a silence period is active.
      *
      * @param enable {@code true} to enable DTX
      */
@@ -296,7 +296,7 @@ public final class OpusEncoder implements AutoCloseable {
      *
      * @return {@code true} if DTX is enabled
      */
-    public boolean getDtx() {
+    public boolean isDtx() {
         return getInt(OpusLib.OPUS_GET_DTX_REQUEST()) != 0;
     }
 
@@ -305,7 +305,7 @@ public final class OpusEncoder implements AutoCloseable {
      *
      * @return {@code true} if the encoder is in DTX silence
      */
-    public boolean getInDtx() {
+    public boolean isInDtx() {
         return getInt(OpusLib.OPUS_GET_IN_DTX_REQUEST()) != 0;
     }
 
@@ -324,7 +324,7 @@ public final class OpusEncoder implements AutoCloseable {
      *
      * @return {@code true} if constrained VBR is enabled
      */
-    public boolean getVbrConstraint() {
+    public boolean isVbrConstrained() {
         return getInt(OpusLib.OPUS_GET_VBR_CONSTRAINT_REQUEST()) != 0;
     }
 
@@ -425,7 +425,7 @@ public final class OpusEncoder implements AutoCloseable {
      *
      * @return {@code true} if phase inversion is disabled
      */
-    public boolean getPhaseInversionDisabled() {
+    public boolean isPhaseInversionDisabled() {
         return getInt(OpusLib.OPUS_GET_PHASE_INVERSION_DISABLED_REQUEST()) != 0;
     }
 
@@ -443,7 +443,7 @@ public final class OpusEncoder implements AutoCloseable {
      *
      * @return {@code true} if prediction is disabled
      */
-    public boolean getPredictionDisabled() {
+    public boolean isPredictionDisabled() {
         return getInt(OpusLib.OPUS_GET_PREDICTION_DISABLED_REQUEST()) != 0;
     }
 

@@ -10,6 +10,7 @@ plugins {
     alias(libs.plugins.errorprone)
     alias(libs.plugins.spotbugs)
     alias(libs.plugins.spotless)
+    alias(libs.plugins.vanniktech.publish)
 }
 
 group = providers.gradleProperty("group").get()
@@ -141,5 +142,42 @@ testing {
 java {
     toolchain {
         languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+
+// ---------------------------------------------------------------------------
+// Maven Central publishing
+// ---------------------------------------------------------------------------
+mavenPublishing {
+    publishToMavenCentral()
+    signAllPublications()
+
+    coordinates(group.toString(), "panopus", version.toString())
+
+    pom {
+        name.set("panopus")
+        description.set("High-level Java bindings for libopus via the JDK Panama FFM API")
+        inceptionYear.set("2025")
+        url.set("https://gitlab.com/org.seuffert/panopus")
+        licenses {
+            license {
+                name.set("Apache-2.0")
+                url.set("https://www.apache.org/licenses/LICENSE-2.0")
+                distribution.set("https://www.apache.org/licenses/LICENSE-2.0")
+            }
+        }
+        developers {
+            developer {
+                id.set("seuffert")
+                name.set("seuffert")
+                url.set("https://gitlab.com/org.seuffert")
+            }
+        }
+        scm {
+            url.set("https://gitlab.com/org.seuffert/panopus")
+            connection.set("scm:git:https://gitlab.com/org.seuffert/panopus.git")
+            developerConnection.set("scm:git:https://gitlab.com/org.seuffert/panopus.git")
+        }
     }
 }

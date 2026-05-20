@@ -99,13 +99,13 @@ DYLD_LIBRARY_PATH=/opt/myapp/lib:$DYLD_LIBRARY_PATH java \
 <dependency>
     <groupId>org.seuffert</groupId>
     <artifactId>panopus</artifactId>
-    <version>0.3.1</version>
+    <version>0.3.2</version>
 </dependency>
 ```
 
 ```kotlin
 // Gradle (Kotlin DSL)
-implementation("org.seuffert:panopus:0.3.1")
+implementation("org.seuffert:panopus:0.3.2")
 ```
 
 panopus is a **named JPMS module** (`org.seuffert.panopus`). Add the following JVM flag

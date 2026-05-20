@@ -1,0 +1,279 @@
+# panopus
+
+High-level Java bindings for [libopus](https://opus-codec.org/), built on top of the
+**JDK 25 Panama Foreign Function & Memory (FFM) API**.
+
+panopus wraps the native libopus C library with a clean, idiomatic Java API — no JNI
+boilerplate, no unsafe casts, no manual memory management. Every object that holds native
+state implements `AutoCloseable`, so resources are released deterministically with
+try-with-resources.
+
+---
+
+## Requirements
+
+| Requirement | Version |
+|---|---|
+| JDK | 25+ |
+| libopus | 1.3+ (system library, e.g. `libopus.so` / `libopus.dylib`) |
+| OS | Linux, macOS (Windows support depends on `libopus.dll` being available) |
+
+**Installing libopus**
+
+```bash
+# Debian / Ubuntu
+sudo apt install libopus-dev
+
+# Fedora / RHEL
+sudo dnf install opus
+
+# macOS
+brew install opus
+```
+
+---
+
+## Dependency
+
+> **Note:** panopus is not yet published to Maven Central. This section will be updated
+> once the first release is available.
+
+```xml
+<!-- Maven -->
+<dependency>
+    <groupId>org.seuffert</groupId>
+    <artifactId>panopus</artifactId>
+    <version>0.1.0</version>
+</dependency>
+```
+
+```kotlin
+// Gradle (Kotlin DSL)
+implementation("org.seuffert:panopus:0.1.0")
+```
+
+panopus is a **named JPMS module** (`org.seuffert.panopus`). Add the following JVM flag
+when running your application:
+
+```
+--enable-native-access=org.seuffert.panopus
+```
+
+Or, if your application is in the unnamed module:
+
+```
+--enable-native-access=ALL-UNNAMED
+```
+
+---
+
+## Quick start
+
+### Encoding
+
+```java
+try (OpusEncoder enc = new OpusEncoder(48000, 2, OpusApplication.VOIP)) {
+    enc.setBitrate(32_000);
+    enc.setInbandFec(true);
+    enc.setPacketLossPerc(5);
+
+    // pcm: interleaved stereo, 960 samples/channel = 20 ms @ 48 kHz
+    short[] pcm = /* ... */;
+    byte[] packet = enc.encode(pcm, 960);
+    // send over RTP ...
+}
+```
+
+### Decoding
+
+```java
+try (OpusDecoder dec = new OpusDecoder(48000, 2)) {
+    // normal packet received
+    short[] pcm = dec.decode(packet, dec.getNbSamples(packet));
+
+    // packet lost — generate concealment audio
+    short[] concealed = dec.decodePLC(960);
+
+    // packet lost but next packet with FEC data is available
+    short[] recovered = dec.decodeWithFec(nextPacket, 960);
+}
+```
+
+### Float pipeline
+
+```java
+// Encoding from float PCM (e.g. Web Audio API output)
+byte[] packet = enc.encodeFloat(floatPcm, 960);
+
+// Decoding to float PCM
+float[] pcm = dec.decodeFloat(packet, 960);
+
+// Soft-clip to [-1.0, 1.0] after integer-to-float conversion
+float[] clipped = dec.softClip(pcm, 960);
+```
+
+### Repacketizer (WebRTC SFU / jitter buffer)
+
+```java
+// Aggregate three 20 ms frames into one 60 ms packet
+try (OpusRepacketizer rpkt = new OpusRepacketizer()) {
+    rpkt.cat(frame1);
+    rpkt.cat(frame2);
+    rpkt.cat(frame3);
+    byte[] merged = rpkt.out();
+}
+
+// Split a 60 ms packet back into individual 20 ms frames
+try (OpusRepacketizer rpkt = new OpusRepacketizer()) {
+    rpkt.cat(packet60ms);
+    byte[] f1 = rpkt.outRange(0, 1);
+    byte[] f2 = rpkt.outRange(1, 2);
+    byte[] f3 = rpkt.outRange(2, 3);
+}
+```
+
+### Packet inspection (no decoder needed)
+
+```java
+OpusBandwidth bw   = OpusPacket.getBandwidth(packet);
+int           ch   = OpusPacket.getNbChannels(packet);
+int           nf   = OpusPacket.getNbFrames(packet);
+int           ns   = OpusPacket.getNbSamples(packet, 48000);
+boolean       lbrr = OpusPacket.hasLbrr(packet);
+
+// Full packet parse (TOC byte + per-frame sizes)
+ParsedPacket parsed = OpusPacket.parse(packet);
+
+// Padding
+byte[] padded   = OpusPacket.pad(packet, 256);
+byte[] unpadded = OpusPacket.unpad(padded);
+```
+
+---
+
+## API overview
+
+### `OpusEncoder`
+
+| Method | Description |
+|---|---|
+| `encode(short[], int)` | Encode 16-bit PCM → Opus packet |
+| `encodeFloat(float[], int)` | Encode float PCM → Opus packet |
+| `setBitrate(int)` / `getBitrate()` | Target bitrate in bps; `BITRATE_AUTO` or `BITRATE_MAX` |
+| `setComplexity(int)` / `getComplexity()` | Encoder complexity 0–10 |
+| `setVbr(boolean)` / `getVbr()` | Variable bitrate |
+| `setVbrConstraint(boolean)` | Constrained VBR |
+| `setInbandFec(boolean)` / `getInbandFec()` | In-band Forward Error Correction |
+| `setPacketLossPerc(int)` / `getPacketLossPerc()` | Expected packet loss % (drives FEC) |
+| `setDtx(boolean)` / `getDtx()` | Discontinuous transmission |
+| `getInDtx()` | Whether encoder is currently in DTX silence |
+| `setApplication(OpusApplication)` | Switch application mode at runtime |
+| `setSignal(OpusSignal)` | Signal type hint (voice / music / auto) |
+| `setBandwidth(OpusBandwidth)` / `getBandwidth()` | Restrict encoded bandwidth |
+| `setLsbDepth(int)` / `getLsbDepth()` | Input bit depth hint |
+| `setExpertFrameDuration(OpusFrameSize)` | Force a specific frame duration |
+| `reset()` | Reset encoder state without reallocation |
+
+### `OpusDecoder`
+
+| Method | Description |
+|---|---|
+| `decode(byte[], int)` | Decode Opus packet → 16-bit PCM |
+| `decodeFloat(byte[], int)` | Decode Opus packet → float PCM |
+| `decodePLC(int)` | Packet Loss Concealment → 16-bit PCM |
+| `decodeFloatPLC(int)` | Packet Loss Concealment → float PCM |
+| `decodeWithFec(byte[], int)` | Recover lost frame from next packet's FEC data → 16-bit |
+| `decodeFloatWithFec(byte[], int)` | Recover lost frame from next packet's FEC data → float |
+| `softClip(float[], int)` | Soft-clip float PCM to `[-1.0, 1.0]` |
+| `getNbSamples(byte[])` | Samples per channel in a packet at this decoder's rate |
+| `setGain(int)` / `getGain()` | Output gain in Q8 dB units |
+| `setPhaseInversionDisabled(boolean)` | Disable phase inversion (mono downmix compatibility) |
+| `getLastBandwidth()` | Bandwidth of the last decoded packet |
+| `getPitch()` | Pitch of the last decoded frame |
+| `getLastPacketDuration()` | Duration of the last decoded packet in samples |
+| `getInDtx()` | Whether decoder is in DTX silence |
+| `getSampleRate()` / `getChannels()` | Configured decoder parameters |
+| `reset()` | Reset decoder state |
+
+### `OpusRepacketizer`
+
+| Method | Description |
+|---|---|
+| `cat(byte[])` | Add a frame to the repacketizer buffer (max 48 frames) |
+| `getNumFrames()` | Number of frames currently buffered |
+| `out()` | Emit all buffered frames as a single packet |
+| `outRange(int, int)` | Emit a sub-range `[begin, end)` of buffered frames |
+| `reset()` | Clear the buffer for reuse |
+
+### `OpusPacket` (static utilities)
+
+`getBandwidth`, `getNbChannels`, `getNbFrames`, `getNbSamples`, `getSamplesPerFrame`,
+`hasLbrr`, `parse`, `pad`, `unpad`
+
+### Enums
+
+| Enum | Values |
+|---|---|
+| `OpusApplication` | `VOIP`, `AUDIO`, `RESTRICTED_LOWDELAY` |
+| `OpusBandwidth` | `NARROWBAND`, `MEDIUMBAND`, `WIDEBAND`, `SUPERWIDEBAND`, `FULLBAND`, `AUTO` |
+| `OpusSignal` | `VOICE`, `MUSIC`, `AUTO` |
+| `OpusFrameSize` | `MS_2_5`, `MS_5`, `MS_10`, `MS_20`, `MS_40`, `MS_60`, `MS_80`, `MS_100`, `MS_120`, `ARG` |
+
+### `OpusException`
+
+`RuntimeException` thrown by any method when libopus returns an error. Carries an
+`errorCode` field with the raw libopus error integer; use `Opus.strerror(code)` to get
+the human-readable message.
+
+---
+
+## Module system (JPMS)
+
+panopus ships with a `module-info.java`:
+
+```java
+module org.seuffert.panopus {
+    exports org.seuffert.panopus;
+}
+```
+
+The jextract-generated native bindings (`org.seuffert.panopus.internal`) are not
+exported and not part of the public API.
+
+---
+
+## Frame size reference
+
+| Samples @ 48 kHz | Duration |
+|---|---|
+| 120 | 2.5 ms |
+| 240 | 5 ms |
+| 480 | 10 ms |
+| **960** | **20 ms** ← most common for VoIP / WebRTC |
+| 1920 | 40 ms |
+| 2880 | 60 ms |
+| 5760 | 120 ms (maximum) |
+
+---
+
+## Building from source
+
+```bash
+git clone https://gitlab.com/org.seuffert/panopus.git
+cd panopus
+./gradlew :panopus:build
+```
+
+Running the test suite requires libopus to be installed on the system path.
+
+```bash
+./gradlew :panopus:test
+```
+
+---
+
+## License
+
+Copyright 2026 Oliver Seuffert
+
+Licensed under the [Apache License, Version 2.0](LICENSE).

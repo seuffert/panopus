@@ -1,0 +1,37 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
+versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+- Real audio round-trip tests across all Opus-supported sample rates (8 / 16 / 48 kHz)
+  using raw PCM test resources derived from a 3-second stereo reference recording.
+- External packet decoder compatibility tests: 151 Opus packets pre-encoded by ffmpeg
+  verify decoder correctness independently of the panopus encoder.
+- `tools/extract_opus_packets.py` — extracts raw Opus audio packets from an Ogg container
+  into a simple length-prefixed binary format for use as test resources.
+
+## [0.2.0] — 2026-05-14
+
+### Changed
+- Pre-allocate native PCM and packet buffers in `OpusEncoder`, `OpusDecoder`, and
+  `OpusRepacketizer` — eliminates one `Arena` allocation per encode/decode call.
+
+### Added
+- Regression tests asserting that returned `short[]` / `float[]` / `byte[]` arrays are
+  independent heap copies unaffected by subsequent calls.
+
+## [0.1.0] — 2026-05-01
+
+### Added
+- Initial release: `OpusEncoder`, `OpusDecoder`, `OpusRepacketizer`, `OpusPacket`,
+  `OpusException`, `ParsedPacket`, and supporting enums via the JDK 25 Panama FFM API.
+- Full static analysis pipeline: Spotless, Error Prone + NullAway, Checkstyle, SpotBugs, PMD.
+- GitLab CI/CD pipeline with build, test, and release stages.
+
+[Unreleased]: https://gitlab.com/org.seuffert/panopus/-/compare/v0.2.0...HEAD
+[0.2.0]: https://gitlab.com/org.seuffert/panopus/-/compare/v0.1.0...v0.2.0
+[0.1.0]: https://gitlab.com/org.seuffert/panopus/-/releases/v0.1.0

@@ -9,6 +9,7 @@ import java.lang.foreign.MemoryLayout;
 import java.lang.foreign.MemorySegment;
 import java.lang.foreign.SymbolLookup;
 import java.lang.foreign.ValueLayout.OfByte;
+import java.nio.file.Path;
 import java.lang.foreign.ValueLayout.OfInt;
 import java.lang.foreign.ValueLayout.OfLong;
 import java.lang.foreign.ValueLayout.OfShort;
@@ -22,9 +23,18 @@ public class OpusLib extends OpusLib$shared {
 
     static final Arena LIBRARY_ARENA = Arena.ofAuto();
 
-    static final SymbolLookup SYMBOL_LOOKUP = SymbolLookup.libraryLookup(System.mapLibraryName("opus"), LIBRARY_ARENA)
-            .or(SymbolLookup.loaderLookup())
-            .or(Linker.nativeLinker().defaultLookup());
+    // NOTE: hand-edited after jextract generation — re-apply after regeneration.
+    static final SymbolLookup SYMBOL_LOOKUP = buildSymbolLookup();
+
+    private static SymbolLookup buildSymbolLookup() {
+        final String customPath = System.getProperty("panopus.libopus.path");
+        final SymbolLookup primary = (customPath != null && !customPath.isEmpty())
+                ? SymbolLookup.libraryLookup(Path.of(customPath), LIBRARY_ARENA)
+                : SymbolLookup.libraryLookup(System.mapLibraryName("opus"), LIBRARY_ARENA);
+        return primary
+                .or(SymbolLookup.loaderLookup())
+                .or(Linker.nativeLinker().defaultLookup());
+    }
 
     private static final int OPUS_OK = (int) 0L;
 

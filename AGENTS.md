@@ -224,6 +224,34 @@ jextract/bin/jextract \
 
 Commit the generated files unchanged. Do not reformat or add comments to them.
 
+> **Important — hand-edits that must be re-applied after regeneration**
+>
+> `OpusLib.java` contains one deliberate, documented hand-edit that **must be re-applied**
+> every time jextract regenerates the file. Look for the comment
+> `// NOTE: hand-edited after jextract generation` near the top of the class body.
+>
+> The edit replaces the inline `SYMBOL_LOOKUP` field initializer with a private helper
+> `buildSymbolLookup()` that honours the `panopus.libopus.path` system property:
+>
+> ```java
+> // NOTE: hand-edited after jextract generation — re-apply after regeneration.
+> static final SymbolLookup SYMBOL_LOOKUP = buildSymbolLookup();
+>
+> private static SymbolLookup buildSymbolLookup() {
+>     final String customPath = System.getProperty("panopus.libopus.path");
+>     final SymbolLookup primary = (customPath != null && !customPath.isEmpty())
+>             ? SymbolLookup.libraryLookup(Path.of(customPath), LIBRARY_ARENA)
+>             : SymbolLookup.libraryLookup(System.mapLibraryName("opus"), LIBRARY_ARENA);
+>     return primary
+>             .or(SymbolLookup.loaderLookup())
+>             .or(Linker.nativeLinker().defaultLookup());
+> }
+> ```
+>
+> You must also add `import java.nio.file.Path;` to the import block of the generated file.
+> Run `./gradlew build` after re-applying to confirm everything compiles and passes
+> static analysis.
+
 ## Dependency management
 
 Dependencies are declared in `gradle/libs.versions.toml` (version catalog) and
@@ -256,7 +284,7 @@ To bump the project version (e.g. to `vX.Y.Z`):
 | Item | Reason |
 |---|---|
 | `module-info.java` exports | Public API contract |
-| `OpusLib*.java` | Generated — re-run jextract instead |
+| `OpusLib*.java` | Generated — re-run jextract instead; re-apply hand-edits documented in *Regenerating FFM bindings* |
 | `config/checkstyle/checkstyle.xml` | Agreed style rules — tighten, don't loosen |
 | `config/spotbugs/exclude.xml` | Only exclude with a code comment explaining why |
 | `config/pmd/pmd-ruleset.xml` | Only exclude with a code comment explaining why |

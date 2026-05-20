@@ -6,6 +6,16 @@ versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+- `panopus.libopus.path` JVM system property: set to a full path to load a specific
+  `libopus` shared library instead of the OS default. Useful for bundling or testing
+  against a non-system build of libopus without needing OS environment variables.
+
+### Changed
+- README "Custom library path" section restructured to document the new JVM system
+  property as the primary (recommended) approach, with OS-level env-var mechanisms
+  moved to a secondary option.
+
 ## [0.3.1] — 2026-05-21
 
 ### Added

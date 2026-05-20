@@ -42,10 +42,32 @@ panopus loads `libopus` via the Panama FFM `SymbolLookup.libraryLookup()` call, 
 delegates directly to the OS dynamic linker (`dlopen` on Linux/macOS). The JVM flag
 `-Djava.library.path` has **no effect** here — it only applies to `System.loadLibrary()`.
 
-To use a custom or newer build of `libopus` instead of the system-installed one, use
-OS-level mechanisms before launching the JVM.
+**Option 1 — JVM system property (recommended)**
 
-**Linux**
+Set `panopus.libopus.path` to the full path of the shared library file. This is the
+cleanest, purely Java approach and works on all platforms:
+
+```bash
+java -Dpanopus.libopus.path=/opt/myapp/lib/libopus.so \
+     --enable-native-access=org.seuffert.panopus -jar myapp.jar
+```
+
+```bash
+# macOS
+java -Dpanopus.libopus.path=/opt/myapp/lib/libopus.dylib \
+     --enable-native-access=org.seuffert.panopus -jar myapp.jar
+```
+
+When this property is set, the OS-level library search is bypassed entirely —
+the library at the given path is loaded directly, even if a different `libopus`
+is installed system-wide.
+
+**Option 2 — OS-level mechanisms**
+
+Use these when you cannot control the JVM command line (e.g. inside an application
+server) or when you need the override to apply process-wide.
+
+*Linux*
 
 ```bash
 # Prepend the directory that contains your custom libopus.so
@@ -57,7 +79,7 @@ LD_PRELOAD=/opt/myapp/lib/libopus.so java \
     --enable-native-access=org.seuffert.panopus -jar myapp.jar
 ```
 
-**macOS**
+*macOS*
 
 ```bash
 DYLD_LIBRARY_PATH=/opt/myapp/lib:$DYLD_LIBRARY_PATH java \
@@ -65,8 +87,8 @@ DYLD_LIBRARY_PATH=/opt/myapp/lib:$DYLD_LIBRARY_PATH java \
 ```
 
 > **Note (macOS):** `DYLD_LIBRARY_PATH` is silently ignored for processes protected by
-> System Integrity Protection (SIP). If that is a concern, place the library in a
-> standard location such as `/usr/local/lib`.
+> System Integrity Protection (SIP). If that is a concern, use the
+> `panopus.libopus.path` property instead.
 
 ---
 

@@ -1,0 +1,103 @@
+# ---------------------------------------------------------------------------
+# GitLab CI Pipeline for panopus
+# ---------------------------------------------------------------------------
+# Triggers:
+#   - Merge requests (auto-cancelled on new push; skips non-code changes)
+#   - Pushes to main
+#   - Version tags matching v<major>.<minor>.<patch>
+# ---------------------------------------------------------------------------
+workflow:
+  rules:
+    # MR pipelines take priority — prevents a duplicate pipeline from also
+    # running for the branch push when a MR is open.
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == "main"
+    - if: $CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/
+
+stages:
+  - build
+  - release
+
+variables:
+  # Keep the Gradle home inside the project dir so GitLab can cache it.
+  GRADLE_USER_HOME: "$CI_PROJECT_DIR/.gradle-home"
+  # Disable the Gradle daemon — runners are ephemeral containers.
+  GRADLE_OPTS: "-Dorg.gradle.daemon=false"
+
+# ---------------------------------------------------------------------------
+# Build (compile + static analysis + test)
+# ---------------------------------------------------------------------------
+build:
+  stage: build
+  image: eclipse-temurin:25-jdk
+  # Auto-cancel outdated MR pipelines when a new commit is pushed.
+  interruptible: true
+  cache:
+    # Key on the version catalog so the cache is shared across all branches
+    # with the same dependency set and invalidated when versions change.
+    key:
+      files:
+        - gradle/libs.versions.toml
+    paths:
+      - .gradle-home/caches/
+      - .gradle-home/wrapper/
+      - .gradle/build-cache/
+  before_script:
+    - apt-get update -qq && apt-get install -y -qq libopus-dev
+  script:
+    - ./gradlew build --no-daemon --build-cache
+  artifacts:
+    when: always
+    reports:
+      # GitLab picks up JUnit XML for per-MR test result visualization.
+      junit: lib/build/test-results/test/*.xml
+    paths:
+      - lib/build/libs/
+      - lib/build/reports/
+    expire_in: 1 week
+  rules:
+    # On MRs: skip if only non-code files changed (README, LICENSE, etc.).
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      changes:
+        - "**/*.java"
+        - "**/*.kts"
+        - "**/*.toml"
+        - "**/*.properties"
+        - "config/**"
+        - "gradlew"
+    # Always build on main and version tags.
+    - if: $CI_COMMIT_BRANCH == "main"
+    - if: $CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/
+
+# ---------------------------------------------------------------------------
+# Release (upload JAR + create GitLab Release) — tags only
+# ---------------------------------------------------------------------------
+release:
+  stage: release
+  image: registry.gitlab.com/gitlab-org/release-cli:latest
+  needs:
+    - job: build
+      artifacts: true
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/
+  script:
+    # Strip the "v" prefix to match the version in the built JAR filename
+    # (Gradle names it lib-<version>.jar; we upload it as panopus-<tag>.jar).
+    - VERSION="${CI_COMMIT_TAG#v}"
+    - JAR=$(find lib/build/libs/ -maxdepth 1 -name "*-${VERSION}.jar" ! -name "*-sources.jar" ! -name "*-javadoc.jar" | head -1)
+    - PACKAGE_URL="${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/panopus/${CI_COMMIT_TAG}/panopus-${CI_COMMIT_TAG}.jar"
+    # Upload JAR to the GitLab Generic Package Registry.
+    - |
+      curl --fail-with-body \
+           --header "JOB-TOKEN: ${CI_JOB_TOKEN}" \
+           --upload-file "${JAR}" \
+           "${PACKAGE_URL}"
+  release:
+    tag_name: $CI_COMMIT_TAG
+    name: "Release $CI_COMMIT_TAG"
+    description: "Automated release for $CI_COMMIT_TAG"
+    assets:
+      links:
+        - name: "panopus-$CI_COMMIT_TAG.jar"
+          url: "$CI_API_V4_URL/projects/$CI_PROJECT_ID/packages/generic/panopus/$CI_COMMIT_TAG/panopus-$CI_COMMIT_TAG.jar"
+          link_type: package

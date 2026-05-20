@@ -1,5 +1,8 @@
 # panopus
 
+[![Pipeline](https://gitlab.com/org.seuffert/panopus/badges/main/pipeline.svg)](https://gitlab.com/org.seuffert/panopus/-/pipelines)
+[![Latest Release](https://gitlab.com/org.seuffert/panopus/-/badges/release.svg)](https://gitlab.com/org.seuffert/panopus/-/releases)
+
 High-level Java bindings for [libopus](https://opus-codec.org/), built on top of the
 **JDK 25 Panama Foreign Function & Memory (FFM) API**.
 

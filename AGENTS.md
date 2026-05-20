@@ -59,6 +59,32 @@ brew install opus
 Gradle configuration cache, parallel execution, and build caching are all enabled
 (`gradle.properties`). Do not disable them.
 
+## CI / CD
+
+The pipeline is defined in `.gitlab-ci.yml` at the repository root.
+
+**Triggers**
+- Merge requests — auto-cancelled on new push; skipped when only non-code files change
+  (README, LICENSE, etc.).
+- Pushes to `main`.
+- Version tags matching `v<major>.<minor>.<patch>` (e.g. `v1.2.3`).
+
+**Stages**
+
+| Stage | Job | When |
+|---|---|---|
+| `build` | Compile + static analysis + test (`./gradlew build`) | MRs, main, tags |
+| `release` | Upload JAR → Generic Package Registry; create GitLab Release | Tags only |
+
+**Gradle cache** is keyed on `gradle/libs.versions.toml` and stored in GitLab's CI cache
+(paths: `.gradle-home/caches/`, `.gradle-home/wrapper/`, `.gradle/build-cache/`).
+Do not remove or change the cache key without understanding the implications for CI build times.
+
+**Creating a release**: push a tag matching the pattern above. The `build` job runs first;
+if it passes, the `release` job uploads `lib/build/libs/lib-<version>.jar` as
+`panopus-<tag>.jar` to the Generic Package Registry and creates a GitLab Release with a
+download link. No manual steps are needed.
+
 ## Conventions
 
 ### Java version and APIs

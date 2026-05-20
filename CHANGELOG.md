@@ -6,10 +6,18 @@ versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.3.1] — 2026-05-21
+
 ### Added
 - `Opus.isAvailable()` — returns `false` when `libopus` cannot be found or loaded, allowing
   consumer applications to handle native library absence gracefully without encountering
   `ExceptionInInitializerError` or `NoClassDefFoundError`.
+
+### Changed
+- Upgraded Gradle wrapper to 9.5.1.
+
+### Fixed
+- Corrected GitLab CI pipeline stage ordering.
 
 ## [0.3.0] — 2026-05-20
 
@@ -44,7 +52,8 @@ versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Full static analysis pipeline: Spotless, Error Prone + NullAway, Checkstyle, SpotBugs, PMD.
 - GitLab CI/CD pipeline with build, test, and release stages.
 
-[Unreleased]: https://gitlab.com/org.seuffert/panopus/-/compare/v0.3.0...HEAD
+[Unreleased]: https://gitlab.com/org.seuffert/panopus/-/compare/v0.3.1...HEAD
+[0.3.1]: https://gitlab.com/org.seuffert/panopus/-/compare/v0.3.0...v0.3.1
 [0.3.0]: https://gitlab.com/org.seuffert/panopus/-/compare/v0.2.0...v0.3.0
 [0.2.0]: https://gitlab.com/org.seuffert/panopus/-/compare/v0.1.0...v0.2.0
 [0.1.0]: https://gitlab.com/org.seuffert/panopus/-/releases/v0.1.0

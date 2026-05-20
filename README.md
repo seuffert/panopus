@@ -46,13 +46,13 @@ brew install opus
 <dependency>
     <groupId>org.seuffert</groupId>
     <artifactId>panopus</artifactId>
-    <version>0.1.0</version>
+    <version>0.2.0</version>
 </dependency>
 ```
 
 ```kotlin
 // Gradle (Kotlin DSL)
-implementation("org.seuffert:panopus:0.1.0")
+implementation("org.seuffert:panopus:0.2.0")
 ```
 
 panopus is a **named JPMS module** (`org.seuffert.panopus`). Add the following JVM flag

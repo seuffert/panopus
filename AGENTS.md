@@ -231,24 +231,55 @@ Commit the generated files unchanged. Do not reformat or add comments to them.
 > `// NOTE: hand-edited after jextract generation` near the top of the class body.
 >
 > The edit replaces the inline `SYMBOL_LOOKUP` field initializer with a private helper
-> `buildSymbolLookup()` that honours the `panopus.libopus.path` system property:
+> `buildSymbolLookup()` that honours the `panopus.libopus.path` system property and
+> provides descriptive error messages when the library cannot be loaded:
 >
 > ```java
 > // NOTE: hand-edited after jextract generation — re-apply after regeneration.
-> static final SymbolLookup SYMBOL_LOOKUP = buildSymbolLookup();
->
 > private static SymbolLookup buildSymbolLookup() {
 >     final String customPath = System.getProperty("panopus.libopus.path");
->     final SymbolLookup primary = (customPath != null && !customPath.isEmpty())
->             ? SymbolLookup.libraryLookup(Path.of(customPath), LIBRARY_ARENA)
->             : SymbolLookup.libraryLookup(System.mapLibraryName("opus"), LIBRARY_ARENA);
+>     final SymbolLookup primary;
+>     if (customPath != null && !customPath.isEmpty()) {
+>         final Path libPath = Path.of(customPath);
+>         if (!Files.exists(libPath)) {
+>             throw new IllegalStateException(
+>                     "panopus: libopus not found at panopus.libopus.path=" + libPath
+>                             + ". Verify the path points to a valid libopus shared library.");
+>         }
+>         try {
+>             primary = SymbolLookup.libraryLookup(libPath, LIBRARY_ARENA);
+>         } catch (IllegalArgumentException e) {
+>             throw new IllegalStateException(
+>                     "panopus: failed to load libopus from panopus.libopus.path=" + libPath
+>                             + ". The file exists but could not be loaded — verify it is a shared"
+>                             + " library built for this platform/architecture.",
+>                     e);
+>         }
+>     } else {
+>         final String libName = System.mapLibraryName("opus");
+>         try {
+>             primary = SymbolLookup.libraryLookup(libName, LIBRARY_ARENA);
+>         } catch (IllegalArgumentException e) {
+>             throw new IllegalStateException(
+>                     "panopus: failed to load libopus (" + libName + "). "
+>                             + "Ensure the library is installed — on Debian/Ubuntu: "
+>                             + "'sudo apt install libopus0', on macOS: 'brew install opus'. "
+>                             + "If you need a specific build, set "
+>                             + "-Dpanopus.libopus.path=/path/to/" + libName + " on the JVM. "
+>                             + "OS error: " + e.getMessage(),
+>                     e);
+>         }
+>     }
 >     return primary
 >             .or(SymbolLookup.loaderLookup())
 >             .or(Linker.nativeLinker().defaultLookup());
 > }
+>
+> static final SymbolLookup SYMBOL_LOOKUP = buildSymbolLookup();
 > ```
 >
-> You must also add `import java.nio.file.Path;` to the import block of the generated file.
+> You must also add `import java.nio.file.Files;` and `import java.nio.file.Path;` to the
+> import block of the generated file.
 > Run `./gradlew build` after re-applying to confirm everything compiles and passes
 > static analysis.
 

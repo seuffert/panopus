@@ -9,6 +9,7 @@ import java.lang.foreign.MemoryLayout;
 import java.lang.foreign.MemorySegment;
 import java.lang.foreign.SymbolLookup;
 import java.lang.foreign.ValueLayout.OfByte;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.lang.foreign.ValueLayout.OfInt;
 import java.lang.foreign.ValueLayout.OfLong;
@@ -24,17 +25,46 @@ public class OpusLib extends OpusLib$shared {
     static final Arena LIBRARY_ARENA = Arena.ofAuto();
 
     // NOTE: hand-edited after jextract generation — re-apply after regeneration.
-    static final SymbolLookup SYMBOL_LOOKUP = buildSymbolLookup();
-
     private static SymbolLookup buildSymbolLookup() {
         final String customPath = System.getProperty("panopus.libopus.path");
-        final SymbolLookup primary = (customPath != null && !customPath.isEmpty())
-                ? SymbolLookup.libraryLookup(Path.of(customPath), LIBRARY_ARENA)
-                : SymbolLookup.libraryLookup(System.mapLibraryName("opus"), LIBRARY_ARENA);
+        final SymbolLookup primary;
+        if (customPath != null && !customPath.isEmpty()) {
+            final Path libPath = Path.of(customPath);
+            if (!Files.exists(libPath)) {
+                throw new IllegalStateException(
+                        "panopus: libopus not found at panopus.libopus.path=" + libPath
+                                + ". Verify the path points to a valid libopus shared library.");
+            }
+            try {
+                primary = SymbolLookup.libraryLookup(libPath, LIBRARY_ARENA);
+            } catch (IllegalArgumentException e) {
+                throw new IllegalStateException(
+                        "panopus: failed to load libopus from panopus.libopus.path=" + libPath
+                                + ". The file exists but could not be loaded — verify it is a shared"
+                                + " library built for this platform/architecture.",
+                        e);
+            }
+        } else {
+            final String libName = System.mapLibraryName("opus");
+            try {
+                primary = SymbolLookup.libraryLookup(libName, LIBRARY_ARENA);
+            } catch (IllegalArgumentException e) {
+                throw new IllegalStateException(
+                        "panopus: failed to load libopus (" + libName + "). "
+                                + "Ensure the library is installed — on Debian/Ubuntu: "
+                                + "'sudo apt install libopus0', on macOS: 'brew install opus'. "
+                                + "If you need a specific build, set "
+                                + "-Dpanopus.libopus.path=/path/to/" + libName + " on the JVM. "
+                                + "OS error: " + e.getMessage(),
+                        e);
+            }
+        }
         return primary
                 .or(SymbolLookup.loaderLookup())
                 .or(Linker.nativeLinker().defaultLookup());
     }
+
+    static final SymbolLookup SYMBOL_LOOKUP = buildSymbolLookup();
 
     private static final int OPUS_OK = (int) 0L;
 

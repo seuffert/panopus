@@ -97,6 +97,12 @@ download link. No manual steps are needed.
   - Long-lived native buffers that span multiple calls: store the `Arena` as a `private final`
     field and close it in `close()`.
   - Never use `Arena.global()` or `Arena.ofShared()` in library code.
+  - **Thread-confinement consequence**: `Arena.ofConfined()` binds all allocated
+    `MemorySegment`s to the creating thread. An instance of `OpusEncoder`,
+    `OpusDecoder`, or `OpusRepacketizer` must therefore be created, used, and closed
+    by the **same thread**. Multiple instances can safely run in parallel on different
+    threads; sharing a single instance across threads is not supported and will cause
+    `WrongThreadException` at runtime.
 
 ### Static analysis
 

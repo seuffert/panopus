@@ -259,6 +259,42 @@ exported and not part of the public API.
 
 ---
 
+## Thread safety
+
+All wrapper classes (`OpusEncoder`, `OpusDecoder`, `OpusRepacketizer`) use
+`Arena.ofConfined()` internally, which binds every native memory segment to the
+thread that created it. This has two practical consequences:
+
+1. **Multiple instances in parallel — safe.** Each instance owns its own native
+   resources and internal buffers. As long as each instance is accessed by only one
+   thread at a time, any number of instances can be used concurrently across
+   different threads.
+
+2. **A single instance must be confined to one thread.** The thread that calls the
+   constructor must be the same thread that calls every method — including `close()`.
+   Passing an instance to a different thread (e.g. handing off to a thread pool) will
+   cause the FFM runtime to throw `WrongThreadException` when that thread touches a
+   native buffer.
+
+The recommended pattern for thread pools and reactive frameworks is to create and
+close each instance within a single task or to store instances in a `ThreadLocal`:
+
+```java
+// Per-task lifecycle (safe)
+executor.submit(() -> {
+    try (OpusDecoder dec = new OpusDecoder(48000, 2)) {
+        short[] pcm = dec.decode(packet, frameSize);
+        // ... process pcm ...
+    }
+});
+
+// ThreadLocal lifecycle (safe for long-lived use with a fixed thread pool)
+private static final ThreadLocal<OpusDecoder> DECODER =
+        ThreadLocal.withInitial(() -> new OpusDecoder(48000, 2));
+```
+
+---
+
 ## Building from source
 
 ```bash

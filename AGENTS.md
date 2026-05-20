@@ -9,7 +9,7 @@ Foreign Function & Memory (FFM) API**. No JNI, no unsafe casts, no manual memory
 lib/src/main/java/
   module-info.java                        # JPMS module: org.seuffert.panopus
   org/seuffert/panopus/                   # Public API — exported by the module
-    Opus.java                             # Static utility / version queries
+    Opus.java                             # Static utility / version queries / availability probe
     OpusEncoder.java
     OpusDecoder.java
     OpusRepacketizer.java

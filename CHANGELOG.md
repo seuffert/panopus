@@ -6,6 +6,11 @@ versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+- `Opus.isAvailable()` — returns `false` when `libopus` cannot be found or loaded, allowing
+  consumer applications to handle native library absence gracefully without encountering
+  `ExceptionInInitializerError` or `NoClassDefFoundError`.
+
 ## [0.3.0] — 2026-05-20
 
 ### Added

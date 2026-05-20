@@ -71,6 +71,25 @@ Or, if your application is in the unnamed module:
 
 ## Quick start
 
+### Checking availability
+
+Before constructing an encoder or decoder, call `Opus.isAvailable()` to verify that
+`libopus` is present on the current machine — particularly useful in optional-feature
+paths or when shipping to environments where `libopus` may not be installed:
+
+```java
+if (!Opus.isAvailable()) {
+    // libopus not found — disable audio features or use a fallback
+    return;
+}
+System.out.println(Opus.getVersion()); // "libopus 1.5.2"
+try (OpusEncoder enc = new OpusEncoder(48_000, 2, OpusApplication.AUDIO)) { ... }
+```
+
+Skipping this check when `libopus` is absent causes the first panopus call to throw
+`ExceptionInInitializerError` — an `Error` subclass not caught by ordinary
+`catch (Exception e)` blocks.
+
 ### Encoding
 
 ```java
@@ -154,6 +173,14 @@ byte[] unpadded = OpusPacket.unpad(padded);
 ---
 
 ## API overview
+
+### `Opus`
+
+| Method | Description |
+|---|---|
+| `isAvailable()` | Returns `true` if `libopus` was found and loaded; `false` otherwise |
+| `getVersion()` | libopus version string (e.g. `"libopus 1.5.2"`) |
+| `strerror(int)` | Human-readable description of a libopus error code |
 
 ### `OpusEncoder`
 

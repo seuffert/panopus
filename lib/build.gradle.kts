@@ -7,6 +7,7 @@ plugins {
     `java-library`
     checkstyle
     alias(libs.plugins.errorprone)
+    alias(libs.plugins.spotbugs)
     alias(libs.plugins.spotless)
 }
 
@@ -50,6 +51,25 @@ tasks.withType<Checkstyle>().configureEach {
     // Skip jextract-generated bindings and module declarations (ANTLR grammar limitation)
     exclude("**/internal/**")
     exclude("module-info.java")
+}
+
+
+// ---------------------------------------------------------------------------
+// SpotBugs (bytecode bug patterns)
+// ---------------------------------------------------------------------------
+// Resolve version outside the spotbugs{} block — libs accessor can't be called inside DSL lambdas
+val spotbugsToolVersion = libs.versions.spotbugs.tool.get()
+
+spotbugs {
+    toolVersion.set(spotbugsToolVersion)
+    excludeFilter.set(rootProject.file("config/spotbugs/exclude.xml"))
+    ignoreFailures.set(false)
+}
+
+tasks.withType<com.github.spotbugs.snom.SpotBugsTask>().configureEach {
+    // internal package is excluded via config/spotbugs/exclude.xml
+    reports.create("html") { required.set(true) }
+    reports.create("xml") { required.set(true) }
 }
 
 

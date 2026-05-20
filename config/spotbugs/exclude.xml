@@ -12,9 +12,20 @@
         xsi:schemaLocation="https://github.com/spotbugs/filter/3.0.0
                             https://raw.githubusercontent.com/spotbugs/spotbugs/master/spotbugs/etc/findbugsfilter.xsd">
 
-    <!-- Exclude the jextract-generated FFM bindings entirely -->
+    <!-- jextract-generated bindings — never analyse these -->
     <Match>
         <Package name="~org\.seuffert\.panopus\.internal.*"/>
+    </Match>
+
+    <!--
+      ParsedPacket intentionally exposes byte[][] frames without defensive copying.
+      Copying every frame array on construction/access would be unacceptably expensive
+      for audio packet processing. Mirrors the decision to disable ArrayRecordComponent
+      in Error Prone.
+    -->
+    <Match>
+        <Class name="org.seuffert.panopus.ParsedPacket"/>
+        <Bug pattern="EI_EXPOSE_REP,EI_EXPOSE_REP2"/>
     </Match>
 
 </FindBugsFilter>

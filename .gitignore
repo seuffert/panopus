@@ -4,3 +4,4 @@ build
 jextract
 *.code-workspace
 .vscode
+local.gradle.properties

@@ -95,7 +95,7 @@ download link. If the five Maven Central CI variables are set (see below), the
 | `ORG_GRADLE_PROJECT_mavenCentralPassword` | Central Portal token password |
 | `ORG_GRADLE_PROJECT_signingInMemoryKeyId` | Last 8 chars of GPG key ID (`40A7E994`) |
 | `ORG_GRADLE_PROJECT_signingInMemoryKeyPassword` | GPG passphrase |
-| `ORG_GRADLE_PROJECT_signingInMemoryKey` | Armored private key (`gpg --export-secret-keys --armor <keyid>`) |
+| `MAVEN_SIGNING_KEY_BASE64` | Base64-encoded armored private key — GitLab masked variables cannot contain whitespace, so encode with `gpg --export-secret-keys --armor <keyid> \| base64 -w0` |
 
 ## Conventions
 

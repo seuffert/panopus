@@ -29,13 +29,17 @@
     </Match>
 
     <!--
-      OpusRealAudioTest.loadS16le / loadF32le: SpotBugs cannot track the stream obligation
-      through Objects.requireNonNull() when used as a try-with-resources initialiser, and
-      incorrectly reports OBL_UNSATISFIED_OBLIGATION_EXCEPTION_EDGE. The try-with-resources
-      block guarantees the stream is closed on every path, including checked-exception edges.
+      OpusRealAudioTest / OpusExternalPacketsTest resource loaders: SpotBugs cannot track the
+      stream obligation through Objects.requireNonNull() when used as a try-with-resources
+      initialiser, and incorrectly reports OBL_UNSATISFIED_OBLIGATION_EXCEPTION_EDGE. The
+      try-with-resources block guarantees the stream is closed on every path, including
+      checked-exception edges.
     -->
     <Match>
-        <Class name="org.seuffert.panopus.OpusRealAudioTest"/>
+        <Or>
+            <Class name="org.seuffert.panopus.OpusRealAudioTest"/>
+            <Class name="org.seuffert.panopus.OpusExternalPacketsTest"/>
+        </Or>
         <Bug pattern="OBL_UNSATISFIED_OBLIGATION_EXCEPTION_EDGE"/>
     </Match>
 

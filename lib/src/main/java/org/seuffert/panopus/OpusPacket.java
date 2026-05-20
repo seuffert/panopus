@@ -22,6 +22,8 @@ public final class OpusPacket {
     /**
      * Returns the bandwidth encoded in the packet TOC byte.
      *
+     * @param packet encoded Opus packet
+     * @return the bandwidth encoded in the packet
      * @throws OpusException if {@code packet} is not a valid Opus packet
      */
     public static OpusBandwidth getBandwidth(byte[] packet) {
@@ -37,6 +39,8 @@ public final class OpusPacket {
     /**
      * Returns the number of channels encoded in the packet (1 or 2).
      *
+     * @param packet encoded Opus packet
+     * @return number of channels (1 or 2)
      * @throws OpusException if {@code packet} is not a valid Opus packet
      */
     public static int getNbChannels(byte[] packet) {
@@ -52,6 +56,8 @@ public final class OpusPacket {
     /**
      * Returns the number of Opus frames contained in the packet.
      *
+     * @param packet encoded Opus packet
+     * @return number of frames in the packet
      * @throws OpusException if {@code packet} is not a valid Opus packet
      */
     public static int getNbFrames(byte[] packet) {
@@ -75,6 +81,7 @@ public final class OpusPacket {
      *
      * @param packet     encoded Opus packet
      * @param sampleRate decoder output sample rate in Hz
+     * @return total number of PCM samples per channel in the packet
      * @throws OpusException if {@code packet} is not a valid Opus packet
      */
     public static int getNbSamples(byte[] packet, int sampleRate) {
@@ -94,6 +101,7 @@ public final class OpusPacket {
      *
      * @param packet     encoded Opus packet
      * @param sampleRate decoder output sample rate in Hz
+     * @return number of PCM samples per frame at the given sample rate
      * @throws OpusException if {@code packet} is not a valid Opus packet
      */
     public static int getSamplesPerFrame(byte[] packet, int sampleRate) {
@@ -112,6 +120,8 @@ public final class OpusPacket {
      * data.
      * Useful to decide whether to attempt FEC recovery on a previously lost packet.
      *
+     * @param packet encoded Opus packet
+     * @return {@code true} if the packet contains LBRR FEC data
      * @throws OpusException if {@code packet} is not a valid Opus packet
      */
     public static boolean hasLbrr(byte[] packet) {

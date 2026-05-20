@@ -120,11 +120,20 @@ public final class OpusEncoder implements AutoCloseable {
     // CTL — encoding mode
     // -------------------------------------------------------------------------
 
-    /** Changes the application mode after construction. */
+    /**
+     * Changes the application mode after construction.
+     *
+     * @param application the new application mode
+     */
     public void setApplication(OpusApplication application) {
         setInt(OpusLib.OPUS_SET_APPLICATION_REQUEST(), application.value());
     }
 
+    /**
+     * Returns the current application mode.
+     *
+     * @return the current application mode
+     */
     public OpusApplication getApplication() {
         return OpusApplication.fromValue(getInt(OpusLib.OPUS_GET_APPLICATION_REQUEST()));
     }
@@ -133,11 +142,18 @@ public final class OpusEncoder implements AutoCloseable {
      * Sets the signal type hint, allowing the encoder to optimise for voice or
      * music.
      * Use {@link OpusSignal#AUTO} to let the encoder decide.
+     *
+     * @param signal the signal type hint
      */
     public void setSignal(OpusSignal signal) {
         setInt(OpusLib.OPUS_SET_SIGNAL_REQUEST(), signal.value());
     }
 
+    /**
+     * Returns the current signal type hint.
+     *
+     * @return the current signal type hint
+     */
     public OpusSignal getSignal() {
         return OpusSignal.fromValue(getInt(OpusLib.OPUS_GET_SIGNAL_REQUEST()));
     }
@@ -149,20 +165,36 @@ public final class OpusEncoder implements AutoCloseable {
     /**
      * Sets the target bitrate in bits per second.
      * Use {@link #BITRATE_MAX} for the maximum supported bitrate.
+     *
+     * @param bitrate target bitrate in bits per second
      */
     public void setBitrate(int bitrate) {
         setInt(OpusLib.OPUS_SET_BITRATE_REQUEST(), bitrate);
     }
 
+    /**
+     * Returns the current target bitrate in bits per second.
+     *
+     * @return current target bitrate in bits per second
+     */
     public int getBitrate() {
         return getInt(OpusLib.OPUS_GET_BITRATE_REQUEST());
     }
 
-    /** Sets encoding complexity (0–10, higher = better quality / more CPU). */
+    /**
+     * Sets encoding complexity (0–10, higher = better quality / more CPU).
+     *
+     * @param complexity complexity level from 0 (lowest) to 10 (highest)
+     */
     public void setComplexity(int complexity) {
         setInt(OpusLib.OPUS_SET_COMPLEXITY_REQUEST(), complexity);
     }
 
+    /**
+     * Returns the current encoding complexity level (0–10).
+     *
+     * @return complexity level from 0 (lowest) to 10 (highest)
+     */
     public int getComplexity() {
         return getInt(OpusLib.OPUS_GET_COMPLEXITY_REQUEST());
     }
@@ -171,20 +203,36 @@ public final class OpusEncoder implements AutoCloseable {
      * Sets the assumed bit depth of the input PCM (8–24).
      * Helps the encoder avoid unnecessary noise shaping below the source bit depth.
      * Default is 24.
+     *
+     * @param depth input PCM bit depth (8–24)
      */
     public void setLsbDepth(int depth) {
         setInt(OpusLib.OPUS_SET_LSB_DEPTH_REQUEST(), depth);
     }
 
+    /**
+     * Returns the assumed input PCM bit depth.
+     *
+     * @return input PCM bit depth (8–24)
+     */
     public int getLsbDepth() {
         return getInt(OpusLib.OPUS_GET_LSB_DEPTH_REQUEST());
     }
 
-    /** Enables or disables variable bitrate. */
+    /**
+     * Enables or disables variable bitrate.
+     *
+     * @param enable {@code true} to enable VBR, {@code false} for CBR
+     */
     public void setVbr(boolean enable) {
         setInt(OpusLib.OPUS_SET_VBR_REQUEST(), enable ? 1 : 0);
     }
 
+    /**
+     * Returns {@code true} if variable bitrate is enabled.
+     *
+     * @return {@code true} if VBR is enabled
+     */
     public boolean getVbr() {
         return getInt(OpusLib.OPUS_GET_VBR_REQUEST()) != 0;
     }
@@ -194,11 +242,18 @@ public final class OpusEncoder implements AutoCloseable {
      * When enabled, the encoder embeds redundant data so the decoder can
      * recover a lost packet from the next one. Pair with
      * {@link #setPacketLossPerc}.
+     *
+     * @param enable {@code true} to enable in-band FEC
      */
     public void setInbandFec(boolean enable) {
         setInt(OpusLib.OPUS_SET_INBAND_FEC_REQUEST(), enable ? 1 : 0);
     }
 
+    /**
+     * Returns {@code true} if in-band FEC is enabled.
+     *
+     * @return {@code true} if in-band FEC is enabled
+     */
     public boolean getInbandFec() {
         return getInt(OpusLib.OPUS_GET_INBAND_FEC_REQUEST()) != 0;
     }
@@ -206,11 +261,18 @@ public final class OpusEncoder implements AutoCloseable {
     /**
      * Sets the expected packet loss percentage (0–100).
      * The encoder uses this to tune FEC redundancy and bitrate allocation.
+     *
+     * @param percent expected packet loss percentage (0–100)
      */
     public void setPacketLossPerc(int percent) {
         setInt(OpusLib.OPUS_SET_PACKET_LOSS_PERC_REQUEST(), percent);
     }
 
+    /**
+     * Returns the expected packet loss percentage.
+     *
+     * @return expected packet loss percentage (0–100)
+     */
     public int getPacketLossPerc() {
         return getInt(OpusLib.OPUS_GET_PACKET_LOSS_PERC_REQUEST());
     }
@@ -219,16 +281,27 @@ public final class OpusEncoder implements AutoCloseable {
      * Enables discontinuous transmission (DTX).
      * The encoder emits no packets during silence, saving bandwidth.
      * Check {@link #getInDtx()} to know when a silence period is active.
+     *
+     * @param enable {@code true} to enable DTX
      */
     public void setDtx(boolean enable) {
         setInt(OpusLib.OPUS_SET_DTX_REQUEST(), enable ? 1 : 0);
     }
 
+    /**
+     * Returns {@code true} if discontinuous transmission is enabled.
+     *
+     * @return {@code true} if DTX is enabled
+     */
     public boolean getDtx() {
         return getInt(OpusLib.OPUS_GET_DTX_REQUEST()) != 0;
     }
 
-    /** Returns {@code true} if the encoder is currently in a DTX silence period. */
+    /**
+     * Returns {@code true} if the encoder is currently in a DTX silence period.
+     *
+     * @return {@code true} if the encoder is in DTX silence
+     */
     public boolean getInDtx() {
         return getInt(OpusLib.OPUS_GET_IN_DTX_REQUEST()) != 0;
     }
@@ -237,11 +310,18 @@ public final class OpusEncoder implements AutoCloseable {
      * Enables constrained VBR — the bitrate never exceeds the target set by
      * {@link #setBitrate}.
      * Useful when a strict bandwidth budget must be honoured.
+     *
+     * @param enable {@code true} to enable constrained VBR
      */
     public void setVbrConstraint(boolean enable) {
         setInt(OpusLib.OPUS_SET_VBR_CONSTRAINT_REQUEST(), enable ? 1 : 0);
     }
 
+    /**
+     * Returns {@code true} if constrained VBR is enabled.
+     *
+     * @return {@code true} if constrained VBR is enabled
+     */
     public boolean getVbrConstraint() {
         return getInt(OpusLib.OPUS_GET_VBR_CONSTRAINT_REQUEST()) != 0;
     }
@@ -253,11 +333,18 @@ public final class OpusEncoder implements AutoCloseable {
     /**
      * Forces an exact output bandwidth.
      * Use {@link OpusBandwidth#AUTO} to let the encoder decide.
+     *
+     * @param bandwidth the desired output bandwidth
      */
     public void setBandwidth(OpusBandwidth bandwidth) {
         setInt(OpusLib.OPUS_SET_BANDWIDTH_REQUEST(), bandwidth.value());
     }
 
+    /**
+     * Returns the current enforced output bandwidth.
+     *
+     * @return the current enforced output bandwidth
+     */
     public OpusBandwidth getBandwidth() {
         return OpusBandwidth.fromValue(getInt(OpusLib.OPUS_GET_BANDWIDTH_REQUEST()));
     }
@@ -265,12 +352,18 @@ public final class OpusEncoder implements AutoCloseable {
     /**
      * Sets an upper bound on the bandwidth.
      * Use {@link OpusBandwidth#AUTO} to remove the limit.
+     *
+     * @param bandwidth the maximum allowed output bandwidth
      */
     public void setMaxBandwidth(OpusBandwidth bandwidth) {
         setInt(OpusLib.OPUS_SET_MAX_BANDWIDTH_REQUEST(), bandwidth.value());
     }
 
-    /** Returns the current maximum bandwidth limit. */
+    /**
+     * Returns the current maximum bandwidth limit.
+     *
+     * @return the current maximum bandwidth
+     */
     public OpusBandwidth getMaxBandwidth() {
         return OpusBandwidth.fromValue(getInt(OpusLib.OPUS_GET_MAX_BANDWIDTH_REQUEST()));
     }
@@ -283,11 +376,18 @@ public final class OpusEncoder implements AutoCloseable {
      * Forces the number of output channels.
      * Use 1 for mono downmix, 2 for stereo, or {@code OpusLib.OPUS_AUTO()} to
      * follow the input.
+     *
+     * @param channels 1 for mono, 2 for stereo, or {@code OpusLib.OPUS_AUTO()} to follow the input
      */
     public void setForceChannels(int channels) {
         setInt(OpusLib.OPUS_SET_FORCE_CHANNELS_REQUEST(), channels);
     }
 
+    /**
+     * Returns the forced output channel count, or {@code OpusLib.OPUS_AUTO()} if not forced.
+     *
+     * @return 1 for mono, 2 for stereo, or {@code OpusLib.OPUS_AUTO()} if not forced
+     */
     public int getForceChannels() {
         return getInt(OpusLib.OPUS_GET_FORCE_CHANNELS_REQUEST());
     }
@@ -295,11 +395,18 @@ public final class OpusEncoder implements AutoCloseable {
     /**
      * Sets an explicit frame duration.
      * Use {@link OpusFrameSize#ARG} to let the encoder choose based on input size.
+     *
+     * @param frameSize the desired frame duration
      */
     public void setExpertFrameDuration(OpusFrameSize frameSize) {
         setInt(OpusLib.OPUS_SET_EXPERT_FRAME_DURATION_REQUEST(), frameSize.value());
     }
 
+    /**
+     * Returns the current explicit frame duration setting.
+     *
+     * @return the current frame duration setting
+     */
     public OpusFrameSize getExpertFrameDuration() {
         return OpusFrameSize.fromValue(getInt(OpusLib.OPUS_GET_EXPERT_FRAME_DURATION_REQUEST()));
     }
@@ -307,11 +414,18 @@ public final class OpusEncoder implements AutoCloseable {
     /**
      * Disables phase inversion for the stereo side channel.
      * Improves mono compatibility at a slight cost to stereo quality.
+     *
+     * @param disabled {@code true} to disable phase inversion
      */
     public void setPhaseInversionDisabled(boolean disabled) {
         setInt(OpusLib.OPUS_SET_PHASE_INVERSION_DISABLED_REQUEST(), disabled ? 1 : 0);
     }
 
+    /**
+     * Returns {@code true} if phase inversion is disabled.
+     *
+     * @return {@code true} if phase inversion is disabled
+     */
     public boolean getPhaseInversionDisabled() {
         return getInt(OpusLib.OPUS_GET_PHASE_INVERSION_DISABLED_REQUEST()) != 0;
     }
@@ -319,11 +433,18 @@ public final class OpusEncoder implements AutoCloseable {
     /**
      * Disables prediction, making every frame independently decodable (reduces
      * compression).
+     *
+     * @param disabled {@code true} to disable prediction
      */
     public void setPredictionDisabled(boolean disabled) {
         setInt(OpusLib.OPUS_SET_PREDICTION_DISABLED_REQUEST(), disabled ? 1 : 0);
     }
 
+    /**
+     * Returns {@code true} if prediction is disabled.
+     *
+     * @return {@code true} if prediction is disabled
+     */
     public boolean getPredictionDisabled() {
         return getInt(OpusLib.OPUS_GET_PREDICTION_DISABLED_REQUEST()) != 0;
     }
@@ -332,12 +453,20 @@ public final class OpusEncoder implements AutoCloseable {
     // CTL — diagnostics / info
     // -------------------------------------------------------------------------
 
-    /** Returns the codec lookahead in samples (encoder-added latency). */
+    /**
+     * Returns the codec lookahead in samples (encoder-added latency).
+     *
+     * @return lookahead in samples
+     */
     public int getLookahead() {
         return getInt(OpusLib.OPUS_GET_LOOKAHEAD_REQUEST());
     }
 
-    /** Returns the sample rate this encoder was created with. */
+    /**
+     * Returns the sample rate this encoder was created with.
+     *
+     * @return sample rate in Hz
+     */
     public int getSampleRate() {
         return getInt(OpusLib.OPUS_GET_SAMPLE_RATE_REQUEST());
     }
@@ -345,6 +474,8 @@ public final class OpusEncoder implements AutoCloseable {
     /**
      * Returns the number of channels this encoder was created with (1 = mono, 2 =
      * stereo).
+     *
+     * @return number of channels (1 or 2)
      */
     public int getChannels() {
         return channels;
@@ -352,6 +483,8 @@ public final class OpusEncoder implements AutoCloseable {
 
     /**
      * Returns the final range of the entropy coder — useful for bit-exact testing.
+     *
+     * @return the final range value of the entropy coder
      */
     public long getFinalRange() {
         return Integer.toUnsignedLong(getInt(OpusLib.OPUS_GET_FINAL_RANGE_REQUEST()));
@@ -361,6 +494,8 @@ public final class OpusEncoder implements AutoCloseable {
      * Returns the pitch period of the last encoded frame in samples.
      * Returns 0 if the encoder did not use pitch prediction.
      * Only meaningful in {@link OpusApplication#VOIP} mode.
+     *
+     * @return pitch period in samples, or 0 if pitch prediction was not used
      */
     public int getPitch() {
         return getInt(OpusLib.OPUS_GET_PITCH_REQUEST());

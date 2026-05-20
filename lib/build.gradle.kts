@@ -18,6 +18,20 @@ tasks.withType<JavaCompile>().configureEach {
     options.compilerArgs.add("-Werror")
 }
 
+tasks.withType<Javadoc> {
+    (options as StandardJavadocDocletOptions).apply {
+        // -Xdoclint/package:[-]<packages>
+        // Note: ".*" suffix means only sub-packages, NOT the package itself.
+        // Use both "pkg" and "pkg.*" to cover the package and all sub-packages.
+        addBooleanOption(
+            "Xdoclint/package:-org.seuffert.panopus.internal,-org.seuffert.panopus.internal.*",
+            true
+        )
+        // Keep internal out of the generated HTML output
+        addStringOption("exclude", "org.seuffert.panopus.internal")
+    }
+}
+
 testing {
     suites {
         // Configure the built-in test suite

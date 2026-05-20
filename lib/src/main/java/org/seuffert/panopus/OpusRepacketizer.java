@@ -90,7 +90,11 @@ public final class OpusRepacketizer implements AutoCloseable {
         checkError(OpusLib.opus_repacketizer_cat(rp, buf, packet.length));
     }
 
-    /** Returns the number of frames accumulated so far (0–48). */
+    /**
+     * Returns the number of frames accumulated so far.
+     *
+     * @return number of accumulated frames, in the range [0, 48]
+     */
     public int getNbFrames() {
         return OpusLib.opus_repacketizer_get_nb_frames(rp);
     }

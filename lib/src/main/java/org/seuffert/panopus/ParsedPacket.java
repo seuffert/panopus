@@ -20,6 +20,8 @@ public record ParsedPacket(byte toc, byte[][] frames, int payloadOffset) {
     /**
      * Returns the number of Opus frames in this packet (equivalent to
      * {@code frames().length}).
+     *
+     * @return the number of frames
      */
     public int nbFrames() {
         return frames.length;

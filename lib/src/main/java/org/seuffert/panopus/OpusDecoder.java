@@ -219,11 +219,18 @@ public final class OpusDecoder implements AutoCloseable {
     /**
      * Sets a gain adjustment in Q8 dB units (256 = +1 dB).
      * Range: -32768 to 32767.
+     *
+     * @param gain gain value in Q8 dB units
      */
     public void setGain(int gain) {
         setInt(OpusLib.OPUS_SET_GAIN_REQUEST(), gain);
     }
 
+    /**
+     * Returns the current output gain in Q8 dB units.
+     *
+     * @return gain value in Q8 dB units
+     */
     public int getGain() {
         return getInt(OpusLib.OPUS_GET_GAIN_REQUEST());
     }
@@ -231,11 +238,18 @@ public final class OpusDecoder implements AutoCloseable {
     /**
      * Disables phase inversion for the stereo side channel on decode.
      * Use for better mono compatibility.
+     *
+     * @param disabled {@code true} to disable phase inversion
      */
     public void setPhaseInversionDisabled(boolean disabled) {
         setInt(OpusLib.OPUS_SET_PHASE_INVERSION_DISABLED_REQUEST(), disabled ? 1 : 0);
     }
 
+    /**
+     * Returns {@code true} if phase inversion is disabled.
+     *
+     * @return {@code true} if phase inversion is disabled
+     */
     public boolean getPhaseInversionDisabled() {
         return getInt(OpusLib.OPUS_GET_PHASE_INVERSION_DISABLED_REQUEST()) != 0;
     }
@@ -244,24 +258,38 @@ public final class OpusDecoder implements AutoCloseable {
     // CTL — diagnostics / info
     // -------------------------------------------------------------------------
 
-    /** Returns the bandwidth of the last decoded packet. */
+    /**
+     * Returns the bandwidth of the last decoded packet.
+     *
+     * @return bandwidth of the last decoded packet
+     */
     public OpusBandwidth getLastBandwidth() {
         return OpusBandwidth.fromValue(getInt(OpusLib.OPUS_GET_BANDWIDTH_REQUEST()));
     }
 
     /**
      * Returns the final range of the entropy coder — useful for bit-exact testing.
+     *
+     * @return the final range value of the entropy coder
      */
     public long getFinalRange() {
         return Integer.toUnsignedLong(getInt(OpusLib.OPUS_GET_FINAL_RANGE_REQUEST()));
     }
 
-    /** Returns the duration in samples of the last decoded packet. */
+    /**
+     * Returns the duration in samples of the last decoded packet.
+     *
+     * @return duration in samples
+     */
     public int getLastPacketDuration() {
         return getInt(OpusLib.OPUS_GET_LAST_PACKET_DURATION_REQUEST());
     }
 
-    /** Returns the sample rate this decoder was created with. */
+    /**
+     * Returns the sample rate this decoder was created with.
+     *
+     * @return sample rate in Hz
+     */
     public int getSampleRate() {
         return getInt(OpusLib.OPUS_GET_SAMPLE_RATE_REQUEST());
     }
@@ -269,6 +297,8 @@ public final class OpusDecoder implements AutoCloseable {
     /**
      * Returns the number of channels this decoder was created with (1 = mono, 2 =
      * stereo).
+     *
+     * @return number of channels (1 or 2)
      */
     public int getChannels() {
         return channels;
@@ -278,6 +308,8 @@ public final class OpusDecoder implements AutoCloseable {
      * Returns the pitch period of the last decoded frame in samples.
      * Returns 0 if the last frame was not voiced.
      * Useful for voice activity detection on the receive path.
+     *
+     * @return pitch period in samples, or 0 if the last frame was not voiced
      */
     public int getPitch() {
         return getInt(OpusLib.OPUS_GET_PITCH_REQUEST());
@@ -286,6 +318,8 @@ public final class OpusDecoder implements AutoCloseable {
     /**
      * Returns {@code true} if the decoder is currently in a DTX silence period
      * (i.e. the last packet decoded was a comfort-noise or DTX frame).
+     *
+     * @return {@code true} if the decoder is in a DTX silence period
      */
     public boolean getInDtx() {
         return getInt(OpusLib.OPUS_GET_IN_DTX_REQUEST()) != 0;

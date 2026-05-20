@@ -7,7 +7,9 @@ public enum OpusSignal {
 
     /** Let the encoder decide based on the input. */
     AUTO(OpusLib.OPUS_AUTO()),
+    /** Optimise for voice signals. */
     VOICE(OpusLib.OPUS_SIGNAL_VOICE()),
+    /** Optimise for music signals. */
     MUSIC(OpusLib.OPUS_SIGNAL_MUSIC());
 
     private final int value;
@@ -16,10 +18,22 @@ public enum OpusSignal {
         this.value = value;
     }
 
+    /**
+     * Returns the native integer constant for this signal type.
+     *
+     * @return the native Opus signal constant
+     */
     public int value() {
         return value;
     }
 
+    /**
+     * Returns the {@code OpusSignal} for the given native constant.
+     *
+     * @param value the native Opus signal constant
+     * @return the corresponding {@code OpusSignal}
+     * @throws OpusException if {@code value} does not match any known constant
+     */
     public static OpusSignal fromValue(int value) {
         for (OpusSignal s : values()) {
             if (s.value == value)

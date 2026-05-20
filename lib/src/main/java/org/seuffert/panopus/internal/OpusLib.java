@@ -29,7 +29,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_OK = (int) 0L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_OK 0
+     * {@snippet lang = c :
+     * #define OPUS_OK 0
      * }
      */
     public static int OPUS_OK() {
@@ -39,7 +40,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_SET_APPLICATION_REQUEST = (int) 4000L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_SET_APPLICATION_REQUEST 4000
+     * {@snippet lang = c :
+     * #define OPUS_SET_APPLICATION_REQUEST 4000
      * }
      */
     public static int OPUS_SET_APPLICATION_REQUEST() {
@@ -49,7 +51,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_GET_APPLICATION_REQUEST = (int) 4001L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_GET_APPLICATION_REQUEST 4001
+     * {@snippet lang = c :
+     * #define OPUS_GET_APPLICATION_REQUEST 4001
      * }
      */
     public static int OPUS_GET_APPLICATION_REQUEST() {
@@ -59,7 +62,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_SET_BITRATE_REQUEST = (int) 4002L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_SET_BITRATE_REQUEST 4002
+     * {@snippet lang = c :
+     * #define OPUS_SET_BITRATE_REQUEST 4002
      * }
      */
     public static int OPUS_SET_BITRATE_REQUEST() {
@@ -69,7 +73,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_GET_BITRATE_REQUEST = (int) 4003L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_GET_BITRATE_REQUEST 4003
+     * {@snippet lang = c :
+     * #define OPUS_GET_BITRATE_REQUEST 4003
      * }
      */
     public static int OPUS_GET_BITRATE_REQUEST() {
@@ -79,7 +84,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_SET_MAX_BANDWIDTH_REQUEST = (int) 4004L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_SET_MAX_BANDWIDTH_REQUEST 4004
+     * {@snippet lang = c :
+     * #define OPUS_SET_MAX_BANDWIDTH_REQUEST 4004
      * }
      */
     public static int OPUS_SET_MAX_BANDWIDTH_REQUEST() {
@@ -89,7 +95,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_GET_MAX_BANDWIDTH_REQUEST = (int) 4005L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_GET_MAX_BANDWIDTH_REQUEST 4005
+     * {@snippet lang = c :
+     * #define OPUS_GET_MAX_BANDWIDTH_REQUEST 4005
      * }
      */
     public static int OPUS_GET_MAX_BANDWIDTH_REQUEST() {
@@ -99,7 +106,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_SET_VBR_REQUEST = (int) 4006L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_SET_VBR_REQUEST 4006
+     * {@snippet lang = c :
+     * #define OPUS_SET_VBR_REQUEST 4006
      * }
      */
     public static int OPUS_SET_VBR_REQUEST() {
@@ -109,7 +117,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_GET_VBR_REQUEST = (int) 4007L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_GET_VBR_REQUEST 4007
+     * {@snippet lang = c :
+     * #define OPUS_GET_VBR_REQUEST 4007
      * }
      */
     public static int OPUS_GET_VBR_REQUEST() {
@@ -119,7 +128,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_SET_BANDWIDTH_REQUEST = (int) 4008L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_SET_BANDWIDTH_REQUEST 4008
+     * {@snippet lang = c :
+     * #define OPUS_SET_BANDWIDTH_REQUEST 4008
      * }
      */
     public static int OPUS_SET_BANDWIDTH_REQUEST() {
@@ -129,7 +139,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_GET_BANDWIDTH_REQUEST = (int) 4009L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_GET_BANDWIDTH_REQUEST 4009
+     * {@snippet lang = c :
+     * #define OPUS_GET_BANDWIDTH_REQUEST 4009
      * }
      */
     public static int OPUS_GET_BANDWIDTH_REQUEST() {
@@ -139,7 +150,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_SET_COMPLEXITY_REQUEST = (int) 4010L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_SET_COMPLEXITY_REQUEST 4010
+     * {@snippet lang = c :
+     * #define OPUS_SET_COMPLEXITY_REQUEST 4010
      * }
      */
     public static int OPUS_SET_COMPLEXITY_REQUEST() {
@@ -149,7 +161,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_GET_COMPLEXITY_REQUEST = (int) 4011L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_GET_COMPLEXITY_REQUEST 4011
+     * {@snippet lang = c :
+     * #define OPUS_GET_COMPLEXITY_REQUEST 4011
      * }
      */
     public static int OPUS_GET_COMPLEXITY_REQUEST() {
@@ -159,7 +172,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_SET_INBAND_FEC_REQUEST = (int) 4012L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_SET_INBAND_FEC_REQUEST 4012
+     * {@snippet lang = c :
+     * #define OPUS_SET_INBAND_FEC_REQUEST 4012
      * }
      */
     public static int OPUS_SET_INBAND_FEC_REQUEST() {
@@ -169,7 +183,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_GET_INBAND_FEC_REQUEST = (int) 4013L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_GET_INBAND_FEC_REQUEST 4013
+     * {@snippet lang = c :
+     * #define OPUS_GET_INBAND_FEC_REQUEST 4013
      * }
      */
     public static int OPUS_GET_INBAND_FEC_REQUEST() {
@@ -179,7 +194,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_SET_PACKET_LOSS_PERC_REQUEST = (int) 4014L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_SET_PACKET_LOSS_PERC_REQUEST 4014
+     * {@snippet lang = c :
+     * #define OPUS_SET_PACKET_LOSS_PERC_REQUEST 4014
      * }
      */
     public static int OPUS_SET_PACKET_LOSS_PERC_REQUEST() {
@@ -189,7 +205,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_GET_PACKET_LOSS_PERC_REQUEST = (int) 4015L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_GET_PACKET_LOSS_PERC_REQUEST 4015
+     * {@snippet lang = c :
+     * #define OPUS_GET_PACKET_LOSS_PERC_REQUEST 4015
      * }
      */
     public static int OPUS_GET_PACKET_LOSS_PERC_REQUEST() {
@@ -199,7 +216,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_SET_DTX_REQUEST = (int) 4016L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_SET_DTX_REQUEST 4016
+     * {@snippet lang = c :
+     * #define OPUS_SET_DTX_REQUEST 4016
      * }
      */
     public static int OPUS_SET_DTX_REQUEST() {
@@ -209,7 +227,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_GET_DTX_REQUEST = (int) 4017L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_GET_DTX_REQUEST 4017
+     * {@snippet lang = c :
+     * #define OPUS_GET_DTX_REQUEST 4017
      * }
      */
     public static int OPUS_GET_DTX_REQUEST() {
@@ -219,7 +238,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_SET_VBR_CONSTRAINT_REQUEST = (int) 4020L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_SET_VBR_CONSTRAINT_REQUEST 4020
+     * {@snippet lang = c :
+     * #define OPUS_SET_VBR_CONSTRAINT_REQUEST 4020
      * }
      */
     public static int OPUS_SET_VBR_CONSTRAINT_REQUEST() {
@@ -229,7 +249,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_GET_VBR_CONSTRAINT_REQUEST = (int) 4021L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_GET_VBR_CONSTRAINT_REQUEST 4021
+     * {@snippet lang = c :
+     * #define OPUS_GET_VBR_CONSTRAINT_REQUEST 4021
      * }
      */
     public static int OPUS_GET_VBR_CONSTRAINT_REQUEST() {
@@ -239,7 +260,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_SET_FORCE_CHANNELS_REQUEST = (int) 4022L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_SET_FORCE_CHANNELS_REQUEST 4022
+     * {@snippet lang = c :
+     * #define OPUS_SET_FORCE_CHANNELS_REQUEST 4022
      * }
      */
     public static int OPUS_SET_FORCE_CHANNELS_REQUEST() {
@@ -249,7 +271,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_GET_FORCE_CHANNELS_REQUEST = (int) 4023L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_GET_FORCE_CHANNELS_REQUEST 4023
+     * {@snippet lang = c :
+     * #define OPUS_GET_FORCE_CHANNELS_REQUEST 4023
      * }
      */
     public static int OPUS_GET_FORCE_CHANNELS_REQUEST() {
@@ -259,7 +282,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_SET_SIGNAL_REQUEST = (int) 4024L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_SET_SIGNAL_REQUEST 4024
+     * {@snippet lang = c :
+     * #define OPUS_SET_SIGNAL_REQUEST 4024
      * }
      */
     public static int OPUS_SET_SIGNAL_REQUEST() {
@@ -269,7 +293,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_GET_SIGNAL_REQUEST = (int) 4025L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_GET_SIGNAL_REQUEST 4025
+     * {@snippet lang = c :
+     * #define OPUS_GET_SIGNAL_REQUEST 4025
      * }
      */
     public static int OPUS_GET_SIGNAL_REQUEST() {
@@ -279,7 +304,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_GET_LOOKAHEAD_REQUEST = (int) 4027L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_GET_LOOKAHEAD_REQUEST 4027
+     * {@snippet lang = c :
+     * #define OPUS_GET_LOOKAHEAD_REQUEST 4027
      * }
      */
     public static int OPUS_GET_LOOKAHEAD_REQUEST() {
@@ -289,7 +315,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_GET_SAMPLE_RATE_REQUEST = (int) 4029L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_GET_SAMPLE_RATE_REQUEST 4029
+     * {@snippet lang = c :
+     * #define OPUS_GET_SAMPLE_RATE_REQUEST 4029
      * }
      */
     public static int OPUS_GET_SAMPLE_RATE_REQUEST() {
@@ -299,7 +326,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_GET_FINAL_RANGE_REQUEST = (int) 4031L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_GET_FINAL_RANGE_REQUEST 4031
+     * {@snippet lang = c :
+     * #define OPUS_GET_FINAL_RANGE_REQUEST 4031
      * }
      */
     public static int OPUS_GET_FINAL_RANGE_REQUEST() {
@@ -309,7 +337,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_GET_PITCH_REQUEST = (int) 4033L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_GET_PITCH_REQUEST 4033
+     * {@snippet lang = c :
+     * #define OPUS_GET_PITCH_REQUEST 4033
      * }
      */
     public static int OPUS_GET_PITCH_REQUEST() {
@@ -319,7 +348,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_SET_GAIN_REQUEST = (int) 4034L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_SET_GAIN_REQUEST 4034
+     * {@snippet lang = c :
+     * #define OPUS_SET_GAIN_REQUEST 4034
      * }
      */
     public static int OPUS_SET_GAIN_REQUEST() {
@@ -329,7 +359,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_GET_GAIN_REQUEST = (int) 4045L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_GET_GAIN_REQUEST 4045
+     * {@snippet lang = c :
+     * #define OPUS_GET_GAIN_REQUEST 4045
      * }
      */
     public static int OPUS_GET_GAIN_REQUEST() {
@@ -339,7 +370,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_SET_LSB_DEPTH_REQUEST = (int) 4036L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_SET_LSB_DEPTH_REQUEST 4036
+     * {@snippet lang = c :
+     * #define OPUS_SET_LSB_DEPTH_REQUEST 4036
      * }
      */
     public static int OPUS_SET_LSB_DEPTH_REQUEST() {
@@ -349,7 +381,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_GET_LSB_DEPTH_REQUEST = (int) 4037L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_GET_LSB_DEPTH_REQUEST 4037
+     * {@snippet lang = c :
+     * #define OPUS_GET_LSB_DEPTH_REQUEST 4037
      * }
      */
     public static int OPUS_GET_LSB_DEPTH_REQUEST() {
@@ -359,7 +392,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_GET_LAST_PACKET_DURATION_REQUEST = (int) 4039L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_GET_LAST_PACKET_DURATION_REQUEST 4039
+     * {@snippet lang = c :
+     * #define OPUS_GET_LAST_PACKET_DURATION_REQUEST 4039
      * }
      */
     public static int OPUS_GET_LAST_PACKET_DURATION_REQUEST() {
@@ -369,7 +403,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_SET_EXPERT_FRAME_DURATION_REQUEST = (int) 4040L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_SET_EXPERT_FRAME_DURATION_REQUEST 4040
+     * {@snippet lang = c :
+     * #define OPUS_SET_EXPERT_FRAME_DURATION_REQUEST 4040
      * }
      */
     public static int OPUS_SET_EXPERT_FRAME_DURATION_REQUEST() {
@@ -379,7 +414,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_GET_EXPERT_FRAME_DURATION_REQUEST = (int) 4041L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_GET_EXPERT_FRAME_DURATION_REQUEST 4041
+     * {@snippet lang = c :
+     * #define OPUS_GET_EXPERT_FRAME_DURATION_REQUEST 4041
      * }
      */
     public static int OPUS_GET_EXPERT_FRAME_DURATION_REQUEST() {
@@ -389,7 +425,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_SET_PREDICTION_DISABLED_REQUEST = (int) 4042L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_SET_PREDICTION_DISABLED_REQUEST 4042
+     * {@snippet lang = c :
+     * #define OPUS_SET_PREDICTION_DISABLED_REQUEST 4042
      * }
      */
     public static int OPUS_SET_PREDICTION_DISABLED_REQUEST() {
@@ -399,7 +436,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_GET_PREDICTION_DISABLED_REQUEST = (int) 4043L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_GET_PREDICTION_DISABLED_REQUEST 4043
+     * {@snippet lang = c :
+     * #define OPUS_GET_PREDICTION_DISABLED_REQUEST 4043
      * }
      */
     public static int OPUS_GET_PREDICTION_DISABLED_REQUEST() {
@@ -409,7 +447,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_SET_PHASE_INVERSION_DISABLED_REQUEST = (int) 4046L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_SET_PHASE_INVERSION_DISABLED_REQUEST 4046
+     * {@snippet lang = c :
+     * #define OPUS_SET_PHASE_INVERSION_DISABLED_REQUEST 4046
      * }
      */
     public static int OPUS_SET_PHASE_INVERSION_DISABLED_REQUEST() {
@@ -419,7 +458,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_GET_PHASE_INVERSION_DISABLED_REQUEST = (int) 4047L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_GET_PHASE_INVERSION_DISABLED_REQUEST 4047
+     * {@snippet lang = c :
+     * #define OPUS_GET_PHASE_INVERSION_DISABLED_REQUEST 4047
      * }
      */
     public static int OPUS_GET_PHASE_INVERSION_DISABLED_REQUEST() {
@@ -429,7 +469,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_GET_IN_DTX_REQUEST = (int) 4049L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_GET_IN_DTX_REQUEST 4049
+     * {@snippet lang = c :
+     * #define OPUS_GET_IN_DTX_REQUEST 4049
      * }
      */
     public static int OPUS_GET_IN_DTX_REQUEST() {
@@ -439,7 +480,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_SET_DRED_DURATION_REQUEST = (int) 4050L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_SET_DRED_DURATION_REQUEST 4050
+     * {@snippet lang = c :
+     * #define OPUS_SET_DRED_DURATION_REQUEST 4050
      * }
      */
     public static int OPUS_SET_DRED_DURATION_REQUEST() {
@@ -449,7 +491,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_GET_DRED_DURATION_REQUEST = (int) 4051L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_GET_DRED_DURATION_REQUEST 4051
+     * {@snippet lang = c :
+     * #define OPUS_GET_DRED_DURATION_REQUEST 4051
      * }
      */
     public static int OPUS_GET_DRED_DURATION_REQUEST() {
@@ -459,7 +502,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_SET_DNN_BLOB_REQUEST = (int) 4052L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_SET_DNN_BLOB_REQUEST 4052
+     * {@snippet lang = c :
+     * #define OPUS_SET_DNN_BLOB_REQUEST 4052
      * }
      */
     public static int OPUS_SET_DNN_BLOB_REQUEST() {
@@ -469,7 +513,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_APPLICATION_VOIP = (int) 2048L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_APPLICATION_VOIP 2048
+     * {@snippet lang = c :
+     * #define OPUS_APPLICATION_VOIP 2048
      * }
      */
     public static int OPUS_APPLICATION_VOIP() {
@@ -479,7 +524,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_APPLICATION_AUDIO = (int) 2049L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_APPLICATION_AUDIO 2049
+     * {@snippet lang = c :
+     * #define OPUS_APPLICATION_AUDIO 2049
      * }
      */
     public static int OPUS_APPLICATION_AUDIO() {
@@ -489,7 +535,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_APPLICATION_RESTRICTED_LOWDELAY = (int) 2051L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_APPLICATION_RESTRICTED_LOWDELAY 2051
+     * {@snippet lang = c :
+     * #define OPUS_APPLICATION_RESTRICTED_LOWDELAY 2051
      * }
      */
     public static int OPUS_APPLICATION_RESTRICTED_LOWDELAY() {
@@ -499,7 +546,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_SIGNAL_VOICE = (int) 3001L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_SIGNAL_VOICE 3001
+     * {@snippet lang = c :
+     * #define OPUS_SIGNAL_VOICE 3001
      * }
      */
     public static int OPUS_SIGNAL_VOICE() {
@@ -509,7 +557,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_SIGNAL_MUSIC = (int) 3002L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_SIGNAL_MUSIC 3002
+     * {@snippet lang = c :
+     * #define OPUS_SIGNAL_MUSIC 3002
      * }
      */
     public static int OPUS_SIGNAL_MUSIC() {
@@ -519,7 +568,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_BANDWIDTH_NARROWBAND = (int) 1101L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_BANDWIDTH_NARROWBAND 1101
+     * {@snippet lang = c :
+     * #define OPUS_BANDWIDTH_NARROWBAND 1101
      * }
      */
     public static int OPUS_BANDWIDTH_NARROWBAND() {
@@ -529,7 +579,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_BANDWIDTH_MEDIUMBAND = (int) 1102L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_BANDWIDTH_MEDIUMBAND 1102
+     * {@snippet lang = c :
+     * #define OPUS_BANDWIDTH_MEDIUMBAND 1102
      * }
      */
     public static int OPUS_BANDWIDTH_MEDIUMBAND() {
@@ -539,7 +590,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_BANDWIDTH_WIDEBAND = (int) 1103L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_BANDWIDTH_WIDEBAND 1103
+     * {@snippet lang = c :
+     * #define OPUS_BANDWIDTH_WIDEBAND 1103
      * }
      */
     public static int OPUS_BANDWIDTH_WIDEBAND() {
@@ -549,7 +601,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_BANDWIDTH_SUPERWIDEBAND = (int) 1104L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_BANDWIDTH_SUPERWIDEBAND 1104
+     * {@snippet lang = c :
+     * #define OPUS_BANDWIDTH_SUPERWIDEBAND 1104
      * }
      */
     public static int OPUS_BANDWIDTH_SUPERWIDEBAND() {
@@ -559,7 +612,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_BANDWIDTH_FULLBAND = (int) 1105L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_BANDWIDTH_FULLBAND 1105
+     * {@snippet lang = c :
+     * #define OPUS_BANDWIDTH_FULLBAND 1105
      * }
      */
     public static int OPUS_BANDWIDTH_FULLBAND() {
@@ -569,7 +623,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_FRAMESIZE_ARG = (int) 5000L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_FRAMESIZE_ARG 5000
+     * {@snippet lang = c :
+     * #define OPUS_FRAMESIZE_ARG 5000
      * }
      */
     public static int OPUS_FRAMESIZE_ARG() {
@@ -579,7 +634,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_FRAMESIZE_2_5_MS = (int) 5001L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_FRAMESIZE_2_5_MS 5001
+     * {@snippet lang = c :
+     * #define OPUS_FRAMESIZE_2_5_MS 5001
      * }
      */
     public static int OPUS_FRAMESIZE_2_5_MS() {
@@ -589,7 +645,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_FRAMESIZE_5_MS = (int) 5002L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_FRAMESIZE_5_MS 5002
+     * {@snippet lang = c :
+     * #define OPUS_FRAMESIZE_5_MS 5002
      * }
      */
     public static int OPUS_FRAMESIZE_5_MS() {
@@ -599,7 +656,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_FRAMESIZE_10_MS = (int) 5003L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_FRAMESIZE_10_MS 5003
+     * {@snippet lang = c :
+     * #define OPUS_FRAMESIZE_10_MS 5003
      * }
      */
     public static int OPUS_FRAMESIZE_10_MS() {
@@ -609,7 +667,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_FRAMESIZE_20_MS = (int) 5004L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_FRAMESIZE_20_MS 5004
+     * {@snippet lang = c :
+     * #define OPUS_FRAMESIZE_20_MS 5004
      * }
      */
     public static int OPUS_FRAMESIZE_20_MS() {
@@ -619,7 +678,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_FRAMESIZE_40_MS = (int) 5005L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_FRAMESIZE_40_MS 5005
+     * {@snippet lang = c :
+     * #define OPUS_FRAMESIZE_40_MS 5005
      * }
      */
     public static int OPUS_FRAMESIZE_40_MS() {
@@ -629,7 +689,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_FRAMESIZE_60_MS = (int) 5006L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_FRAMESIZE_60_MS 5006
+     * {@snippet lang = c :
+     * #define OPUS_FRAMESIZE_60_MS 5006
      * }
      */
     public static int OPUS_FRAMESIZE_60_MS() {
@@ -639,7 +700,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_FRAMESIZE_80_MS = (int) 5007L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_FRAMESIZE_80_MS 5007
+     * {@snippet lang = c :
+     * #define OPUS_FRAMESIZE_80_MS 5007
      * }
      */
     public static int OPUS_FRAMESIZE_80_MS() {
@@ -649,7 +711,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_FRAMESIZE_100_MS = (int) 5008L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_FRAMESIZE_100_MS 5008
+     * {@snippet lang = c :
+     * #define OPUS_FRAMESIZE_100_MS 5008
      * }
      */
     public static int OPUS_FRAMESIZE_100_MS() {
@@ -659,7 +722,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_FRAMESIZE_120_MS = (int) 5009L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_FRAMESIZE_120_MS 5009
+     * {@snippet lang = c :
+     * #define OPUS_FRAMESIZE_120_MS 5009
      * }
      */
     public static int OPUS_FRAMESIZE_120_MS() {
@@ -669,7 +733,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_RESET_STATE = (int) 4028L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_RESET_STATE 4028
+     * {@snippet lang = c :
+     * #define OPUS_RESET_STATE 4028
      * }
      */
     public static int OPUS_RESET_STATE() {
@@ -677,42 +742,50 @@ public class OpusLib extends OpusLib$shared {
     }
 
     /**
-     * {@snippet lang = c : * typedef int8_t opus_int8
+     * {@snippet lang = c :
+     * typedef int8_t opus_int8
      * }
      */
     public static final OfByte opus_int8 = OpusLib.C_CHAR;
     /**
-     * {@snippet lang = c : * typedef uint8_t opus_uint8
+     * {@snippet lang = c :
+     * typedef uint8_t opus_uint8
      * }
      */
     public static final OfByte opus_uint8 = OpusLib.C_CHAR;
     /**
-     * {@snippet lang = c : * typedef int16_t opus_int16
+     * {@snippet lang = c :
+     * typedef int16_t opus_int16
      * }
      */
     public static final OfShort opus_int16 = OpusLib.C_SHORT;
     /**
-     * {@snippet lang = c : * typedef uint16_t opus_uint16
+     * {@snippet lang = c :
+     * typedef uint16_t opus_uint16
      * }
      */
     public static final OfShort opus_uint16 = OpusLib.C_SHORT;
     /**
-     * {@snippet lang = c : * typedef int32_t opus_int32
+     * {@snippet lang = c :
+     * typedef int32_t opus_int32
      * }
      */
     public static final OfInt opus_int32 = OpusLib.C_INT;
     /**
-     * {@snippet lang = c : * typedef uint32_t opus_uint32
+     * {@snippet lang = c :
+     * typedef uint32_t opus_uint32
      * }
      */
     public static final OfInt opus_uint32 = OpusLib.C_INT;
     /**
-     * {@snippet lang = c : * typedef int64_t opus_int64
+     * {@snippet lang = c :
+     * typedef int64_t opus_int64
      * }
      */
     public static final OfLong opus_int64 = OpusLib.C_LONG;
     /**
-     * {@snippet lang = c : * typedef uint64_t opus_uint64
+     * {@snippet lang = c :
+     * typedef uint64_t opus_uint64
      * }
      */
     public static final OfLong opus_uint64 = OpusLib.C_LONG;
@@ -729,7 +802,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Function descriptor for:
-     * {@snippet lang = c : * const char *opus_strerror(int error)
+     * {@snippet lang = c :
+     * const char *opus_strerror(int error)
      * }
      */
     public static FunctionDescriptor opus_strerror$descriptor() {
@@ -738,7 +812,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Downcall method handle for:
-     * {@snippet lang = c : * const char *opus_strerror(int error)
+     * {@snippet lang = c :
+     * const char *opus_strerror(int error)
      * }
      */
     public static MethodHandle opus_strerror$handle() {
@@ -747,7 +822,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Address for:
-     * {@snippet lang = c : * const char *opus_strerror(int error)
+     * {@snippet lang = c :
+     * const char *opus_strerror(int error)
      * }
      */
     public static MemorySegment opus_strerror$address() {
@@ -755,7 +831,8 @@ public class OpusLib extends OpusLib$shared {
     }
 
     /**
-     * {@snippet lang = c : * const char *opus_strerror(int error)
+     * {@snippet lang = c :
+     * const char *opus_strerror(int error)
      * }
      */
     public static MemorySegment opus_strerror(int error) {
@@ -783,7 +860,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Function descriptor for:
-     * {@snippet lang = c : * const char *opus_get_version_string()
+     * {@snippet lang = c :
+     * const char *opus_get_version_string()
      * }
      */
     public static FunctionDescriptor opus_get_version_string$descriptor() {
@@ -792,7 +870,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Downcall method handle for:
-     * {@snippet lang = c : * const char *opus_get_version_string()
+     * {@snippet lang = c :
+     * const char *opus_get_version_string()
      * }
      */
     public static MethodHandle opus_get_version_string$handle() {
@@ -801,7 +880,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Address for:
-     * {@snippet lang = c : * const char *opus_get_version_string()
+     * {@snippet lang = c :
+     * const char *opus_get_version_string()
      * }
      */
     public static MemorySegment opus_get_version_string$address() {
@@ -809,7 +889,8 @@ public class OpusLib extends OpusLib$shared {
     }
 
     /**
-     * {@snippet lang = c : * const char *opus_get_version_string()
+     * {@snippet lang = c :
+     * const char *opus_get_version_string()
      * }
      */
     public static MemorySegment opus_get_version_string() {
@@ -838,7 +919,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Function descriptor for:
-     * {@snippet lang = c : * int opus_encoder_get_size(int channels)
+     * {@snippet lang = c :
+     * int opus_encoder_get_size(int channels)
      * }
      */
     public static FunctionDescriptor opus_encoder_get_size$descriptor() {
@@ -847,7 +929,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Downcall method handle for:
-     * {@snippet lang = c : * int opus_encoder_get_size(int channels)
+     * {@snippet lang = c :
+     * int opus_encoder_get_size(int channels)
      * }
      */
     public static MethodHandle opus_encoder_get_size$handle() {
@@ -856,7 +939,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Address for:
-     * {@snippet lang = c : * int opus_encoder_get_size(int channels)
+     * {@snippet lang = c :
+     * int opus_encoder_get_size(int channels)
      * }
      */
     public static MemorySegment opus_encoder_get_size$address() {
@@ -864,7 +948,8 @@ public class OpusLib extends OpusLib$shared {
     }
 
     /**
-     * {@snippet lang = c : * int opus_encoder_get_size(int channels)
+     * {@snippet lang = c :
+     * int opus_encoder_get_size(int channels)
      * }
      */
     public static int opus_encoder_get_size(int channels) {
@@ -896,8 +981,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Function descriptor for:
-     * {@snippet lang = c
-     * : * OpusEncoder *opus_encoder_create(opus_int32 Fs, int channels, int application, int *error)
+     * {@snippet lang = c :
+     * OpusEncoder *opus_encoder_create(opus_int32 Fs, int channels, int application, int *error)
      * }
      */
     public static FunctionDescriptor opus_encoder_create$descriptor() {
@@ -906,8 +991,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Downcall method handle for:
-     * {@snippet lang = c
-     * : * OpusEncoder *opus_encoder_create(opus_int32 Fs, int channels, int application, int *error)
+     * {@snippet lang = c :
+     * OpusEncoder *opus_encoder_create(opus_int32 Fs, int channels, int application, int *error)
      * }
      */
     public static MethodHandle opus_encoder_create$handle() {
@@ -916,8 +1001,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Address for:
-     * {@snippet lang = c
-     * : * OpusEncoder *opus_encoder_create(opus_int32 Fs, int channels, int application, int *error)
+     * {@snippet lang = c :
+     * OpusEncoder *opus_encoder_create(opus_int32 Fs, int channels, int application, int *error)
      * }
      */
     public static MemorySegment opus_encoder_create$address() {
@@ -925,8 +1010,8 @@ public class OpusLib extends OpusLib$shared {
     }
 
     /**
-     * {@snippet lang = c
-     * : * OpusEncoder *opus_encoder_create(opus_int32 Fs, int channels, int application, int *error)
+     * {@snippet lang = c :
+     * OpusEncoder *opus_encoder_create(opus_int32 Fs, int channels, int application, int *error)
      * }
      */
     public static MemorySegment opus_encoder_create(int Fs, int channels, int application, MemorySegment error) {
@@ -958,8 +1043,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Function descriptor for:
-     * {@snippet lang = c
-     * : * int opus_encoder_init(OpusEncoder *st, opus_int32 Fs, int channels, int application)
+     * {@snippet lang = c :
+     * int opus_encoder_init(OpusEncoder *st, opus_int32 Fs, int channels, int application)
      * }
      */
     public static FunctionDescriptor opus_encoder_init$descriptor() {
@@ -968,8 +1053,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Downcall method handle for:
-     * {@snippet lang = c
-     * : * int opus_encoder_init(OpusEncoder *st, opus_int32 Fs, int channels, int application)
+     * {@snippet lang = c :
+     * int opus_encoder_init(OpusEncoder *st, opus_int32 Fs, int channels, int application)
      * }
      */
     public static MethodHandle opus_encoder_init$handle() {
@@ -978,8 +1063,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Address for:
-     * {@snippet lang = c
-     * : * int opus_encoder_init(OpusEncoder *st, opus_int32 Fs, int channels, int application)
+     * {@snippet lang = c :
+     * int opus_encoder_init(OpusEncoder *st, opus_int32 Fs, int channels, int application)
      * }
      */
     public static MemorySegment opus_encoder_init$address() {
@@ -987,8 +1072,8 @@ public class OpusLib extends OpusLib$shared {
     }
 
     /**
-     * {@snippet lang = c
-     * : * int opus_encoder_init(OpusEncoder *st, opus_int32 Fs, int channels, int application)
+     * {@snippet lang = c :
+     * int opus_encoder_init(OpusEncoder *st, opus_int32 Fs, int channels, int application)
      * }
      */
     public static int opus_encoder_init(MemorySegment st, int Fs, int channels, int application) {
@@ -1021,8 +1106,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Function descriptor for:
-     * {@snippet lang = c
-     * : * opus_int32 opus_encode(OpusEncoder *st, const opus_int16 *pcm, int frame_size, unsigned char *data, opus_int32 max_data_bytes)
+     * {@snippet lang = c :
+     * opus_int32 opus_encode(OpusEncoder *st, const opus_int16 *pcm, int frame_size, unsigned char *data, opus_int32 max_data_bytes)
      * }
      */
     public static FunctionDescriptor opus_encode$descriptor() {
@@ -1031,8 +1116,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Downcall method handle for:
-     * {@snippet lang = c
-     * : * opus_int32 opus_encode(OpusEncoder *st, const opus_int16 *pcm, int frame_size, unsigned char *data, opus_int32 max_data_bytes)
+     * {@snippet lang = c :
+     * opus_int32 opus_encode(OpusEncoder *st, const opus_int16 *pcm, int frame_size, unsigned char *data, opus_int32 max_data_bytes)
      * }
      */
     public static MethodHandle opus_encode$handle() {
@@ -1041,8 +1126,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Address for:
-     * {@snippet lang = c
-     * : * opus_int32 opus_encode(OpusEncoder *st, const opus_int16 *pcm, int frame_size, unsigned char *data, opus_int32 max_data_bytes)
+     * {@snippet lang = c :
+     * opus_int32 opus_encode(OpusEncoder *st, const opus_int16 *pcm, int frame_size, unsigned char *data, opus_int32 max_data_bytes)
      * }
      */
     public static MemorySegment opus_encode$address() {
@@ -1050,8 +1135,8 @@ public class OpusLib extends OpusLib$shared {
     }
 
     /**
-     * {@snippet lang = c
-     * : * opus_int32 opus_encode(OpusEncoder *st, const opus_int16 *pcm, int frame_size, unsigned char *data, opus_int32 max_data_bytes)
+     * {@snippet lang = c :
+     * opus_int32 opus_encode(OpusEncoder *st, const opus_int16 *pcm, int frame_size, unsigned char *data, opus_int32 max_data_bytes)
      * }
      */
     public static int opus_encode(MemorySegment st, MemorySegment pcm, int frame_size, MemorySegment data,
@@ -1085,8 +1170,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Function descriptor for:
-     * {@snippet lang = c
-     * : * opus_int32 opus_encode_float(OpusEncoder *st, const float *pcm, int frame_size, unsigned char *data, opus_int32 max_data_bytes)
+     * {@snippet lang = c :
+     * opus_int32 opus_encode_float(OpusEncoder *st, const float *pcm, int frame_size, unsigned char *data, opus_int32 max_data_bytes)
      * }
      */
     public static FunctionDescriptor opus_encode_float$descriptor() {
@@ -1095,8 +1180,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Downcall method handle for:
-     * {@snippet lang = c
-     * : * opus_int32 opus_encode_float(OpusEncoder *st, const float *pcm, int frame_size, unsigned char *data, opus_int32 max_data_bytes)
+     * {@snippet lang = c :
+     * opus_int32 opus_encode_float(OpusEncoder *st, const float *pcm, int frame_size, unsigned char *data, opus_int32 max_data_bytes)
      * }
      */
     public static MethodHandle opus_encode_float$handle() {
@@ -1105,8 +1190,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Address for:
-     * {@snippet lang = c
-     * : * opus_int32 opus_encode_float(OpusEncoder *st, const float *pcm, int frame_size, unsigned char *data, opus_int32 max_data_bytes)
+     * {@snippet lang = c :
+     * opus_int32 opus_encode_float(OpusEncoder *st, const float *pcm, int frame_size, unsigned char *data, opus_int32 max_data_bytes)
      * }
      */
     public static MemorySegment opus_encode_float$address() {
@@ -1114,8 +1199,8 @@ public class OpusLib extends OpusLib$shared {
     }
 
     /**
-     * {@snippet lang = c
-     * : * opus_int32 opus_encode_float(OpusEncoder *st, const float *pcm, int frame_size, unsigned char *data, opus_int32 max_data_bytes)
+     * {@snippet lang = c :
+     * opus_int32 opus_encode_float(OpusEncoder *st, const float *pcm, int frame_size, unsigned char *data, opus_int32 max_data_bytes)
      * }
      */
     public static int opus_encode_float(MemorySegment st, MemorySegment pcm, int frame_size, MemorySegment data,
@@ -1144,7 +1229,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Function descriptor for:
-     * {@snippet lang = c : * void opus_encoder_destroy(OpusEncoder *st)
+     * {@snippet lang = c :
+     * void opus_encoder_destroy(OpusEncoder *st)
      * }
      */
     public static FunctionDescriptor opus_encoder_destroy$descriptor() {
@@ -1153,7 +1239,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Downcall method handle for:
-     * {@snippet lang = c : * void opus_encoder_destroy(OpusEncoder *st)
+     * {@snippet lang = c :
+     * void opus_encoder_destroy(OpusEncoder *st)
      * }
      */
     public static MethodHandle opus_encoder_destroy$handle() {
@@ -1162,7 +1249,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Address for:
-     * {@snippet lang = c : * void opus_encoder_destroy(OpusEncoder *st)
+     * {@snippet lang = c :
+     * void opus_encoder_destroy(OpusEncoder *st)
      * }
      */
     public static MemorySegment opus_encoder_destroy$address() {
@@ -1170,7 +1258,8 @@ public class OpusLib extends OpusLib$shared {
     }
 
     /**
-     * {@snippet lang = c : * void opus_encoder_destroy(OpusEncoder *st)
+     * {@snippet lang = c :
+     * void opus_encoder_destroy(OpusEncoder *st)
      * }
      */
     public static void opus_encoder_destroy(MemorySegment st) {
@@ -1189,8 +1278,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Variadic invoker class for:
-     * {@snippet lang = c
-     * : * int opus_encoder_ctl(OpusEncoder *st, int request, ...)
+     * {@snippet lang = c :
+     * int opus_encoder_ctl(OpusEncoder *st, int request, ...)
      * }
      */
     public static class opus_encoder_ctl {
@@ -1212,8 +1301,8 @@ public class OpusLib extends OpusLib$shared {
 
         /**
          * Variadic invoker factory for:
-         * {@snippet lang = c
-         * : * int opus_encoder_ctl(OpusEncoder *st, int request, ...)
+         * {@snippet lang = c :
+         * int opus_encoder_ctl(OpusEncoder *st, int request, ...)
          * }
          */
         public static opus_encoder_ctl makeInvoker(MemoryLayout... layouts) {
@@ -1271,7 +1360,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Function descriptor for:
-     * {@snippet lang = c : * int opus_decoder_get_size(int channels)
+     * {@snippet lang = c :
+     * int opus_decoder_get_size(int channels)
      * }
      */
     public static FunctionDescriptor opus_decoder_get_size$descriptor() {
@@ -1280,7 +1370,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Downcall method handle for:
-     * {@snippet lang = c : * int opus_decoder_get_size(int channels)
+     * {@snippet lang = c :
+     * int opus_decoder_get_size(int channels)
      * }
      */
     public static MethodHandle opus_decoder_get_size$handle() {
@@ -1289,7 +1380,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Address for:
-     * {@snippet lang = c : * int opus_decoder_get_size(int channels)
+     * {@snippet lang = c :
+     * int opus_decoder_get_size(int channels)
      * }
      */
     public static MemorySegment opus_decoder_get_size$address() {
@@ -1297,7 +1389,8 @@ public class OpusLib extends OpusLib$shared {
     }
 
     /**
-     * {@snippet lang = c : * int opus_decoder_get_size(int channels)
+     * {@snippet lang = c :
+     * int opus_decoder_get_size(int channels)
      * }
      */
     public static int opus_decoder_get_size(int channels) {
@@ -1328,8 +1421,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Function descriptor for:
-     * {@snippet lang = c
-     * : * OpusDecoder *opus_decoder_create(opus_int32 Fs, int channels, int *error)
+     * {@snippet lang = c :
+     * OpusDecoder *opus_decoder_create(opus_int32 Fs, int channels, int *error)
      * }
      */
     public static FunctionDescriptor opus_decoder_create$descriptor() {
@@ -1338,8 +1431,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Downcall method handle for:
-     * {@snippet lang = c
-     * : * OpusDecoder *opus_decoder_create(opus_int32 Fs, int channels, int *error)
+     * {@snippet lang = c :
+     * OpusDecoder *opus_decoder_create(opus_int32 Fs, int channels, int *error)
      * }
      */
     public static MethodHandle opus_decoder_create$handle() {
@@ -1348,8 +1441,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Address for:
-     * {@snippet lang = c
-     * : * OpusDecoder *opus_decoder_create(opus_int32 Fs, int channels, int *error)
+     * {@snippet lang = c :
+     * OpusDecoder *opus_decoder_create(opus_int32 Fs, int channels, int *error)
      * }
      */
     public static MemorySegment opus_decoder_create$address() {
@@ -1357,8 +1450,8 @@ public class OpusLib extends OpusLib$shared {
     }
 
     /**
-     * {@snippet lang = c
-     * : * OpusDecoder *opus_decoder_create(opus_int32 Fs, int channels, int *error)
+     * {@snippet lang = c :
+     * OpusDecoder *opus_decoder_create(opus_int32 Fs, int channels, int *error)
      * }
      */
     public static MemorySegment opus_decoder_create(int Fs, int channels, MemorySegment error) {
@@ -1389,8 +1482,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Function descriptor for:
-     * {@snippet lang = c
-     * : * int opus_decoder_init(OpusDecoder *st, opus_int32 Fs, int channels)
+     * {@snippet lang = c :
+     * int opus_decoder_init(OpusDecoder *st, opus_int32 Fs, int channels)
      * }
      */
     public static FunctionDescriptor opus_decoder_init$descriptor() {
@@ -1399,8 +1492,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Downcall method handle for:
-     * {@snippet lang = c
-     * : * int opus_decoder_init(OpusDecoder *st, opus_int32 Fs, int channels)
+     * {@snippet lang = c :
+     * int opus_decoder_init(OpusDecoder *st, opus_int32 Fs, int channels)
      * }
      */
     public static MethodHandle opus_decoder_init$handle() {
@@ -1409,8 +1502,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Address for:
-     * {@snippet lang = c
-     * : * int opus_decoder_init(OpusDecoder *st, opus_int32 Fs, int channels)
+     * {@snippet lang = c :
+     * int opus_decoder_init(OpusDecoder *st, opus_int32 Fs, int channels)
      * }
      */
     public static MemorySegment opus_decoder_init$address() {
@@ -1418,8 +1511,8 @@ public class OpusLib extends OpusLib$shared {
     }
 
     /**
-     * {@snippet lang = c
-     * : * int opus_decoder_init(OpusDecoder *st, opus_int32 Fs, int channels)
+     * {@snippet lang = c :
+     * int opus_decoder_init(OpusDecoder *st, opus_int32 Fs, int channels)
      * }
      */
     public static int opus_decoder_init(MemorySegment st, int Fs, int channels) {
@@ -1453,8 +1546,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Function descriptor for:
-     * {@snippet lang = c
-     * : * int opus_decode(OpusDecoder *st, const unsigned char *data, opus_int32 len, opus_int16 *pcm, int frame_size, int decode_fec)
+     * {@snippet lang = c :
+     * int opus_decode(OpusDecoder *st, const unsigned char *data, opus_int32 len, opus_int16 *pcm, int frame_size, int decode_fec)
      * }
      */
     public static FunctionDescriptor opus_decode$descriptor() {
@@ -1463,8 +1556,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Downcall method handle for:
-     * {@snippet lang = c
-     * : * int opus_decode(OpusDecoder *st, const unsigned char *data, opus_int32 len, opus_int16 *pcm, int frame_size, int decode_fec)
+     * {@snippet lang = c :
+     * int opus_decode(OpusDecoder *st, const unsigned char *data, opus_int32 len, opus_int16 *pcm, int frame_size, int decode_fec)
      * }
      */
     public static MethodHandle opus_decode$handle() {
@@ -1473,8 +1566,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Address for:
-     * {@snippet lang = c
-     * : * int opus_decode(OpusDecoder *st, const unsigned char *data, opus_int32 len, opus_int16 *pcm, int frame_size, int decode_fec)
+     * {@snippet lang = c :
+     * int opus_decode(OpusDecoder *st, const unsigned char *data, opus_int32 len, opus_int16 *pcm, int frame_size, int decode_fec)
      * }
      */
     public static MemorySegment opus_decode$address() {
@@ -1482,8 +1575,8 @@ public class OpusLib extends OpusLib$shared {
     }
 
     /**
-     * {@snippet lang = c
-     * : * int opus_decode(OpusDecoder *st, const unsigned char *data, opus_int32 len, opus_int16 *pcm, int frame_size, int decode_fec)
+     * {@snippet lang = c :
+     * int opus_decode(OpusDecoder *st, const unsigned char *data, opus_int32 len, opus_int16 *pcm, int frame_size, int decode_fec)
      * }
      */
     public static int opus_decode(MemorySegment st, MemorySegment data, int len, MemorySegment pcm, int frame_size,
@@ -1518,8 +1611,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Function descriptor for:
-     * {@snippet lang = c
-     * : * int opus_decode_float(OpusDecoder *st, const unsigned char *data, opus_int32 len, float *pcm, int frame_size, int decode_fec)
+     * {@snippet lang = c :
+     * int opus_decode_float(OpusDecoder *st, const unsigned char *data, opus_int32 len, float *pcm, int frame_size, int decode_fec)
      * }
      */
     public static FunctionDescriptor opus_decode_float$descriptor() {
@@ -1528,8 +1621,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Downcall method handle for:
-     * {@snippet lang = c
-     * : * int opus_decode_float(OpusDecoder *st, const unsigned char *data, opus_int32 len, float *pcm, int frame_size, int decode_fec)
+     * {@snippet lang = c :
+     * int opus_decode_float(OpusDecoder *st, const unsigned char *data, opus_int32 len, float *pcm, int frame_size, int decode_fec)
      * }
      */
     public static MethodHandle opus_decode_float$handle() {
@@ -1538,8 +1631,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Address for:
-     * {@snippet lang = c
-     * : * int opus_decode_float(OpusDecoder *st, const unsigned char *data, opus_int32 len, float *pcm, int frame_size, int decode_fec)
+     * {@snippet lang = c :
+     * int opus_decode_float(OpusDecoder *st, const unsigned char *data, opus_int32 len, float *pcm, int frame_size, int decode_fec)
      * }
      */
     public static MemorySegment opus_decode_float$address() {
@@ -1547,8 +1640,8 @@ public class OpusLib extends OpusLib$shared {
     }
 
     /**
-     * {@snippet lang = c
-     * : * int opus_decode_float(OpusDecoder *st, const unsigned char *data, opus_int32 len, float *pcm, int frame_size, int decode_fec)
+     * {@snippet lang = c :
+     * int opus_decode_float(OpusDecoder *st, const unsigned char *data, opus_int32 len, float *pcm, int frame_size, int decode_fec)
      * }
      */
     public static int opus_decode_float(MemorySegment st, MemorySegment data, int len, MemorySegment pcm,
@@ -1568,8 +1661,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Variadic invoker class for:
-     * {@snippet lang = c
-     * : * int opus_decoder_ctl(OpusDecoder *st, int request, ...)
+     * {@snippet lang = c :
+     * int opus_decoder_ctl(OpusDecoder *st, int request, ...)
      * }
      */
     public static class opus_decoder_ctl {
@@ -1591,8 +1684,8 @@ public class OpusLib extends OpusLib$shared {
 
         /**
          * Variadic invoker factory for:
-         * {@snippet lang = c
-         * : * int opus_decoder_ctl(OpusDecoder *st, int request, ...)
+         * {@snippet lang = c :
+         * int opus_decoder_ctl(OpusDecoder *st, int request, ...)
          * }
          */
         public static opus_decoder_ctl makeInvoker(MemoryLayout... layouts) {
@@ -1649,7 +1742,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Function descriptor for:
-     * {@snippet lang = c : * void opus_decoder_destroy(OpusDecoder *st)
+     * {@snippet lang = c :
+     * void opus_decoder_destroy(OpusDecoder *st)
      * }
      */
     public static FunctionDescriptor opus_decoder_destroy$descriptor() {
@@ -1658,7 +1752,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Downcall method handle for:
-     * {@snippet lang = c : * void opus_decoder_destroy(OpusDecoder *st)
+     * {@snippet lang = c :
+     * void opus_decoder_destroy(OpusDecoder *st)
      * }
      */
     public static MethodHandle opus_decoder_destroy$handle() {
@@ -1667,7 +1762,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Address for:
-     * {@snippet lang = c : * void opus_decoder_destroy(OpusDecoder *st)
+     * {@snippet lang = c :
+     * void opus_decoder_destroy(OpusDecoder *st)
      * }
      */
     public static MemorySegment opus_decoder_destroy$address() {
@@ -1675,7 +1771,8 @@ public class OpusLib extends OpusLib$shared {
     }
 
     /**
-     * {@snippet lang = c : * void opus_decoder_destroy(OpusDecoder *st)
+     * {@snippet lang = c :
+     * void opus_decoder_destroy(OpusDecoder *st)
      * }
      */
     public static void opus_decoder_destroy(MemorySegment st) {
@@ -1703,7 +1800,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Function descriptor for:
-     * {@snippet lang = c : * int opus_dred_decoder_get_size()
+     * {@snippet lang = c :
+     * int opus_dred_decoder_get_size()
      * }
      */
     public static FunctionDescriptor opus_dred_decoder_get_size$descriptor() {
@@ -1712,7 +1810,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Downcall method handle for:
-     * {@snippet lang = c : * int opus_dred_decoder_get_size()
+     * {@snippet lang = c :
+     * int opus_dred_decoder_get_size()
      * }
      */
     public static MethodHandle opus_dred_decoder_get_size$handle() {
@@ -1721,7 +1820,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Address for:
-     * {@snippet lang = c : * int opus_dred_decoder_get_size()
+     * {@snippet lang = c :
+     * int opus_dred_decoder_get_size()
      * }
      */
     public static MemorySegment opus_dred_decoder_get_size$address() {
@@ -1729,7 +1829,8 @@ public class OpusLib extends OpusLib$shared {
     }
 
     /**
-     * {@snippet lang = c : * int opus_dred_decoder_get_size()
+     * {@snippet lang = c :
+     * int opus_dred_decoder_get_size()
      * }
      */
     public static int opus_dred_decoder_get_size() {
@@ -1758,7 +1859,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Function descriptor for:
-     * {@snippet lang = c : * OpusDREDDecoder *opus_dred_decoder_create(int *error)
+     * {@snippet lang = c :
+     * OpusDREDDecoder *opus_dred_decoder_create(int *error)
      * }
      */
     public static FunctionDescriptor opus_dred_decoder_create$descriptor() {
@@ -1767,7 +1869,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Downcall method handle for:
-     * {@snippet lang = c : * OpusDREDDecoder *opus_dred_decoder_create(int *error)
+     * {@snippet lang = c :
+     * OpusDREDDecoder *opus_dred_decoder_create(int *error)
      * }
      */
     public static MethodHandle opus_dred_decoder_create$handle() {
@@ -1776,7 +1879,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Address for:
-     * {@snippet lang = c : * OpusDREDDecoder *opus_dred_decoder_create(int *error)
+     * {@snippet lang = c :
+     * OpusDREDDecoder *opus_dred_decoder_create(int *error)
      * }
      */
     public static MemorySegment opus_dred_decoder_create$address() {
@@ -1784,7 +1888,8 @@ public class OpusLib extends OpusLib$shared {
     }
 
     /**
-     * {@snippet lang = c : * OpusDREDDecoder *opus_dred_decoder_create(int *error)
+     * {@snippet lang = c :
+     * OpusDREDDecoder *opus_dred_decoder_create(int *error)
      * }
      */
     public static MemorySegment opus_dred_decoder_create(MemorySegment error) {
@@ -1813,7 +1918,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Function descriptor for:
-     * {@snippet lang = c : * int opus_dred_decoder_init(OpusDREDDecoder *dec)
+     * {@snippet lang = c :
+     * int opus_dred_decoder_init(OpusDREDDecoder *dec)
      * }
      */
     public static FunctionDescriptor opus_dred_decoder_init$descriptor() {
@@ -1822,7 +1928,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Downcall method handle for:
-     * {@snippet lang = c : * int opus_dred_decoder_init(OpusDREDDecoder *dec)
+     * {@snippet lang = c :
+     * int opus_dred_decoder_init(OpusDREDDecoder *dec)
      * }
      */
     public static MethodHandle opus_dred_decoder_init$handle() {
@@ -1831,7 +1938,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Address for:
-     * {@snippet lang = c : * int opus_dred_decoder_init(OpusDREDDecoder *dec)
+     * {@snippet lang = c :
+     * int opus_dred_decoder_init(OpusDREDDecoder *dec)
      * }
      */
     public static MemorySegment opus_dred_decoder_init$address() {
@@ -1839,7 +1947,8 @@ public class OpusLib extends OpusLib$shared {
     }
 
     /**
-     * {@snippet lang = c : * int opus_dred_decoder_init(OpusDREDDecoder *dec)
+     * {@snippet lang = c :
+     * int opus_dred_decoder_init(OpusDREDDecoder *dec)
      * }
      */
     public static int opus_dred_decoder_init(MemorySegment dec) {
@@ -1867,7 +1976,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Function descriptor for:
-     * {@snippet lang = c : * void opus_dred_decoder_destroy(OpusDREDDecoder *dec)
+     * {@snippet lang = c :
+     * void opus_dred_decoder_destroy(OpusDREDDecoder *dec)
      * }
      */
     public static FunctionDescriptor opus_dred_decoder_destroy$descriptor() {
@@ -1876,7 +1986,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Downcall method handle for:
-     * {@snippet lang = c : * void opus_dred_decoder_destroy(OpusDREDDecoder *dec)
+     * {@snippet lang = c :
+     * void opus_dred_decoder_destroy(OpusDREDDecoder *dec)
      * }
      */
     public static MethodHandle opus_dred_decoder_destroy$handle() {
@@ -1885,7 +1996,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Address for:
-     * {@snippet lang = c : * void opus_dred_decoder_destroy(OpusDREDDecoder *dec)
+     * {@snippet lang = c :
+     * void opus_dred_decoder_destroy(OpusDREDDecoder *dec)
      * }
      */
     public static MemorySegment opus_dred_decoder_destroy$address() {
@@ -1893,7 +2005,8 @@ public class OpusLib extends OpusLib$shared {
     }
 
     /**
-     * {@snippet lang = c : * void opus_dred_decoder_destroy(OpusDREDDecoder *dec)
+     * {@snippet lang = c :
+     * void opus_dred_decoder_destroy(OpusDREDDecoder *dec)
      * }
      */
     public static void opus_dred_decoder_destroy(MemorySegment dec) {
@@ -1912,8 +2025,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Variadic invoker class for:
-     * {@snippet lang = c
-     * : * int opus_dred_decoder_ctl(OpusDREDDecoder *dred_dec, int request, ...)
+     * {@snippet lang = c :
+     * int opus_dred_decoder_ctl(OpusDREDDecoder *dred_dec, int request, ...)
      * }
      */
     public static class opus_dred_decoder_ctl {
@@ -1935,8 +2048,8 @@ public class OpusLib extends OpusLib$shared {
 
         /**
          * Variadic invoker factory for:
-         * {@snippet lang = c
-         * : * int opus_dred_decoder_ctl(OpusDREDDecoder *dred_dec, int request, ...)
+         * {@snippet lang = c :
+         * int opus_dred_decoder_ctl(OpusDREDDecoder *dred_dec, int request, ...)
          * }
          */
         public static opus_dred_decoder_ctl makeInvoker(MemoryLayout... layouts) {
@@ -1993,7 +2106,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Function descriptor for:
-     * {@snippet lang = c : * int opus_dred_get_size()
+     * {@snippet lang = c :
+     * int opus_dred_get_size()
      * }
      */
     public static FunctionDescriptor opus_dred_get_size$descriptor() {
@@ -2002,7 +2116,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Downcall method handle for:
-     * {@snippet lang = c : * int opus_dred_get_size()
+     * {@snippet lang = c :
+     * int opus_dred_get_size()
      * }
      */
     public static MethodHandle opus_dred_get_size$handle() {
@@ -2011,7 +2126,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Address for:
-     * {@snippet lang = c : * int opus_dred_get_size()
+     * {@snippet lang = c :
+     * int opus_dred_get_size()
      * }
      */
     public static MemorySegment opus_dred_get_size$address() {
@@ -2019,7 +2135,8 @@ public class OpusLib extends OpusLib$shared {
     }
 
     /**
-     * {@snippet lang = c : * int opus_dred_get_size()
+     * {@snippet lang = c :
+     * int opus_dred_get_size()
      * }
      */
     public static int opus_dred_get_size() {
@@ -2048,7 +2165,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Function descriptor for:
-     * {@snippet lang = c : * OpusDRED *opus_dred_alloc(int *error)
+     * {@snippet lang = c :
+     * OpusDRED *opus_dred_alloc(int *error)
      * }
      */
     public static FunctionDescriptor opus_dred_alloc$descriptor() {
@@ -2057,7 +2175,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Downcall method handle for:
-     * {@snippet lang = c : * OpusDRED *opus_dred_alloc(int *error)
+     * {@snippet lang = c :
+     * OpusDRED *opus_dred_alloc(int *error)
      * }
      */
     public static MethodHandle opus_dred_alloc$handle() {
@@ -2066,7 +2185,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Address for:
-     * {@snippet lang = c : * OpusDRED *opus_dred_alloc(int *error)
+     * {@snippet lang = c :
+     * OpusDRED *opus_dred_alloc(int *error)
      * }
      */
     public static MemorySegment opus_dred_alloc$address() {
@@ -2074,7 +2194,8 @@ public class OpusLib extends OpusLib$shared {
     }
 
     /**
-     * {@snippet lang = c : * OpusDRED *opus_dred_alloc(int *error)
+     * {@snippet lang = c :
+     * OpusDRED *opus_dred_alloc(int *error)
      * }
      */
     public static MemorySegment opus_dred_alloc(MemorySegment error) {
@@ -2102,7 +2223,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Function descriptor for:
-     * {@snippet lang = c : * void opus_dred_free(OpusDRED *dec)
+     * {@snippet lang = c :
+     * void opus_dred_free(OpusDRED *dec)
      * }
      */
     public static FunctionDescriptor opus_dred_free$descriptor() {
@@ -2111,7 +2233,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Downcall method handle for:
-     * {@snippet lang = c : * void opus_dred_free(OpusDRED *dec)
+     * {@snippet lang = c :
+     * void opus_dred_free(OpusDRED *dec)
      * }
      */
     public static MethodHandle opus_dred_free$handle() {
@@ -2120,7 +2243,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Address for:
-     * {@snippet lang = c : * void opus_dred_free(OpusDRED *dec)
+     * {@snippet lang = c :
+     * void opus_dred_free(OpusDRED *dec)
      * }
      */
     public static MemorySegment opus_dred_free$address() {
@@ -2128,7 +2252,8 @@ public class OpusLib extends OpusLib$shared {
     }
 
     /**
-     * {@snippet lang = c : * void opus_dred_free(OpusDRED *dec)
+     * {@snippet lang = c :
+     * void opus_dred_free(OpusDRED *dec)
      * }
      */
     public static void opus_dred_free(MemorySegment dec) {
@@ -2164,8 +2289,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Function descriptor for:
-     * {@snippet lang = c
-     * : * int opus_dred_parse(OpusDREDDecoder *dred_dec, OpusDRED *dred, const unsigned char *data, opus_int32 len, opus_int32 max_dred_samples, opus_int32 sampling_rate, int *dred_end, int defer_processing)
+     * {@snippet lang = c :
+     * int opus_dred_parse(OpusDREDDecoder *dred_dec, OpusDRED *dred, const unsigned char *data, opus_int32 len, opus_int32 max_dred_samples, opus_int32 sampling_rate, int *dred_end, int defer_processing)
      * }
      */
     public static FunctionDescriptor opus_dred_parse$descriptor() {
@@ -2174,8 +2299,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Downcall method handle for:
-     * {@snippet lang = c
-     * : * int opus_dred_parse(OpusDREDDecoder *dred_dec, OpusDRED *dred, const unsigned char *data, opus_int32 len, opus_int32 max_dred_samples, opus_int32 sampling_rate, int *dred_end, int defer_processing)
+     * {@snippet lang = c :
+     * int opus_dred_parse(OpusDREDDecoder *dred_dec, OpusDRED *dred, const unsigned char *data, opus_int32 len, opus_int32 max_dred_samples, opus_int32 sampling_rate, int *dred_end, int defer_processing)
      * }
      */
     public static MethodHandle opus_dred_parse$handle() {
@@ -2184,8 +2309,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Address for:
-     * {@snippet lang = c
-     * : * int opus_dred_parse(OpusDREDDecoder *dred_dec, OpusDRED *dred, const unsigned char *data, opus_int32 len, opus_int32 max_dred_samples, opus_int32 sampling_rate, int *dred_end, int defer_processing)
+     * {@snippet lang = c :
+     * int opus_dred_parse(OpusDREDDecoder *dred_dec, OpusDRED *dred, const unsigned char *data, opus_int32 len, opus_int32 max_dred_samples, opus_int32 sampling_rate, int *dred_end, int defer_processing)
      * }
      */
     public static MemorySegment opus_dred_parse$address() {
@@ -2193,8 +2318,8 @@ public class OpusLib extends OpusLib$shared {
     }
 
     /**
-     * {@snippet lang = c
-     * : * int opus_dred_parse(OpusDREDDecoder *dred_dec, OpusDRED *dred, const unsigned char *data, opus_int32 len, opus_int32 max_dred_samples, opus_int32 sampling_rate, int *dred_end, int defer_processing)
+     * {@snippet lang = c :
+     * int opus_dred_parse(OpusDREDDecoder *dred_dec, OpusDRED *dred, const unsigned char *data, opus_int32 len, opus_int32 max_dred_samples, opus_int32 sampling_rate, int *dred_end, int defer_processing)
      * }
      */
     public static int opus_dred_parse(MemorySegment dred_dec, MemorySegment dred, MemorySegment data, int len,
@@ -2228,8 +2353,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Function descriptor for:
-     * {@snippet lang = c
-     * : * int opus_dred_process(OpusDREDDecoder *dred_dec, const OpusDRED *src, OpusDRED *dst)
+     * {@snippet lang = c :
+     * int opus_dred_process(OpusDREDDecoder *dred_dec, const OpusDRED *src, OpusDRED *dst)
      * }
      */
     public static FunctionDescriptor opus_dred_process$descriptor() {
@@ -2238,8 +2363,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Downcall method handle for:
-     * {@snippet lang = c
-     * : * int opus_dred_process(OpusDREDDecoder *dred_dec, const OpusDRED *src, OpusDRED *dst)
+     * {@snippet lang = c :
+     * int opus_dred_process(OpusDREDDecoder *dred_dec, const OpusDRED *src, OpusDRED *dst)
      * }
      */
     public static MethodHandle opus_dred_process$handle() {
@@ -2248,8 +2373,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Address for:
-     * {@snippet lang = c
-     * : * int opus_dred_process(OpusDREDDecoder *dred_dec, const OpusDRED *src, OpusDRED *dst)
+     * {@snippet lang = c :
+     * int opus_dred_process(OpusDREDDecoder *dred_dec, const OpusDRED *src, OpusDRED *dst)
      * }
      */
     public static MemorySegment opus_dred_process$address() {
@@ -2257,8 +2382,8 @@ public class OpusLib extends OpusLib$shared {
     }
 
     /**
-     * {@snippet lang = c
-     * : * int opus_dred_process(OpusDREDDecoder *dred_dec, const OpusDRED *src, OpusDRED *dst)
+     * {@snippet lang = c :
+     * int opus_dred_process(OpusDREDDecoder *dred_dec, const OpusDRED *src, OpusDRED *dst)
      * }
      */
     public static int opus_dred_process(MemorySegment dred_dec, MemorySegment src, MemorySegment dst) {
@@ -2291,8 +2416,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Function descriptor for:
-     * {@snippet lang = c
-     * : * int opus_decoder_dred_decode(OpusDecoder *st, const OpusDRED *dred, opus_int32 dred_offset, opus_int16 *pcm, opus_int32 frame_size)
+     * {@snippet lang = c :
+     * int opus_decoder_dred_decode(OpusDecoder *st, const OpusDRED *dred, opus_int32 dred_offset, opus_int16 *pcm, opus_int32 frame_size)
      * }
      */
     public static FunctionDescriptor opus_decoder_dred_decode$descriptor() {
@@ -2301,8 +2426,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Downcall method handle for:
-     * {@snippet lang = c
-     * : * int opus_decoder_dred_decode(OpusDecoder *st, const OpusDRED *dred, opus_int32 dred_offset, opus_int16 *pcm, opus_int32 frame_size)
+     * {@snippet lang = c :
+     * int opus_decoder_dred_decode(OpusDecoder *st, const OpusDRED *dred, opus_int32 dred_offset, opus_int16 *pcm, opus_int32 frame_size)
      * }
      */
     public static MethodHandle opus_decoder_dred_decode$handle() {
@@ -2311,8 +2436,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Address for:
-     * {@snippet lang = c
-     * : * int opus_decoder_dred_decode(OpusDecoder *st, const OpusDRED *dred, opus_int32 dred_offset, opus_int16 *pcm, opus_int32 frame_size)
+     * {@snippet lang = c :
+     * int opus_decoder_dred_decode(OpusDecoder *st, const OpusDRED *dred, opus_int32 dred_offset, opus_int16 *pcm, opus_int32 frame_size)
      * }
      */
     public static MemorySegment opus_decoder_dred_decode$address() {
@@ -2320,8 +2445,8 @@ public class OpusLib extends OpusLib$shared {
     }
 
     /**
-     * {@snippet lang = c
-     * : * int opus_decoder_dred_decode(OpusDecoder *st, const OpusDRED *dred, opus_int32 dred_offset, opus_int16 *pcm, opus_int32 frame_size)
+     * {@snippet lang = c :
+     * int opus_decoder_dred_decode(OpusDecoder *st, const OpusDRED *dred, opus_int32 dred_offset, opus_int16 *pcm, opus_int32 frame_size)
      * }
      */
     public static int opus_decoder_dred_decode(MemorySegment st, MemorySegment dred, int dred_offset, MemorySegment pcm,
@@ -2355,8 +2480,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Function descriptor for:
-     * {@snippet lang = c
-     * : * int opus_decoder_dred_decode_float(OpusDecoder *st, const OpusDRED *dred, opus_int32 dred_offset, float *pcm, opus_int32 frame_size)
+     * {@snippet lang = c :
+     * int opus_decoder_dred_decode_float(OpusDecoder *st, const OpusDRED *dred, opus_int32 dred_offset, float *pcm, opus_int32 frame_size)
      * }
      */
     public static FunctionDescriptor opus_decoder_dred_decode_float$descriptor() {
@@ -2365,8 +2490,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Downcall method handle for:
-     * {@snippet lang = c
-     * : * int opus_decoder_dred_decode_float(OpusDecoder *st, const OpusDRED *dred, opus_int32 dred_offset, float *pcm, opus_int32 frame_size)
+     * {@snippet lang = c :
+     * int opus_decoder_dred_decode_float(OpusDecoder *st, const OpusDRED *dred, opus_int32 dred_offset, float *pcm, opus_int32 frame_size)
      * }
      */
     public static MethodHandle opus_decoder_dred_decode_float$handle() {
@@ -2375,8 +2500,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Address for:
-     * {@snippet lang = c
-     * : * int opus_decoder_dred_decode_float(OpusDecoder *st, const OpusDRED *dred, opus_int32 dred_offset, float *pcm, opus_int32 frame_size)
+     * {@snippet lang = c :
+     * int opus_decoder_dred_decode_float(OpusDecoder *st, const OpusDRED *dred, opus_int32 dred_offset, float *pcm, opus_int32 frame_size)
      * }
      */
     public static MemorySegment opus_decoder_dred_decode_float$address() {
@@ -2384,8 +2509,8 @@ public class OpusLib extends OpusLib$shared {
     }
 
     /**
-     * {@snippet lang = c
-     * : * int opus_decoder_dred_decode_float(OpusDecoder *st, const OpusDRED *dred, opus_int32 dred_offset, float *pcm, opus_int32 frame_size)
+     * {@snippet lang = c :
+     * int opus_decoder_dred_decode_float(OpusDecoder *st, const OpusDRED *dred, opus_int32 dred_offset, float *pcm, opus_int32 frame_size)
      * }
      */
     public static int opus_decoder_dred_decode_float(MemorySegment st, MemorySegment dred, int dred_offset,
@@ -2420,8 +2545,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Function descriptor for:
-     * {@snippet lang = c
-     * : * int opus_packet_parse(const unsigned char *data, opus_int32 len, unsigned char *out_toc, const unsigned char *frames[48], opus_int16 size[48], int *payload_offset)
+     * {@snippet lang = c :
+     * int opus_packet_parse(const unsigned char *data, opus_int32 len, unsigned char *out_toc, const unsigned char *frames[48], opus_int16 size[48], int *payload_offset)
      * }
      */
     public static FunctionDescriptor opus_packet_parse$descriptor() {
@@ -2430,8 +2555,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Downcall method handle for:
-     * {@snippet lang = c
-     * : * int opus_packet_parse(const unsigned char *data, opus_int32 len, unsigned char *out_toc, const unsigned char *frames[48], opus_int16 size[48], int *payload_offset)
+     * {@snippet lang = c :
+     * int opus_packet_parse(const unsigned char *data, opus_int32 len, unsigned char *out_toc, const unsigned char *frames[48], opus_int16 size[48], int *payload_offset)
      * }
      */
     public static MethodHandle opus_packet_parse$handle() {
@@ -2440,8 +2565,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Address for:
-     * {@snippet lang = c
-     * : * int opus_packet_parse(const unsigned char *data, opus_int32 len, unsigned char *out_toc, const unsigned char *frames[48], opus_int16 size[48], int *payload_offset)
+     * {@snippet lang = c :
+     * int opus_packet_parse(const unsigned char *data, opus_int32 len, unsigned char *out_toc, const unsigned char *frames[48], opus_int16 size[48], int *payload_offset)
      * }
      */
     public static MemorySegment opus_packet_parse$address() {
@@ -2449,8 +2574,8 @@ public class OpusLib extends OpusLib$shared {
     }
 
     /**
-     * {@snippet lang = c
-     * : * int opus_packet_parse(const unsigned char *data, opus_int32 len, unsigned char *out_toc, const unsigned char *frames[48], opus_int16 size[48], int *payload_offset)
+     * {@snippet lang = c :
+     * int opus_packet_parse(const unsigned char *data, opus_int32 len, unsigned char *out_toc, const unsigned char *frames[48], opus_int16 size[48], int *payload_offset)
      * }
      */
     public static int opus_packet_parse(MemorySegment data, int len, MemorySegment out_toc, MemorySegment frames,
@@ -2480,8 +2605,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Function descriptor for:
-     * {@snippet lang = c
-     * : * int opus_packet_get_bandwidth(const unsigned char *data)
+     * {@snippet lang = c :
+     * int opus_packet_get_bandwidth(const unsigned char *data)
      * }
      */
     public static FunctionDescriptor opus_packet_get_bandwidth$descriptor() {
@@ -2490,8 +2615,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Downcall method handle for:
-     * {@snippet lang = c
-     * : * int opus_packet_get_bandwidth(const unsigned char *data)
+     * {@snippet lang = c :
+     * int opus_packet_get_bandwidth(const unsigned char *data)
      * }
      */
     public static MethodHandle opus_packet_get_bandwidth$handle() {
@@ -2500,8 +2625,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Address for:
-     * {@snippet lang = c
-     * : * int opus_packet_get_bandwidth(const unsigned char *data)
+     * {@snippet lang = c :
+     * int opus_packet_get_bandwidth(const unsigned char *data)
      * }
      */
     public static MemorySegment opus_packet_get_bandwidth$address() {
@@ -2509,8 +2634,8 @@ public class OpusLib extends OpusLib$shared {
     }
 
     /**
-     * {@snippet lang = c
-     * : * int opus_packet_get_bandwidth(const unsigned char *data)
+     * {@snippet lang = c :
+     * int opus_packet_get_bandwidth(const unsigned char *data)
      * }
      */
     public static int opus_packet_get_bandwidth(MemorySegment data) {
@@ -2540,8 +2665,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Function descriptor for:
-     * {@snippet lang = c
-     * : * int opus_packet_get_samples_per_frame(const unsigned char *data, opus_int32 Fs)
+     * {@snippet lang = c :
+     * int opus_packet_get_samples_per_frame(const unsigned char *data, opus_int32 Fs)
      * }
      */
     public static FunctionDescriptor opus_packet_get_samples_per_frame$descriptor() {
@@ -2550,8 +2675,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Downcall method handle for:
-     * {@snippet lang = c
-     * : * int opus_packet_get_samples_per_frame(const unsigned char *data, opus_int32 Fs)
+     * {@snippet lang = c :
+     * int opus_packet_get_samples_per_frame(const unsigned char *data, opus_int32 Fs)
      * }
      */
     public static MethodHandle opus_packet_get_samples_per_frame$handle() {
@@ -2560,8 +2685,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Address for:
-     * {@snippet lang = c
-     * : * int opus_packet_get_samples_per_frame(const unsigned char *data, opus_int32 Fs)
+     * {@snippet lang = c :
+     * int opus_packet_get_samples_per_frame(const unsigned char *data, opus_int32 Fs)
      * }
      */
     public static MemorySegment opus_packet_get_samples_per_frame$address() {
@@ -2569,8 +2694,8 @@ public class OpusLib extends OpusLib$shared {
     }
 
     /**
-     * {@snippet lang = c
-     * : * int opus_packet_get_samples_per_frame(const unsigned char *data, opus_int32 Fs)
+     * {@snippet lang = c :
+     * int opus_packet_get_samples_per_frame(const unsigned char *data, opus_int32 Fs)
      * }
      */
     public static int opus_packet_get_samples_per_frame(MemorySegment data, int Fs) {
@@ -2599,8 +2724,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Function descriptor for:
-     * {@snippet lang = c
-     * : * int opus_packet_get_nb_channels(const unsigned char *data)
+     * {@snippet lang = c :
+     * int opus_packet_get_nb_channels(const unsigned char *data)
      * }
      */
     public static FunctionDescriptor opus_packet_get_nb_channels$descriptor() {
@@ -2609,8 +2734,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Downcall method handle for:
-     * {@snippet lang = c
-     * : * int opus_packet_get_nb_channels(const unsigned char *data)
+     * {@snippet lang = c :
+     * int opus_packet_get_nb_channels(const unsigned char *data)
      * }
      */
     public static MethodHandle opus_packet_get_nb_channels$handle() {
@@ -2619,8 +2744,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Address for:
-     * {@snippet lang = c
-     * : * int opus_packet_get_nb_channels(const unsigned char *data)
+     * {@snippet lang = c :
+     * int opus_packet_get_nb_channels(const unsigned char *data)
      * }
      */
     public static MemorySegment opus_packet_get_nb_channels$address() {
@@ -2628,8 +2753,8 @@ public class OpusLib extends OpusLib$shared {
     }
 
     /**
-     * {@snippet lang = c
-     * : * int opus_packet_get_nb_channels(const unsigned char *data)
+     * {@snippet lang = c :
+     * int opus_packet_get_nb_channels(const unsigned char *data)
      * }
      */
     public static int opus_packet_get_nb_channels(MemorySegment data) {
@@ -2659,8 +2784,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Function descriptor for:
-     * {@snippet lang = c
-     * : * int opus_packet_get_nb_frames(const unsigned char packet[], opus_int32 len)
+     * {@snippet lang = c :
+     * int opus_packet_get_nb_frames(const unsigned char packet[], opus_int32 len)
      * }
      */
     public static FunctionDescriptor opus_packet_get_nb_frames$descriptor() {
@@ -2669,8 +2794,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Downcall method handle for:
-     * {@snippet lang = c
-     * : * int opus_packet_get_nb_frames(const unsigned char packet[], opus_int32 len)
+     * {@snippet lang = c :
+     * int opus_packet_get_nb_frames(const unsigned char packet[], opus_int32 len)
      * }
      */
     public static MethodHandle opus_packet_get_nb_frames$handle() {
@@ -2679,8 +2804,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Address for:
-     * {@snippet lang = c
-     * : * int opus_packet_get_nb_frames(const unsigned char packet[], opus_int32 len)
+     * {@snippet lang = c :
+     * int opus_packet_get_nb_frames(const unsigned char packet[], opus_int32 len)
      * }
      */
     public static MemorySegment opus_packet_get_nb_frames$address() {
@@ -2688,8 +2813,8 @@ public class OpusLib extends OpusLib$shared {
     }
 
     /**
-     * {@snippet lang = c
-     * : * int opus_packet_get_nb_frames(const unsigned char packet[], opus_int32 len)
+     * {@snippet lang = c :
+     * int opus_packet_get_nb_frames(const unsigned char packet[], opus_int32 len)
      * }
      */
     public static int opus_packet_get_nb_frames(MemorySegment packet, int len) {
@@ -2720,8 +2845,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Function descriptor for:
-     * {@snippet lang = c
-     * : * int opus_packet_get_nb_samples(const unsigned char packet[], opus_int32 len, opus_int32 Fs)
+     * {@snippet lang = c :
+     * int opus_packet_get_nb_samples(const unsigned char packet[], opus_int32 len, opus_int32 Fs)
      * }
      */
     public static FunctionDescriptor opus_packet_get_nb_samples$descriptor() {
@@ -2730,8 +2855,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Downcall method handle for:
-     * {@snippet lang = c
-     * : * int opus_packet_get_nb_samples(const unsigned char packet[], opus_int32 len, opus_int32 Fs)
+     * {@snippet lang = c :
+     * int opus_packet_get_nb_samples(const unsigned char packet[], opus_int32 len, opus_int32 Fs)
      * }
      */
     public static MethodHandle opus_packet_get_nb_samples$handle() {
@@ -2740,8 +2865,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Address for:
-     * {@snippet lang = c
-     * : * int opus_packet_get_nb_samples(const unsigned char packet[], opus_int32 len, opus_int32 Fs)
+     * {@snippet lang = c :
+     * int opus_packet_get_nb_samples(const unsigned char packet[], opus_int32 len, opus_int32 Fs)
      * }
      */
     public static MemorySegment opus_packet_get_nb_samples$address() {
@@ -2749,8 +2874,8 @@ public class OpusLib extends OpusLib$shared {
     }
 
     /**
-     * {@snippet lang = c
-     * : * int opus_packet_get_nb_samples(const unsigned char packet[], opus_int32 len, opus_int32 Fs)
+     * {@snippet lang = c :
+     * int opus_packet_get_nb_samples(const unsigned char packet[], opus_int32 len, opus_int32 Fs)
      * }
      */
     public static int opus_packet_get_nb_samples(MemorySegment packet, int len, int Fs) {
@@ -2780,8 +2905,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Function descriptor for:
-     * {@snippet lang = c
-     * : * int opus_packet_has_lbrr(const unsigned char packet[], opus_int32 len)
+     * {@snippet lang = c :
+     * int opus_packet_has_lbrr(const unsigned char packet[], opus_int32 len)
      * }
      */
     public static FunctionDescriptor opus_packet_has_lbrr$descriptor() {
@@ -2790,8 +2915,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Downcall method handle for:
-     * {@snippet lang = c
-     * : * int opus_packet_has_lbrr(const unsigned char packet[], opus_int32 len)
+     * {@snippet lang = c :
+     * int opus_packet_has_lbrr(const unsigned char packet[], opus_int32 len)
      * }
      */
     public static MethodHandle opus_packet_has_lbrr$handle() {
@@ -2800,8 +2925,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Address for:
-     * {@snippet lang = c
-     * : * int opus_packet_has_lbrr(const unsigned char packet[], opus_int32 len)
+     * {@snippet lang = c :
+     * int opus_packet_has_lbrr(const unsigned char packet[], opus_int32 len)
      * }
      */
     public static MemorySegment opus_packet_has_lbrr$address() {
@@ -2809,8 +2934,8 @@ public class OpusLib extends OpusLib$shared {
     }
 
     /**
-     * {@snippet lang = c
-     * : * int opus_packet_has_lbrr(const unsigned char packet[], opus_int32 len)
+     * {@snippet lang = c :
+     * int opus_packet_has_lbrr(const unsigned char packet[], opus_int32 len)
      * }
      */
     public static int opus_packet_has_lbrr(MemorySegment packet, int len) {
@@ -2841,8 +2966,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Function descriptor for:
-     * {@snippet lang = c
-     * : * int opus_decoder_get_nb_samples(const OpusDecoder *dec, const unsigned char packet[], opus_int32 len)
+     * {@snippet lang = c :
+     * int opus_decoder_get_nb_samples(const OpusDecoder *dec, const unsigned char packet[], opus_int32 len)
      * }
      */
     public static FunctionDescriptor opus_decoder_get_nb_samples$descriptor() {
@@ -2851,8 +2976,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Downcall method handle for:
-     * {@snippet lang = c
-     * : * int opus_decoder_get_nb_samples(const OpusDecoder *dec, const unsigned char packet[], opus_int32 len)
+     * {@snippet lang = c :
+     * int opus_decoder_get_nb_samples(const OpusDecoder *dec, const unsigned char packet[], opus_int32 len)
      * }
      */
     public static MethodHandle opus_decoder_get_nb_samples$handle() {
@@ -2861,8 +2986,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Address for:
-     * {@snippet lang = c
-     * : * int opus_decoder_get_nb_samples(const OpusDecoder *dec, const unsigned char packet[], opus_int32 len)
+     * {@snippet lang = c :
+     * int opus_decoder_get_nb_samples(const OpusDecoder *dec, const unsigned char packet[], opus_int32 len)
      * }
      */
     public static MemorySegment opus_decoder_get_nb_samples$address() {
@@ -2870,8 +2995,8 @@ public class OpusLib extends OpusLib$shared {
     }
 
     /**
-     * {@snippet lang = c
-     * : * int opus_decoder_get_nb_samples(const OpusDecoder *dec, const unsigned char packet[], opus_int32 len)
+     * {@snippet lang = c :
+     * int opus_decoder_get_nb_samples(const OpusDecoder *dec, const unsigned char packet[], opus_int32 len)
      * }
      */
     public static int opus_decoder_get_nb_samples(MemorySegment dec, MemorySegment packet, int len) {
@@ -2902,8 +3027,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Function descriptor for:
-     * {@snippet lang = c
-     * : * void opus_pcm_soft_clip(float *pcm, int frame_size, int channels, float *softclip_mem)
+     * {@snippet lang = c :
+     * void opus_pcm_soft_clip(float *pcm, int frame_size, int channels, float *softclip_mem)
      * }
      */
     public static FunctionDescriptor opus_pcm_soft_clip$descriptor() {
@@ -2912,8 +3037,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Downcall method handle for:
-     * {@snippet lang = c
-     * : * void opus_pcm_soft_clip(float *pcm, int frame_size, int channels, float *softclip_mem)
+     * {@snippet lang = c :
+     * void opus_pcm_soft_clip(float *pcm, int frame_size, int channels, float *softclip_mem)
      * }
      */
     public static MethodHandle opus_pcm_soft_clip$handle() {
@@ -2922,8 +3047,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Address for:
-     * {@snippet lang = c
-     * : * void opus_pcm_soft_clip(float *pcm, int frame_size, int channels, float *softclip_mem)
+     * {@snippet lang = c :
+     * void opus_pcm_soft_clip(float *pcm, int frame_size, int channels, float *softclip_mem)
      * }
      */
     public static MemorySegment opus_pcm_soft_clip$address() {
@@ -2931,8 +3056,8 @@ public class OpusLib extends OpusLib$shared {
     }
 
     /**
-     * {@snippet lang = c
-     * : * void opus_pcm_soft_clip(float *pcm, int frame_size, int channels, float *softclip_mem)
+     * {@snippet lang = c :
+     * void opus_pcm_soft_clip(float *pcm, int frame_size, int channels, float *softclip_mem)
      * }
      */
     public static void opus_pcm_soft_clip(MemorySegment pcm, int frame_size, int channels, MemorySegment softclip_mem) {
@@ -2960,7 +3085,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Function descriptor for:
-     * {@snippet lang = c : * int opus_repacketizer_get_size()
+     * {@snippet lang = c :
+     * int opus_repacketizer_get_size()
      * }
      */
     public static FunctionDescriptor opus_repacketizer_get_size$descriptor() {
@@ -2969,7 +3095,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Downcall method handle for:
-     * {@snippet lang = c : * int opus_repacketizer_get_size()
+     * {@snippet lang = c :
+     * int opus_repacketizer_get_size()
      * }
      */
     public static MethodHandle opus_repacketizer_get_size$handle() {
@@ -2978,7 +3105,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Address for:
-     * {@snippet lang = c : * int opus_repacketizer_get_size()
+     * {@snippet lang = c :
+     * int opus_repacketizer_get_size()
      * }
      */
     public static MemorySegment opus_repacketizer_get_size$address() {
@@ -2986,7 +3114,8 @@ public class OpusLib extends OpusLib$shared {
     }
 
     /**
-     * {@snippet lang = c : * int opus_repacketizer_get_size()
+     * {@snippet lang = c :
+     * int opus_repacketizer_get_size()
      * }
      */
     public static int opus_repacketizer_get_size() {
@@ -3015,8 +3144,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Function descriptor for:
-     * {@snippet lang = c
-     * : * OpusRepacketizer *opus_repacketizer_init(OpusRepacketizer *rp)
+     * {@snippet lang = c :
+     * OpusRepacketizer *opus_repacketizer_init(OpusRepacketizer *rp)
      * }
      */
     public static FunctionDescriptor opus_repacketizer_init$descriptor() {
@@ -3025,8 +3154,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Downcall method handle for:
-     * {@snippet lang = c
-     * : * OpusRepacketizer *opus_repacketizer_init(OpusRepacketizer *rp)
+     * {@snippet lang = c :
+     * OpusRepacketizer *opus_repacketizer_init(OpusRepacketizer *rp)
      * }
      */
     public static MethodHandle opus_repacketizer_init$handle() {
@@ -3035,8 +3164,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Address for:
-     * {@snippet lang = c
-     * : * OpusRepacketizer *opus_repacketizer_init(OpusRepacketizer *rp)
+     * {@snippet lang = c :
+     * OpusRepacketizer *opus_repacketizer_init(OpusRepacketizer *rp)
      * }
      */
     public static MemorySegment opus_repacketizer_init$address() {
@@ -3044,8 +3173,8 @@ public class OpusLib extends OpusLib$shared {
     }
 
     /**
-     * {@snippet lang = c
-     * : * OpusRepacketizer *opus_repacketizer_init(OpusRepacketizer *rp)
+     * {@snippet lang = c :
+     * OpusRepacketizer *opus_repacketizer_init(OpusRepacketizer *rp)
      * }
      */
     public static MemorySegment opus_repacketizer_init(MemorySegment rp) {
@@ -3073,7 +3202,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Function descriptor for:
-     * {@snippet lang = c : * OpusRepacketizer *opus_repacketizer_create()
+     * {@snippet lang = c :
+     * OpusRepacketizer *opus_repacketizer_create()
      * }
      */
     public static FunctionDescriptor opus_repacketizer_create$descriptor() {
@@ -3082,7 +3212,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Downcall method handle for:
-     * {@snippet lang = c : * OpusRepacketizer *opus_repacketizer_create()
+     * {@snippet lang = c :
+     * OpusRepacketizer *opus_repacketizer_create()
      * }
      */
     public static MethodHandle opus_repacketizer_create$handle() {
@@ -3091,7 +3222,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Address for:
-     * {@snippet lang = c : * OpusRepacketizer *opus_repacketizer_create()
+     * {@snippet lang = c :
+     * OpusRepacketizer *opus_repacketizer_create()
      * }
      */
     public static MemorySegment opus_repacketizer_create$address() {
@@ -3099,7 +3231,8 @@ public class OpusLib extends OpusLib$shared {
     }
 
     /**
-     * {@snippet lang = c : * OpusRepacketizer *opus_repacketizer_create()
+     * {@snippet lang = c :
+     * OpusRepacketizer *opus_repacketizer_create()
      * }
      */
     public static MemorySegment opus_repacketizer_create() {
@@ -3127,7 +3260,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Function descriptor for:
-     * {@snippet lang = c : * void opus_repacketizer_destroy(OpusRepacketizer *rp)
+     * {@snippet lang = c :
+     * void opus_repacketizer_destroy(OpusRepacketizer *rp)
      * }
      */
     public static FunctionDescriptor opus_repacketizer_destroy$descriptor() {
@@ -3136,7 +3270,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Downcall method handle for:
-     * {@snippet lang = c : * void opus_repacketizer_destroy(OpusRepacketizer *rp)
+     * {@snippet lang = c :
+     * void opus_repacketizer_destroy(OpusRepacketizer *rp)
      * }
      */
     public static MethodHandle opus_repacketizer_destroy$handle() {
@@ -3145,7 +3280,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Address for:
-     * {@snippet lang = c : * void opus_repacketizer_destroy(OpusRepacketizer *rp)
+     * {@snippet lang = c :
+     * void opus_repacketizer_destroy(OpusRepacketizer *rp)
      * }
      */
     public static MemorySegment opus_repacketizer_destroy$address() {
@@ -3153,7 +3289,8 @@ public class OpusLib extends OpusLib$shared {
     }
 
     /**
-     * {@snippet lang = c : * void opus_repacketizer_destroy(OpusRepacketizer *rp)
+     * {@snippet lang = c :
+     * void opus_repacketizer_destroy(OpusRepacketizer *rp)
      * }
      */
     public static void opus_repacketizer_destroy(MemorySegment rp) {
@@ -3184,8 +3321,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Function descriptor for:
-     * {@snippet lang = c
-     * : * int opus_repacketizer_cat(OpusRepacketizer *rp, const unsigned char *data, opus_int32 len)
+     * {@snippet lang = c :
+     * int opus_repacketizer_cat(OpusRepacketizer *rp, const unsigned char *data, opus_int32 len)
      * }
      */
     public static FunctionDescriptor opus_repacketizer_cat$descriptor() {
@@ -3194,8 +3331,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Downcall method handle for:
-     * {@snippet lang = c
-     * : * int opus_repacketizer_cat(OpusRepacketizer *rp, const unsigned char *data, opus_int32 len)
+     * {@snippet lang = c :
+     * int opus_repacketizer_cat(OpusRepacketizer *rp, const unsigned char *data, opus_int32 len)
      * }
      */
     public static MethodHandle opus_repacketizer_cat$handle() {
@@ -3204,8 +3341,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Address for:
-     * {@snippet lang = c
-     * : * int opus_repacketizer_cat(OpusRepacketizer *rp, const unsigned char *data, opus_int32 len)
+     * {@snippet lang = c :
+     * int opus_repacketizer_cat(OpusRepacketizer *rp, const unsigned char *data, opus_int32 len)
      * }
      */
     public static MemorySegment opus_repacketizer_cat$address() {
@@ -3213,8 +3350,8 @@ public class OpusLib extends OpusLib$shared {
     }
 
     /**
-     * {@snippet lang = c
-     * : * int opus_repacketizer_cat(OpusRepacketizer *rp, const unsigned char *data, opus_int32 len)
+     * {@snippet lang = c :
+     * int opus_repacketizer_cat(OpusRepacketizer *rp, const unsigned char *data, opus_int32 len)
      * }
      */
     public static int opus_repacketizer_cat(MemorySegment rp, MemorySegment data, int len) {
@@ -3247,8 +3384,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Function descriptor for:
-     * {@snippet lang = c
-     * : * opus_int32 opus_repacketizer_out_range(OpusRepacketizer *rp, int begin, int end, unsigned char *data, opus_int32 maxlen)
+     * {@snippet lang = c :
+     * opus_int32 opus_repacketizer_out_range(OpusRepacketizer *rp, int begin, int end, unsigned char *data, opus_int32 maxlen)
      * }
      */
     public static FunctionDescriptor opus_repacketizer_out_range$descriptor() {
@@ -3257,8 +3394,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Downcall method handle for:
-     * {@snippet lang = c
-     * : * opus_int32 opus_repacketizer_out_range(OpusRepacketizer *rp, int begin, int end, unsigned char *data, opus_int32 maxlen)
+     * {@snippet lang = c :
+     * opus_int32 opus_repacketizer_out_range(OpusRepacketizer *rp, int begin, int end, unsigned char *data, opus_int32 maxlen)
      * }
      */
     public static MethodHandle opus_repacketizer_out_range$handle() {
@@ -3267,8 +3404,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Address for:
-     * {@snippet lang = c
-     * : * opus_int32 opus_repacketizer_out_range(OpusRepacketizer *rp, int begin, int end, unsigned char *data, opus_int32 maxlen)
+     * {@snippet lang = c :
+     * opus_int32 opus_repacketizer_out_range(OpusRepacketizer *rp, int begin, int end, unsigned char *data, opus_int32 maxlen)
      * }
      */
     public static MemorySegment opus_repacketizer_out_range$address() {
@@ -3276,8 +3413,8 @@ public class OpusLib extends OpusLib$shared {
     }
 
     /**
-     * {@snippet lang = c
-     * : * opus_int32 opus_repacketizer_out_range(OpusRepacketizer *rp, int begin, int end, unsigned char *data, opus_int32 maxlen)
+     * {@snippet lang = c :
+     * opus_int32 opus_repacketizer_out_range(OpusRepacketizer *rp, int begin, int end, unsigned char *data, opus_int32 maxlen)
      * }
      */
     public static int opus_repacketizer_out_range(MemorySegment rp, int begin, int end, MemorySegment data,
@@ -3307,8 +3444,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Function descriptor for:
-     * {@snippet lang = c
-     * : * int opus_repacketizer_get_nb_frames(OpusRepacketizer *rp)
+     * {@snippet lang = c :
+     * int opus_repacketizer_get_nb_frames(OpusRepacketizer *rp)
      * }
      */
     public static FunctionDescriptor opus_repacketizer_get_nb_frames$descriptor() {
@@ -3317,8 +3454,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Downcall method handle for:
-     * {@snippet lang = c
-     * : * int opus_repacketizer_get_nb_frames(OpusRepacketizer *rp)
+     * {@snippet lang = c :
+     * int opus_repacketizer_get_nb_frames(OpusRepacketizer *rp)
      * }
      */
     public static MethodHandle opus_repacketizer_get_nb_frames$handle() {
@@ -3327,8 +3464,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Address for:
-     * {@snippet lang = c
-     * : * int opus_repacketizer_get_nb_frames(OpusRepacketizer *rp)
+     * {@snippet lang = c :
+     * int opus_repacketizer_get_nb_frames(OpusRepacketizer *rp)
      * }
      */
     public static MemorySegment opus_repacketizer_get_nb_frames$address() {
@@ -3336,8 +3473,8 @@ public class OpusLib extends OpusLib$shared {
     }
 
     /**
-     * {@snippet lang = c
-     * : * int opus_repacketizer_get_nb_frames(OpusRepacketizer *rp)
+     * {@snippet lang = c :
+     * int opus_repacketizer_get_nb_frames(OpusRepacketizer *rp)
      * }
      */
     public static int opus_repacketizer_get_nb_frames(MemorySegment rp) {
@@ -3368,8 +3505,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Function descriptor for:
-     * {@snippet lang = c
-     * : * opus_int32 opus_repacketizer_out(OpusRepacketizer *rp, unsigned char *data, opus_int32 maxlen)
+     * {@snippet lang = c :
+     * opus_int32 opus_repacketizer_out(OpusRepacketizer *rp, unsigned char *data, opus_int32 maxlen)
      * }
      */
     public static FunctionDescriptor opus_repacketizer_out$descriptor() {
@@ -3378,8 +3515,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Downcall method handle for:
-     * {@snippet lang = c
-     * : * opus_int32 opus_repacketizer_out(OpusRepacketizer *rp, unsigned char *data, opus_int32 maxlen)
+     * {@snippet lang = c :
+     * opus_int32 opus_repacketizer_out(OpusRepacketizer *rp, unsigned char *data, opus_int32 maxlen)
      * }
      */
     public static MethodHandle opus_repacketizer_out$handle() {
@@ -3388,8 +3525,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Address for:
-     * {@snippet lang = c
-     * : * opus_int32 opus_repacketizer_out(OpusRepacketizer *rp, unsigned char *data, opus_int32 maxlen)
+     * {@snippet lang = c :
+     * opus_int32 opus_repacketizer_out(OpusRepacketizer *rp, unsigned char *data, opus_int32 maxlen)
      * }
      */
     public static MemorySegment opus_repacketizer_out$address() {
@@ -3397,8 +3534,8 @@ public class OpusLib extends OpusLib$shared {
     }
 
     /**
-     * {@snippet lang = c
-     * : * opus_int32 opus_repacketizer_out(OpusRepacketizer *rp, unsigned char *data, opus_int32 maxlen)
+     * {@snippet lang = c :
+     * opus_int32 opus_repacketizer_out(OpusRepacketizer *rp, unsigned char *data, opus_int32 maxlen)
      * }
      */
     public static int opus_repacketizer_out(MemorySegment rp, MemorySegment data, int maxlen) {
@@ -3429,8 +3566,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Function descriptor for:
-     * {@snippet lang = c
-     * : * int opus_packet_pad(unsigned char *data, opus_int32 len, opus_int32 new_len)
+     * {@snippet lang = c :
+     * int opus_packet_pad(unsigned char *data, opus_int32 len, opus_int32 new_len)
      * }
      */
     public static FunctionDescriptor opus_packet_pad$descriptor() {
@@ -3439,8 +3576,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Downcall method handle for:
-     * {@snippet lang = c
-     * : * int opus_packet_pad(unsigned char *data, opus_int32 len, opus_int32 new_len)
+     * {@snippet lang = c :
+     * int opus_packet_pad(unsigned char *data, opus_int32 len, opus_int32 new_len)
      * }
      */
     public static MethodHandle opus_packet_pad$handle() {
@@ -3449,8 +3586,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Address for:
-     * {@snippet lang = c
-     * : * int opus_packet_pad(unsigned char *data, opus_int32 len, opus_int32 new_len)
+     * {@snippet lang = c :
+     * int opus_packet_pad(unsigned char *data, opus_int32 len, opus_int32 new_len)
      * }
      */
     public static MemorySegment opus_packet_pad$address() {
@@ -3458,8 +3595,8 @@ public class OpusLib extends OpusLib$shared {
     }
 
     /**
-     * {@snippet lang = c
-     * : * int opus_packet_pad(unsigned char *data, opus_int32 len, opus_int32 new_len)
+     * {@snippet lang = c :
+     * int opus_packet_pad(unsigned char *data, opus_int32 len, opus_int32 new_len)
      * }
      */
     public static int opus_packet_pad(MemorySegment data, int len, int new_len) {
@@ -3489,8 +3626,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Function descriptor for:
-     * {@snippet lang = c
-     * : * opus_int32 opus_packet_unpad(unsigned char *data, opus_int32 len)
+     * {@snippet lang = c :
+     * opus_int32 opus_packet_unpad(unsigned char *data, opus_int32 len)
      * }
      */
     public static FunctionDescriptor opus_packet_unpad$descriptor() {
@@ -3499,8 +3636,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Downcall method handle for:
-     * {@snippet lang = c
-     * : * opus_int32 opus_packet_unpad(unsigned char *data, opus_int32 len)
+     * {@snippet lang = c :
+     * opus_int32 opus_packet_unpad(unsigned char *data, opus_int32 len)
      * }
      */
     public static MethodHandle opus_packet_unpad$handle() {
@@ -3509,8 +3646,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Address for:
-     * {@snippet lang = c
-     * : * opus_int32 opus_packet_unpad(unsigned char *data, opus_int32 len)
+     * {@snippet lang = c :
+     * opus_int32 opus_packet_unpad(unsigned char *data, opus_int32 len)
      * }
      */
     public static MemorySegment opus_packet_unpad$address() {
@@ -3518,8 +3655,8 @@ public class OpusLib extends OpusLib$shared {
     }
 
     /**
-     * {@snippet lang = c
-     * : * opus_int32 opus_packet_unpad(unsigned char *data, opus_int32 len)
+     * {@snippet lang = c :
+     * opus_int32 opus_packet_unpad(unsigned char *data, opus_int32 len)
      * }
      */
     public static int opus_packet_unpad(MemorySegment data, int len) {
@@ -3551,8 +3688,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Function descriptor for:
-     * {@snippet lang = c
-     * : * int opus_multistream_packet_pad(unsigned char *data, opus_int32 len, opus_int32 new_len, int nb_streams)
+     * {@snippet lang = c :
+     * int opus_multistream_packet_pad(unsigned char *data, opus_int32 len, opus_int32 new_len, int nb_streams)
      * }
      */
     public static FunctionDescriptor opus_multistream_packet_pad$descriptor() {
@@ -3561,8 +3698,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Downcall method handle for:
-     * {@snippet lang = c
-     * : * int opus_multistream_packet_pad(unsigned char *data, opus_int32 len, opus_int32 new_len, int nb_streams)
+     * {@snippet lang = c :
+     * int opus_multistream_packet_pad(unsigned char *data, opus_int32 len, opus_int32 new_len, int nb_streams)
      * }
      */
     public static MethodHandle opus_multistream_packet_pad$handle() {
@@ -3571,8 +3708,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Address for:
-     * {@snippet lang = c
-     * : * int opus_multistream_packet_pad(unsigned char *data, opus_int32 len, opus_int32 new_len, int nb_streams)
+     * {@snippet lang = c :
+     * int opus_multistream_packet_pad(unsigned char *data, opus_int32 len, opus_int32 new_len, int nb_streams)
      * }
      */
     public static MemorySegment opus_multistream_packet_pad$address() {
@@ -3580,8 +3717,8 @@ public class OpusLib extends OpusLib$shared {
     }
 
     /**
-     * {@snippet lang = c
-     * : * int opus_multistream_packet_pad(unsigned char *data, opus_int32 len, opus_int32 new_len, int nb_streams)
+     * {@snippet lang = c :
+     * int opus_multistream_packet_pad(unsigned char *data, opus_int32 len, opus_int32 new_len, int nb_streams)
      * }
      */
     public static int opus_multistream_packet_pad(MemorySegment data, int len, int new_len, int nb_streams) {
@@ -3612,8 +3749,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Function descriptor for:
-     * {@snippet lang = c
-     * : * opus_int32 opus_multistream_packet_unpad(unsigned char *data, opus_int32 len, int nb_streams)
+     * {@snippet lang = c :
+     * opus_int32 opus_multistream_packet_unpad(unsigned char *data, opus_int32 len, int nb_streams)
      * }
      */
     public static FunctionDescriptor opus_multistream_packet_unpad$descriptor() {
@@ -3622,8 +3759,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Downcall method handle for:
-     * {@snippet lang = c
-     * : * opus_int32 opus_multistream_packet_unpad(unsigned char *data, opus_int32 len, int nb_streams)
+     * {@snippet lang = c :
+     * opus_int32 opus_multistream_packet_unpad(unsigned char *data, opus_int32 len, int nb_streams)
      * }
      */
     public static MethodHandle opus_multistream_packet_unpad$handle() {
@@ -3632,8 +3769,8 @@ public class OpusLib extends OpusLib$shared {
 
     /**
      * Address for:
-     * {@snippet lang = c
-     * : * opus_int32 opus_multistream_packet_unpad(unsigned char *data, opus_int32 len, int nb_streams)
+     * {@snippet lang = c :
+     * opus_int32 opus_multistream_packet_unpad(unsigned char *data, opus_int32 len, int nb_streams)
      * }
      */
     public static MemorySegment opus_multistream_packet_unpad$address() {
@@ -3641,8 +3778,8 @@ public class OpusLib extends OpusLib$shared {
     }
 
     /**
-     * {@snippet lang = c
-     * : * opus_int32 opus_multistream_packet_unpad(unsigned char *data, opus_int32 len, int nb_streams)
+     * {@snippet lang = c :
+     * opus_int32 opus_multistream_packet_unpad(unsigned char *data, opus_int32 len, int nb_streams)
      * }
      */
     public static int opus_multistream_packet_unpad(MemorySegment data, int len, int nb_streams) {
@@ -3662,7 +3799,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_BAD_ARG = (int) -1L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_BAD_ARG -1
+     * {@snippet lang = c :
+     * #define OPUS_BAD_ARG -1
      * }
      */
     public static int OPUS_BAD_ARG() {
@@ -3672,7 +3810,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_BUFFER_TOO_SMALL = (int) -2L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_BUFFER_TOO_SMALL -2
+     * {@snippet lang = c :
+     * #define OPUS_BUFFER_TOO_SMALL -2
      * }
      */
     public static int OPUS_BUFFER_TOO_SMALL() {
@@ -3682,7 +3821,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_INTERNAL_ERROR = (int) -3L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_INTERNAL_ERROR -3
+     * {@snippet lang = c :
+     * #define OPUS_INTERNAL_ERROR -3
      * }
      */
     public static int OPUS_INTERNAL_ERROR() {
@@ -3692,7 +3832,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_INVALID_PACKET = (int) -4L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_INVALID_PACKET -4
+     * {@snippet lang = c :
+     * #define OPUS_INVALID_PACKET -4
      * }
      */
     public static int OPUS_INVALID_PACKET() {
@@ -3702,7 +3843,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_UNIMPLEMENTED = (int) -5L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_UNIMPLEMENTED -5
+     * {@snippet lang = c :
+     * #define OPUS_UNIMPLEMENTED -5
      * }
      */
     public static int OPUS_UNIMPLEMENTED() {
@@ -3712,7 +3854,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_INVALID_STATE = (int) -6L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_INVALID_STATE -6
+     * {@snippet lang = c :
+     * #define OPUS_INVALID_STATE -6
      * }
      */
     public static int OPUS_INVALID_STATE() {
@@ -3722,7 +3865,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_ALLOC_FAIL = (int) -7L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_ALLOC_FAIL -7
+     * {@snippet lang = c :
+     * #define OPUS_ALLOC_FAIL -7
      * }
      */
     public static int OPUS_ALLOC_FAIL() {
@@ -3732,7 +3876,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_AUTO = (int) -1000L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_AUTO -1000
+     * {@snippet lang = c :
+     * #define OPUS_AUTO -1000
      * }
      */
     public static int OPUS_AUTO() {
@@ -3742,7 +3887,8 @@ public class OpusLib extends OpusLib$shared {
     private static final int OPUS_BITRATE_MAX = (int) -1L;
 
     /**
-     * {@snippet lang = c : * #define OPUS_BITRATE_MAX -1
+     * {@snippet lang = c :
+     * #define OPUS_BITRATE_MAX -1
      * }
      */
     public static int OPUS_BITRATE_MAX() {

@@ -1,0 +1,136 @@
+# panopus — Agent Guidelines
+
+High-level Java bindings for [libopus](https://opus-codec.org/) via the **JDK 25 Panama
+Foreign Function & Memory (FFM) API**. No JNI, no unsafe casts, no manual memory management.
+
+## Architecture
+
+```
+lib/src/main/java/
+  module-info.java                        # JPMS module: org.seuffert.panopus
+  org/seuffert/panopus/                   # Public API — exported by the module
+    Opus.java                             # Static utility / version queries
+    OpusEncoder.java
+    OpusDecoder.java
+    OpusRepacketizer.java
+    OpusPacket.java                       # Static packet inspection helpers
+    OpusException.java                    # Wraps libopus error codes
+    ParsedPacket.java                     # Value type from OpusPacket.parse()
+    Opus{Application,Bandwidth,FrameSize,Signal}.java  # Enums
+  org/seuffert/panopus/internal/          # NOT exported — internal FFM bindings
+    OpusLib.java                          # jextract-generated: raw native calls
+    OpusLib$shared.java                   # jextract-generated: SegmentAllocator scope
+
+jextract/                                 # Local jextract tool used to regenerate
+                                          # OpusLib*.java from the C headers
+```
+
+**Key invariants**
+- Every class that owns native memory implements `AutoCloseable`; always use try-with-resources.
+- `org.seuffert.panopus.internal` is never exported and must not appear in public API signatures.
+- `OpusLib*.java` are **generated** — never edit them by hand; regenerate with jextract instead.
+
+## Build & Test
+
+**System prerequisite**: `libopus` must be installed.
+
+```bash
+# Debian/Ubuntu
+sudo apt install libopus-dev
+
+# macOS
+brew install opus
+```
+
+```bash
+# Full build (compile + test + jar)
+./gradlew build
+
+# Run tests only
+./gradlew test
+
+# Generate Javadoc (internal package intentionally excluded)
+./gradlew javadoc
+
+# Clean
+./gradlew clean
+```
+
+Gradle configuration cache, parallel execution, and build caching are all enabled
+(`gradle.properties`). Do not disable them.
+
+## Conventions
+
+### Java version and APIs
+- **Java 25** toolchain (`JavaLanguageVersion.of(25)`); use current FFM API idioms
+  (`MemorySegment`, `Arena`, `FunctionDescriptor`, `Linker`, etc.).
+- Do not introduce `sun.misc.Unsafe`, JNI, or any other native-access mechanism.
+- **`Arena` lifecycle rules**:
+  - Per-call temporary native allocations: open `Arena.ofConfined()` with try-with-resources
+    inside the method body.
+  - Long-lived native buffers that span multiple calls: store the `Arena` as a `private final`
+    field and close it in `close()`.
+  - Never use `Arena.global()` or `Arena.ofShared()` in library code.
+
+### Compile-time quality
+- `-Werror` is set — **all compiler warnings are errors**. Fix warnings rather than
+  suppressing them.
+
+### JPMS module
+- The module name is `org.seuffert.panopus`.
+- Tests run with `--enable-native-access=ALL-UNNAMED` (already configured in
+  `build.gradle.kts`). Production callers need `--enable-native-access=org.seuffert.panopus`.
+- Never add `opens` directives to the module unless there is a concrete, documented reason.
+
+### Public API design
+- All public types live in `org.seuffert.panopus` and are prefixed with `Opus` (or are
+  closely related value types like `ParsedPacket`).
+- Concrete wrapper and utility classes must be `final`. The only intended exception is
+  `OpusException`, which is left non-final so callers can subclass it.
+- Use `record` for immutable value types in the public API (e.g. `ParsedPacket`).
+- Expose `short[]` / `float[]` PCM arrays, not `MemorySegment`, in the public API.
+- Throw `OpusException` (never raw error codes) for libopus failures.
+- Validate all reference parameters with `Objects.requireNonNull` at the start of every
+  public method, and document the check with `@throws NullPointerException` in Javadoc.
+
+### Javadoc
+- All `public` and `protected` members in `org.seuffert.panopus` must have Javadoc.
+- `org.seuffert.panopus.internal` is excluded from generated docs — do not add `@see`
+  references to it from public Javadoc.
+
+### Tests
+- Framework: **JUnit Jupiter 6** (imported as `org.junit.jupiter.*`).
+- Test classes mirror the source structure under `lib/src/test/java/org/seuffert/panopus/`.
+- Test classes are **package-private** (no `public` modifier) — this is standard JUnit Jupiter
+  style and prevents accidental API surface.
+- Naming: `<TestedClass>Test.java` for unit tests; workflow/integration tests may use
+  descriptive names (e.g. `OpusWebRtcWorkflowTest`).
+- Tests require a live `libopus` shared library; they will fail on a machine that does not
+  have it installed.
+
+### Regenerating FFM bindings
+Use the bundled `jextract` tool (in `jextract/bin/`) against the installed opus headers:
+
+```bash
+jextract/bin/jextract \
+  --output lib/src/main/java \
+  --target-package org.seuffert.panopus.internal \
+  /usr/include/opus/opus.h
+```
+
+Commit the generated files unchanged. Do not reformat or add comments to them.
+
+## Dependency management
+
+Dependencies are declared in `gradle/libs.versions.toml` (version catalog) and
+`lib/build.gradle.kts`. There are currently **no runtime dependencies** — keep it that way
+unless there is a compelling reason; this is a zero-dependency library.
+
+## What not to change
+
+| Item | Reason |
+|---|---|
+| `module-info.java` exports | Public API contract |
+| `OpusLib*.java` | Generated — re-run jextract instead |
+| Gradle build cache / parallel / config-cache flags | Performance; disabling breaks CI assumptions |
+| `-Werror` compiler flag | Enforced quality gate |

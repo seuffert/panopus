@@ -30,7 +30,7 @@ public final class Opus {
      * @param errorCode the Opus error code (negative integer)
      * @return a short English description of the error
      */
-    public static String strerror(int errorCode) {
+    public static String strerror(final int errorCode) {
         return OpusLib.opus_strerror(errorCode).getString(0);
     }
 }

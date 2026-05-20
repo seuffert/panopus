@@ -11,15 +11,15 @@ class OpusExceptionTest {
 
     @Test
     void messageIncludesErrorCode() {
-        var ex = new OpusException("Something went wrong", -1);
-        var msg = ex.getMessage();
+        final var ex = new OpusException("Something went wrong", -1);
+        final var msg = ex.getMessage();
         assertNotNull(msg);
         assertTrue(msg.contains("-1"));
     }
 
     @Test
     void errorCodeIsPreserved() {
-        var ex = new OpusException("encode failed", -4);
+        final var ex = new OpusException("encode failed", -4);
         assertEquals(-4, ex.getErrorCode());
     }
 

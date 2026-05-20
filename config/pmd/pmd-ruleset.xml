@@ -71,9 +71,6 @@
         <exclude name="CommentDefaultAccessModifier"/>
         <!-- package-private test classes are idiomatic JUnit Jupiter -->
         <exclude name="UseExplicitTypes"/>
-        <!-- Too noisy: every local variable / parameter would need 'final' -->
-        <exclude name="LocalVariableCouldBeFinal"/>
-        <exclude name="MethodArgumentCouldBeFinal"/>
         <!-- Test files legitimately need many static assertion imports -->
         <exclude name="TooManyStaticImports"/>
         <!-- False positives: test methods named getXxx() that return void -->

@@ -43,12 +43,12 @@ public final class OpusDecoder implements AutoCloseable {
      * @param channels number of channels (1 = mono, 2 = stereo)
      * @throws OpusException if libopus rejects the parameters
      */
-    public OpusDecoder(int sampleRate, int channels) {
+    public OpusDecoder(final int sampleRate, final int channels) {
         this.channels = channels;
         try (Arena arena = Arena.ofConfined()) {
-            MemorySegment errorPtr = arena.allocate(ValueLayout.JAVA_INT);
+            final MemorySegment errorPtr = arena.allocate(ValueLayout.JAVA_INT);
             this.decoder = OpusLib.opus_decoder_create(sampleRate, channels, errorPtr);
-            int err = errorPtr.get(ValueLayout.JAVA_INT, 0);
+            final int err = errorPtr.get(ValueLayout.JAVA_INT, 0);
             if (err != OpusLib.OPUS_OK()) {
                 throw new OpusException(Opus.strerror(err), err);
             }
@@ -69,11 +69,11 @@ public final class OpusDecoder implements AutoCloseable {
      * @throws OpusException if decoding fails
      * @throws NullPointerException if {@code data} is null
      */
-    public short[] decode(byte[] data, int maxFrameSize) {
+    public short[] decode(final byte[] data, final int maxFrameSize) {
         Objects.requireNonNull(data, "data must not be null");
         try (Arena arena = Arena.ofConfined()) {
-            MemorySegment pcm = arena.allocate((long) maxFrameSize * channels * Short.BYTES);
-            int samples =
+            final MemorySegment pcm = arena.allocate((long) maxFrameSize * channels * Short.BYTES);
+            final int samples =
                     OpusLib.opus_decode(
                             decoder,
                             arena.allocateFrom(ValueLayout.JAVA_BYTE, data),
@@ -97,10 +97,11 @@ public final class OpusDecoder implements AutoCloseable {
      * @return concealed PCM samples
      * @throws OpusException if decoding fails
      */
-    public short[] decodePLC(int frameSize) {
+    public short[] decodePLC(final int frameSize) {
         try (Arena arena = Arena.ofConfined()) {
-            MemorySegment pcm = arena.allocate((long) frameSize * channels * Short.BYTES);
-            int samples = OpusLib.opus_decode(decoder, MemorySegment.NULL, 0, pcm, frameSize, 0);
+            final MemorySegment pcm = arena.allocate((long) frameSize * channels * Short.BYTES);
+            final int samples =
+                    OpusLib.opus_decode(decoder, MemorySegment.NULL, 0, pcm, frameSize, 0);
             if (samples < 0) {
                 throw new OpusException(Opus.strerror(samples), samples);
             }
@@ -120,11 +121,11 @@ public final class OpusDecoder implements AutoCloseable {
      * @throws OpusException if decoding fails
      * @throws NullPointerException if {@code data} is null
      */
-    public float[] decodeFloat(byte[] data, int maxFrameSize) {
+    public float[] decodeFloat(final byte[] data, final int maxFrameSize) {
         Objects.requireNonNull(data, "data must not be null");
         try (Arena arena = Arena.ofConfined()) {
-            MemorySegment pcm = arena.allocate((long) maxFrameSize * channels * Float.BYTES);
-            int samples =
+            final MemorySegment pcm = arena.allocate((long) maxFrameSize * channels * Float.BYTES);
+            final int samples =
                     OpusLib.opus_decode_float(
                             decoder,
                             arena.allocateFrom(ValueLayout.JAVA_BYTE, data),
@@ -147,10 +148,10 @@ public final class OpusDecoder implements AutoCloseable {
      * @return concealed float PCM samples
      * @throws OpusException if decoding fails
      */
-    public float[] decodeFloatPLC(int frameSize) {
+    public float[] decodeFloatPLC(final int frameSize) {
         try (Arena arena = Arena.ofConfined()) {
-            MemorySegment pcm = arena.allocate((long) frameSize * channels * Float.BYTES);
-            int samples =
+            final MemorySegment pcm = arena.allocate((long) frameSize * channels * Float.BYTES);
+            final int samples =
                     OpusLib.opus_decode_float(decoder, MemorySegment.NULL, 0, pcm, frameSize, 0);
             if (samples < 0) {
                 throw new OpusException(Opus.strerror(samples), samples);
@@ -176,11 +177,11 @@ public final class OpusDecoder implements AutoCloseable {
      * @throws OpusException if FEC decoding fails
      * @throws NullPointerException if {@code nextPacket} is null
      */
-    public short[] decodeWithFec(byte[] nextPacket, int frameSize) {
+    public short[] decodeWithFec(final byte[] nextPacket, final int frameSize) {
         Objects.requireNonNull(nextPacket, "nextPacket must not be null");
         try (Arena arena = Arena.ofConfined()) {
-            MemorySegment pcm = arena.allocate((long) frameSize * channels * Short.BYTES);
-            int samples =
+            final MemorySegment pcm = arena.allocate((long) frameSize * channels * Short.BYTES);
+            final int samples =
                     OpusLib.opus_decode(
                             decoder,
                             arena.allocateFrom(ValueLayout.JAVA_BYTE, nextPacket),
@@ -206,11 +207,11 @@ public final class OpusDecoder implements AutoCloseable {
      * @throws OpusException if FEC decoding fails
      * @throws NullPointerException if {@code nextPacket} is null
      */
-    public float[] decodeFloatWithFec(byte[] nextPacket, int frameSize) {
+    public float[] decodeFloatWithFec(final byte[] nextPacket, final int frameSize) {
         Objects.requireNonNull(nextPacket, "nextPacket must not be null");
         try (Arena arena = Arena.ofConfined()) {
-            MemorySegment pcm = arena.allocate((long) frameSize * channels * Float.BYTES);
-            int samples =
+            final MemorySegment pcm = arena.allocate((long) frameSize * channels * Float.BYTES);
+            final int samples =
                     OpusLib.opus_decode_float(
                             decoder,
                             arena.allocateFrom(ValueLayout.JAVA_BYTE, nextPacket),
@@ -235,7 +236,7 @@ public final class OpusDecoder implements AutoCloseable {
      *
      * @param gain gain value in Q8 dB units
      */
-    public void setGain(int gain) {
+    public void setGain(final int gain) {
         setInt(OpusLib.OPUS_SET_GAIN_REQUEST(), gain);
     }
 
@@ -254,7 +255,7 @@ public final class OpusDecoder implements AutoCloseable {
      *
      * @param disabled {@code true} to disable phase inversion
      */
-    public void setPhaseInversionDisabled(boolean disabled) {
+    public void setPhaseInversionDisabled(final boolean disabled) {
         setInt(OpusLib.OPUS_SET_PHASE_INVERSION_DISABLED_REQUEST(), disabled ? 1 : 0);
     }
 
@@ -346,10 +347,10 @@ public final class OpusDecoder implements AutoCloseable {
      * @throws OpusException if {@code packet} is not a valid Opus packet
      * @throws NullPointerException if {@code packet} is null
      */
-    public int getNbSamples(byte[] packet) {
+    public int getNbSamples(final byte[] packet) {
         Objects.requireNonNull(packet, "packet must not be null");
         try (Arena arena = Arena.ofConfined()) {
-            int result =
+            final int result =
                     OpusLib.opus_decoder_get_nb_samples(
                             decoder,
                             arena.allocateFrom(ValueLayout.JAVA_BYTE, packet),
@@ -386,15 +387,15 @@ public final class OpusDecoder implements AutoCloseable {
      * @return the same {@code pcm} array, now soft-clipped
      * @throws NullPointerException if {@code pcm} is null
      */
-    public float[] softClip(float[] pcm, int frameSize) {
+    public float[] softClip(final float[] pcm, final int frameSize) {
         Objects.requireNonNull(pcm, "pcm must not be null");
         if (softclipMem == null) {
             softclipMem = new float[channels];
         }
-        int samples = frameSize * channels;
+        final int samples = frameSize * channels;
         try (Arena arena = Arena.ofConfined()) {
-            MemorySegment pcmSeg = arena.allocate((long) samples * Float.BYTES);
-            MemorySegment memSeg = arena.allocate((long) channels * Float.BYTES);
+            final MemorySegment pcmSeg = arena.allocate((long) samples * Float.BYTES);
+            final MemorySegment memSeg = arena.allocate((long) channels * Float.BYTES);
             pcmSeg.copyFrom(MemorySegment.ofArray(pcm).asSlice(0, (long) samples * Float.BYTES));
             memSeg.copyFrom(MemorySegment.ofArray(softclipMem));
             OpusLib.opus_pcm_soft_clip(pcmSeg, frameSize, channels, memSeg);
@@ -418,19 +419,19 @@ public final class OpusDecoder implements AutoCloseable {
     // Helpers
     // -------------------------------------------------------------------------
 
-    private void setInt(int request, int value) {
+    private void setInt(final int request, final int value) {
         checkError(SET_INT_CTL.apply(decoder, request, value));
     }
 
-    private int getInt(int request) {
+    private int getInt(final int request) {
         try (Arena arena = Arena.ofConfined()) {
-            MemorySegment ptr = arena.allocate(ValueLayout.JAVA_INT);
+            final MemorySegment ptr = arena.allocate(ValueLayout.JAVA_INT);
             checkError(GET_INT_CTL.apply(decoder, request, ptr));
             return ptr.get(ValueLayout.JAVA_INT, 0);
         }
     }
 
-    private static void checkError(int err) {
+    private static void checkError(final int err) {
         if (err < 0) {
             throw new OpusException(Opus.strerror(err), err);
         }

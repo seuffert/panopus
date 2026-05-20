@@ -10,7 +10,7 @@ class OpusLibraryTest {
 
     @Test
     void versionStringStartsWithLibopus() {
-        String version = Opus.getVersion();
+        final String version = Opus.getVersion();
         assertNotNull(version);
         assertTrue(
                 version.startsWith("libopus"),
@@ -19,7 +19,7 @@ class OpusLibraryTest {
 
     @Test
     void strerrorOkReturnsNonBlankMessage() {
-        String msg = Opus.strerror(0);
+        final String msg = Opus.strerror(0);
         assertNotNull(msg);
         assertFalse(msg.isBlank());
     }
@@ -27,7 +27,7 @@ class OpusLibraryTest {
     @Test
     void strerrorNegativeCodeReturnsNonBlankMessage() {
         // OPUS_BAD_ARG = -1
-        String msg = Opus.strerror(-1);
+        final String msg = Opus.strerror(-1);
         assertNotNull(msg);
         assertFalse(msg.isBlank());
     }

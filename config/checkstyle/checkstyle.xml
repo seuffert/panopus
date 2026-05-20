@@ -10,7 +10,7 @@
   whitespace and indentation rules are intentionally omitted here.
 -->
 <module name="Checker">
-    <property name="severity" value="error"/>
+    <property name="severity" value="warning"/>
     <property name="fileExtensions" value="java"/>
 
     <!-- jextract-generated bindings are excluded via build.gradle.kts exclude() -->

@@ -34,31 +34,31 @@ class OpusPacketManipulationTest {
 
     @Test
     void paddedPacketIsLonger() {
-        int targetLen = packet.length + 16;
-        byte[] padded = OpusPacket.pad(packet, targetLen);
+        final int targetLen = packet.length + 16;
+        final byte[] padded = OpusPacket.pad(packet, targetLen);
         assertEquals(targetLen, padded.length);
     }
 
     @Test
     void unpaddingRestoresOriginalLength() {
-        int targetLen = packet.length + 16;
-        byte[] padded = OpusPacket.pad(packet, targetLen);
-        byte[] unpadded = OpusPacket.unpad(padded);
+        final int targetLen = packet.length + 16;
+        final byte[] padded = OpusPacket.pad(packet, targetLen);
+        final byte[] unpadded = OpusPacket.unpad(padded);
         assertEquals(packet.length, unpadded.length);
     }
 
     @Test
     void paddedPacketCanStillBeDecoded() {
-        byte[] padded = OpusPacket.pad(packet, packet.length + 8);
+        final byte[] padded = OpusPacket.pad(packet, packet.length + 8);
         try (var dec = new OpusDecoder(SAMPLE_RATE, CHANNELS)) {
-            short[] pcm = dec.decode(padded, FRAME_SIZE);
+            final short[] pcm = dec.decode(padded, FRAME_SIZE);
             assertEquals(FRAME_SIZE * CHANNELS, pcm.length);
         }
     }
 
     @Test
     void padToSameLengthIsNoOp() {
-        byte[] padded = OpusPacket.pad(packet, packet.length);
+        final byte[] padded = OpusPacket.pad(packet, packet.length);
         assertEquals(packet.length, padded.length);
     }
 
@@ -68,7 +68,7 @@ class OpusPacketManipulationTest {
 
     @Test
     void samplesPerFrameMatchesFrameSize() {
-        int spf = OpusPacket.getSamplesPerFrame(packet, SAMPLE_RATE);
+        final int spf = OpusPacket.getSamplesPerFrame(packet, SAMPLE_RATE);
         assertEquals(FRAME_SIZE, spf);
     }
 
@@ -88,28 +88,27 @@ class OpusPacketManipulationTest {
 
     @Test
     void parsedSingleFramePacketHasOneFrame() {
-        ParsedPacket parsed = OpusPacket.parse(packet);
+        final ParsedPacket parsed = OpusPacket.parse(packet);
         assertEquals(1, parsed.frames().length);
     }
 
     @Test
     void parsedFrameBytesAreNonEmpty() {
-        ParsedPacket parsed = OpusPacket.parse(packet);
+        final ParsedPacket parsed = OpusPacket.parse(packet);
         assertTrue(parsed.frames()[0].length > 0);
     }
 
     @Test
     void parsedMultiFramePacketHasCorrectFrameCount() {
         // Build a 3-frame (60 ms) packet via the repacketizer
-        byte[] merged;
         try (var enc = new OpusEncoder(SAMPLE_RATE, CHANNELS, OpusApplication.AUDIO);
                 var rp = new OpusRepacketizer()) {
             for (int i = 0; i < 3; i++) {
                 rp.cat(enc.encode(new short[FRAME_SIZE * CHANNELS], FRAME_SIZE));
             }
-            merged = rp.out();
+            final byte[] merged = rp.out();
+            final ParsedPacket parsed = OpusPacket.parse(merged);
+            assertEquals(3, parsed.frames().length);
         }
-        ParsedPacket parsed = OpusPacket.parse(merged);
-        assertEquals(3, parsed.frames().length);
     }
 }

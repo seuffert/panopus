@@ -51,7 +51,7 @@ class OpusDecoderTest {
     @Test
     void decodeProducesCorrectNumberOfSamples() {
         try (var dec = new OpusDecoder(SAMPLE_RATE, CHANNELS)) {
-            short[] pcm = dec.decode(encodedPacket, FRAME_SIZE);
+            final short[] pcm = dec.decode(encodedPacket, FRAME_SIZE);
             assertEquals(FRAME_SIZE * CHANNELS, pcm.length);
         }
     }
@@ -59,7 +59,7 @@ class OpusDecoderTest {
     @Test
     void decodeFloatProducesCorrectNumberOfSamples() {
         try (var dec = new OpusDecoder(SAMPLE_RATE, CHANNELS)) {
-            float[] pcm = dec.decodeFloat(encodedPacket, FRAME_SIZE);
+            final float[] pcm = dec.decodeFloat(encodedPacket, FRAME_SIZE);
             assertEquals(FRAME_SIZE * CHANNELS, pcm.length);
         }
     }
@@ -67,7 +67,7 @@ class OpusDecoderTest {
     @Test
     void decodePlcProducesCorrectNumberOfSamples() {
         try (var dec = new OpusDecoder(SAMPLE_RATE, CHANNELS)) {
-            short[] pcm = dec.decodePLC(FRAME_SIZE);
+            final short[] pcm = dec.decodePLC(FRAME_SIZE);
             assertEquals(FRAME_SIZE * CHANNELS, pcm.length);
         }
     }

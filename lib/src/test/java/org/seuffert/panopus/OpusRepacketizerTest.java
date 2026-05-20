@@ -23,7 +23,7 @@ class OpusRepacketizerTest {
     // Helpers
     // -------------------------------------------------------------------------
 
-    private byte[] encodeFrame(OpusEncoder enc) {
+    private byte[] encodeFrame(final OpusEncoder enc) {
         return enc.encode(new short[FRAME_SIZE * CHANNELS], FRAME_SIZE);
     }
 
@@ -71,11 +71,11 @@ class OpusRepacketizerTest {
             rp.cat(encodeFrame(enc));
             rp.cat(encodeFrame(enc));
             rp.cat(encodeFrame(enc));
-            byte[] merged = rp.out();
+            final byte[] merged = rp.out();
 
             // merged packet covers 3 × 20 ms = 60 ms = 2880 samples per channel
-            int totalFrameSize = FRAME_SIZE * 3;
-            short[] pcm = dec.decode(merged, totalFrameSize);
+            final int totalFrameSize = FRAME_SIZE * 3;
+            final short[] pcm = dec.decode(merged, totalFrameSize);
             assertEquals(totalFrameSize * CHANNELS, pcm.length);
         }
     }
@@ -88,7 +88,7 @@ class OpusRepacketizerTest {
             rp.cat(encodeFrame(enc));
             rp.cat(encodeFrame(enc));
             rp.cat(encodeFrame(enc));
-            byte[] merged = rp.out();
+            final byte[] merged = rp.out();
 
             assertEquals(3, OpusPacket.getNbFrames(merged));
         }
@@ -123,15 +123,15 @@ class OpusRepacketizerTest {
             rp.cat(encodeFrame(enc));
             // Do not call out() — keep frames so outRange can extract sub-ranges
 
-            byte[] f0 = rp.outRange(0, 1);
-            byte[] f1 = rp.outRange(1, 2);
-            byte[] f2 = rp.outRange(2, 3);
+            final byte[] f0 = rp.outRange(0, 1);
+            final byte[] f1 = rp.outRange(1, 2);
+            final byte[] f2 = rp.outRange(2, 3);
 
-            for (byte[] frame : new byte[][] {f0, f1, f2}) {
+            for (final byte[] frame : new byte[][] {f0, f1, f2}) {
                 assertEquals(1, OpusPacket.getNbFrames(frame));
                 assertEquals(FRAME_SIZE, OpusPacket.getNbSamples(frame, SAMPLE_RATE));
 
-                short[] pcm = dec.decode(frame, FRAME_SIZE);
+                final short[] pcm = dec.decode(frame, FRAME_SIZE);
                 assertEquals(FRAME_SIZE * CHANNELS, pcm.length);
             }
         }
@@ -145,12 +145,12 @@ class OpusRepacketizerTest {
             // First batch
             rp.cat(encodeFrame(enc));
             rp.cat(encodeFrame(enc));
-            byte[] first = rp.out();
+            final byte[] first = rp.out();
             assertEquals(2, OpusPacket.getNbFrames(first));
 
             // Second batch — repacketizer must behave as if freshly created
             rp.cat(encodeFrame(enc));
-            byte[] second = rp.out();
+            final byte[] second = rp.out();
             assertEquals(1, OpusPacket.getNbFrames(second));
         }
     }

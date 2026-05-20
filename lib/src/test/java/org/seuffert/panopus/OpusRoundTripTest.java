@@ -14,8 +14,8 @@ class OpusRoundTripTest {
     void stereoShortRoundTripProducesCorrectLength() {
         try (var enc = new OpusEncoder(SAMPLE_RATE, 2, OpusApplication.AUDIO);
                 var dec = new OpusDecoder(SAMPLE_RATE, 2)) {
-            byte[] packet = enc.encode(new short[FRAME_SIZE * 2], FRAME_SIZE);
-            short[] pcm = dec.decode(packet, FRAME_SIZE);
+            final byte[] packet = enc.encode(new short[FRAME_SIZE * 2], FRAME_SIZE);
+            final short[] pcm = dec.decode(packet, FRAME_SIZE);
             assertEquals(FRAME_SIZE * 2, pcm.length);
         }
     }
@@ -24,8 +24,8 @@ class OpusRoundTripTest {
     void stereoFloatRoundTripProducesCorrectLength() {
         try (var enc = new OpusEncoder(SAMPLE_RATE, 2, OpusApplication.AUDIO);
                 var dec = new OpusDecoder(SAMPLE_RATE, 2)) {
-            byte[] packet = enc.encodeFloat(new float[FRAME_SIZE * 2], FRAME_SIZE);
-            float[] pcm = dec.decodeFloat(packet, FRAME_SIZE);
+            final byte[] packet = enc.encodeFloat(new float[FRAME_SIZE * 2], FRAME_SIZE);
+            final float[] pcm = dec.decodeFloat(packet, FRAME_SIZE);
             assertEquals(FRAME_SIZE * 2, pcm.length);
         }
     }
@@ -34,8 +34,8 @@ class OpusRoundTripTest {
     void monoRoundTripProducesCorrectLength() {
         try (var enc = new OpusEncoder(SAMPLE_RATE, 1, OpusApplication.VOIP);
                 var dec = new OpusDecoder(SAMPLE_RATE, 1)) {
-            byte[] packet = enc.encode(new short[FRAME_SIZE], FRAME_SIZE);
-            short[] pcm = dec.decode(packet, FRAME_SIZE);
+            final byte[] packet = enc.encode(new short[FRAME_SIZE], FRAME_SIZE);
+            final short[] pcm = dec.decode(packet, FRAME_SIZE);
             assertEquals(FRAME_SIZE, pcm.length);
         }
     }
@@ -44,10 +44,10 @@ class OpusRoundTripTest {
     void decodedSamplesForSilenceAreNearZero() {
         try (var enc = new OpusEncoder(SAMPLE_RATE, 1, OpusApplication.AUDIO);
                 var dec = new OpusDecoder(SAMPLE_RATE, 1)) {
-            byte[] packet = enc.encode(new short[FRAME_SIZE], FRAME_SIZE);
-            short[] pcm = dec.decode(packet, FRAME_SIZE);
+            final byte[] packet = enc.encode(new short[FRAME_SIZE], FRAME_SIZE);
+            final short[] pcm = dec.decode(packet, FRAME_SIZE);
             double rms = 0;
-            for (short s : pcm) {
+            for (final short s : pcm) {
                 rms += (double) s * s;
             }
             rms = Math.sqrt(rms / pcm.length);
@@ -63,8 +63,8 @@ class OpusRoundTripTest {
                 var dec = new OpusDecoder(SAMPLE_RATE, 2)) {
             enc.setBitrate(64_000);
             enc.setVbr(false);
-            byte[] packet = enc.encode(new short[FRAME_SIZE * 2], FRAME_SIZE);
-            short[] pcm = dec.decode(packet, FRAME_SIZE);
+            final byte[] packet = enc.encode(new short[FRAME_SIZE * 2], FRAME_SIZE);
+            final short[] pcm = dec.decode(packet, FRAME_SIZE);
             assertEquals(FRAME_SIZE * 2, pcm.length);
         }
     }

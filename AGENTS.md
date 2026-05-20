@@ -90,6 +90,9 @@ named `<exclude>` to the relevant config file with a comment explaining why.
 
 Boolean accessor methods must follow the `isXxx()` naming convention (not `getXxx()`).
 
+Declare local variables and method parameters `final` wherever they are not reassigned.
+PMD enforces this via `LocalVariableCouldBeFinal` and `MethodArgumentCouldBeFinal`.
+
 ### Compile-time quality
 - `-Werror` is set — **all compiler warnings are errors**. Fix warnings rather than
   suppressing them.

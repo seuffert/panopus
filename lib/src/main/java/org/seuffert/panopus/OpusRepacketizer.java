@@ -72,9 +72,9 @@ public final class OpusRepacketizer implements AutoCloseable {
      * @throws OpusException if the packet is invalid or incompatible with previously added packets
      * @throws NullPointerException if {@code packet} is null
      */
-    public void cat(byte[] packet) {
+    public void cat(final byte[] packet) {
         Objects.requireNonNull(packet, "packet must not be null");
-        MemorySegment buf = packetArena.allocate(packet.length);
+        final MemorySegment buf = packetArena.allocate(packet.length);
         buf.copyFrom(MemorySegment.ofArray(packet));
         checkError(OpusLib.opus_repacketizer_cat(rp, buf, packet.length));
     }
@@ -100,7 +100,7 @@ public final class OpusRepacketizer implements AutoCloseable {
      * @throws OpusException if the accumulated frames cannot form a valid packet
      */
     public byte[] out() {
-        byte[] result = outRange(0, getNbFrames());
+        final byte[] result = outRange(0, getNbFrames());
         reset();
         return result;
     }
@@ -117,10 +117,10 @@ public final class OpusRepacketizer implements AutoCloseable {
      * @return the merged Opus packet covering frames [{@code begin}, {@code end})
      * @throws OpusException if the range is invalid or the output packet cannot be formed
      */
-    public byte[] outRange(int begin, int end) {
+    public byte[] outRange(final int begin, final int end) {
         try (Arena arena = Arena.ofConfined()) {
-            MemorySegment buf = arena.allocate(OpusEncoder.MAX_PACKET_BYTES);
-            int len =
+            final MemorySegment buf = arena.allocate(OpusEncoder.MAX_PACKET_BYTES);
+            final int len =
                     OpusLib.opus_repacketizer_out_range(
                             rp, begin, end, buf, OpusEncoder.MAX_PACKET_BYTES);
             if (len < 0) {
@@ -155,7 +155,7 @@ public final class OpusRepacketizer implements AutoCloseable {
     // Private helpers
     // -------------------------------------------------------------------------
 
-    private static void checkError(int err) {
+    private static void checkError(final int err) {
         if (err < 0) {
             throw new OpusException(Opus.strerror(err), err);
         }

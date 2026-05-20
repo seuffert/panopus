@@ -38,7 +38,7 @@ class OpusFecTest {
         try (var enc = new OpusEncoder(SAMPLE_RATE, CHANNELS, OpusApplication.VOIP)) {
             enc.setInbandFec(true);
             enc.setPacketLossPerc(20);
-            byte[] packet = enc.encode(new short[FRAME_SIZE], FRAME_SIZE);
+            final byte[] packet = enc.encode(new short[FRAME_SIZE], FRAME_SIZE);
             assertNotNull(packet);
             assertTrue(packet.length > 0);
         }
@@ -57,7 +57,7 @@ class OpusFecTest {
             enc.setBitrate(32_000);
 
             // Provide a non-silence signal so the encoder has something worth protecting
-            short[] tone = new short[FRAME_SIZE];
+            final short[] tone = new short[FRAME_SIZE];
             for (int i = 0; i < tone.length; i++) {
                 tone[i] =
                         (short)
@@ -68,7 +68,7 @@ class OpusFecTest {
 
             boolean foundLbrr = false;
             for (int f = 0; f < 10 && !foundLbrr; f++) {
-                byte[] pkt = enc.encode(tone, FRAME_SIZE);
+                final byte[] pkt = enc.encode(tone, FRAME_SIZE);
                 if (OpusPacket.hasLbrr(pkt)) {
                     foundLbrr = true;
                 }
@@ -96,17 +96,17 @@ class OpusFecTest {
             enc.setBitrate(32_000);
 
             enc.encode(new short[FRAME_SIZE], FRAME_SIZE);
-            byte[] frameB = enc.encode(new short[FRAME_SIZE], FRAME_SIZE);
+            final byte[] frameB = enc.encode(new short[FRAME_SIZE], FRAME_SIZE);
 
             // Frame A is lost — recover from FEC embedded in frame B
-            short[] reconstructed = dec.decodeWithFec(frameB, FRAME_SIZE);
+            final short[] reconstructed = dec.decodeWithFec(frameB, FRAME_SIZE);
             assertEquals(
                     FRAME_SIZE * CHANNELS,
                     reconstructed.length,
                     "FEC recovery should yield exactly one frame of PCM");
 
             // Now decode frame B itself
-            short[] pcmB = dec.decode(frameB, FRAME_SIZE);
+            final short[] pcmB = dec.decode(frameB, FRAME_SIZE);
             assertEquals(FRAME_SIZE * CHANNELS, pcmB.length);
         }
     }
@@ -121,9 +121,9 @@ class OpusFecTest {
             enc.setBitrate(32_000);
 
             enc.encode(new short[FRAME_SIZE], FRAME_SIZE); // seed
-            byte[] frameB = enc.encode(new short[FRAME_SIZE], FRAME_SIZE);
+            final byte[] frameB = enc.encode(new short[FRAME_SIZE], FRAME_SIZE);
 
-            float[] reconstructed = dec.decodeFloatWithFec(frameB, FRAME_SIZE);
+            final float[] reconstructed = dec.decodeFloatWithFec(frameB, FRAME_SIZE);
             assertEquals(FRAME_SIZE * CHANNELS, reconstructed.length);
         }
     }
@@ -143,7 +143,7 @@ class OpusFecTest {
             enc.setBitrate(32_000);
 
             // Use a non-silence input so the two paths diverge
-            short[] toneFrame = new short[FRAME_SIZE];
+            final short[] toneFrame = new short[FRAME_SIZE];
             for (int i = 0; i < toneFrame.length; i++) {
                 toneFrame[i] =
                         (short)
@@ -153,10 +153,10 @@ class OpusFecTest {
             }
 
             enc.encode(toneFrame, FRAME_SIZE); // seed encoder
-            byte[] frameB = enc.encode(toneFrame, FRAME_SIZE);
+            final byte[] frameB = enc.encode(toneFrame, FRAME_SIZE);
 
-            short[] fecPcm = decFec.decodeWithFec(frameB, FRAME_SIZE);
-            short[] plcPcm = decPlc.decodePLC(FRAME_SIZE);
+            final short[] fecPcm = decFec.decodeWithFec(frameB, FRAME_SIZE);
+            final short[] plcPcm = decPlc.decodePLC(FRAME_SIZE);
 
             assertEquals(fecPcm.length, plcPcm.length);
             // The two concealment strategies should produce different audio

@@ -14,7 +14,7 @@ public enum OpusApplication {
 
     private final int value;
 
-    OpusApplication(int value) {
+    OpusApplication(final int value) {
         this.value = value;
     }
 
@@ -34,8 +34,8 @@ public enum OpusApplication {
      * @return the corresponding {@code OpusApplication}
      * @throws OpusException if {@code value} does not match any known constant
      */
-    public static OpusApplication fromValue(int value) {
-        for (OpusApplication a : values()) {
+    public static OpusApplication fromValue(final int value) {
+        for (final OpusApplication a : values()) {
             if (a.value == value) {
                 return a;
             }

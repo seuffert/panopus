@@ -14,7 +14,7 @@ public class OpusException extends RuntimeException {
      * @param message human-readable error description
      * @param errorCode the native Opus error code (negative integer)
      */
-    public OpusException(String message, int errorCode) {
+    public OpusException(final String message, final int errorCode) {
         super(message + " (error " + errorCode + ")");
         this.errorCode = errorCode;
     }

@@ -52,15 +52,16 @@ public final class OpusEncoder implements AutoCloseable {
      * @throws OpusException if libopus rejects the parameters
      * @throws NullPointerException if {@code application} is null
      */
-    public OpusEncoder(int sampleRate, int channels, OpusApplication application) {
+    public OpusEncoder(
+            final int sampleRate, final int channels, final OpusApplication application) {
         Objects.requireNonNull(application, "application must not be null");
         this.channels = channels;
         try (Arena arena = Arena.ofConfined()) {
-            MemorySegment errorPtr = arena.allocate(ValueLayout.JAVA_INT);
+            final MemorySegment errorPtr = arena.allocate(ValueLayout.JAVA_INT);
             this.encoder =
                     OpusLib.opus_encoder_create(
                             sampleRate, channels, application.value(), errorPtr);
-            int err = errorPtr.get(ValueLayout.JAVA_INT, 0);
+            final int err = errorPtr.get(ValueLayout.JAVA_INT, 0);
             if (err != OpusLib.OPUS_OK()) {
                 throw new OpusException(Opus.strerror(err), err);
             }
@@ -76,11 +77,11 @@ public final class OpusEncoder implements AutoCloseable {
      * @throws OpusException if encoding fails
      * @throws NullPointerException if {@code pcm} is null
      */
-    public byte[] encode(short[] pcm, int frameSize) {
+    public byte[] encode(final short[] pcm, final int frameSize) {
         Objects.requireNonNull(pcm, "pcm must not be null");
         try (Arena arena = Arena.ofConfined()) {
-            MemorySegment output = arena.allocate(MAX_PACKET_BYTES);
-            int written =
+            final MemorySegment output = arena.allocate(MAX_PACKET_BYTES);
+            final int written =
                     OpusLib.opus_encode(
                             encoder,
                             arena.allocateFrom(ValueLayout.JAVA_SHORT, pcm),
@@ -105,11 +106,11 @@ public final class OpusEncoder implements AutoCloseable {
      * @throws OpusException if encoding fails
      * @throws NullPointerException if {@code pcm} is null
      */
-    public byte[] encodeFloat(float[] pcm, int frameSize) {
+    public byte[] encodeFloat(final float[] pcm, final int frameSize) {
         Objects.requireNonNull(pcm, "pcm must not be null");
         try (Arena arena = Arena.ofConfined()) {
-            MemorySegment output = arena.allocate(MAX_PACKET_BYTES);
-            int written =
+            final MemorySegment output = arena.allocate(MAX_PACKET_BYTES);
+            final int written =
                     OpusLib.opus_encode_float(
                             encoder,
                             arena.allocateFrom(ValueLayout.JAVA_FLOAT, pcm),
@@ -132,7 +133,7 @@ public final class OpusEncoder implements AutoCloseable {
      *
      * @param application the new application mode
      */
-    public void setApplication(OpusApplication application) {
+    public void setApplication(final OpusApplication application) {
         setInt(OpusLib.OPUS_SET_APPLICATION_REQUEST(), application.value());
     }
 
@@ -151,7 +152,7 @@ public final class OpusEncoder implements AutoCloseable {
      *
      * @param signal the signal type hint
      */
-    public void setSignal(OpusSignal signal) {
+    public void setSignal(final OpusSignal signal) {
         setInt(OpusLib.OPUS_SET_SIGNAL_REQUEST(), signal.value());
     }
 
@@ -174,7 +175,7 @@ public final class OpusEncoder implements AutoCloseable {
      *
      * @param bitrate target bitrate in bits per second
      */
-    public void setBitrate(int bitrate) {
+    public void setBitrate(final int bitrate) {
         setInt(OpusLib.OPUS_SET_BITRATE_REQUEST(), bitrate);
     }
 
@@ -192,7 +193,7 @@ public final class OpusEncoder implements AutoCloseable {
      *
      * @param complexity complexity level from 0 (lowest) to 10 (highest)
      */
-    public void setComplexity(int complexity) {
+    public void setComplexity(final int complexity) {
         setInt(OpusLib.OPUS_SET_COMPLEXITY_REQUEST(), complexity);
     }
 
@@ -211,7 +212,7 @@ public final class OpusEncoder implements AutoCloseable {
      *
      * @param depth input PCM bit depth (8–24)
      */
-    public void setLsbDepth(int depth) {
+    public void setLsbDepth(final int depth) {
         setInt(OpusLib.OPUS_SET_LSB_DEPTH_REQUEST(), depth);
     }
 
@@ -229,7 +230,7 @@ public final class OpusEncoder implements AutoCloseable {
      *
      * @param enable {@code true} to enable VBR, {@code false} for CBR
      */
-    public void setVbr(boolean enable) {
+    public void setVbr(final boolean enable) {
         setInt(OpusLib.OPUS_SET_VBR_REQUEST(), enable ? 1 : 0);
     }
 
@@ -249,7 +250,7 @@ public final class OpusEncoder implements AutoCloseable {
      *
      * @param enable {@code true} to enable in-band FEC
      */
-    public void setInbandFec(boolean enable) {
+    public void setInbandFec(final boolean enable) {
         setInt(OpusLib.OPUS_SET_INBAND_FEC_REQUEST(), enable ? 1 : 0);
     }
 
@@ -268,7 +269,7 @@ public final class OpusEncoder implements AutoCloseable {
      *
      * @param percent expected packet loss percentage (0–100)
      */
-    public void setPacketLossPerc(int percent) {
+    public void setPacketLossPerc(final int percent) {
         setInt(OpusLib.OPUS_SET_PACKET_LOSS_PERC_REQUEST(), percent);
     }
 
@@ -287,7 +288,7 @@ public final class OpusEncoder implements AutoCloseable {
      *
      * @param enable {@code true} to enable DTX
      */
-    public void setDtx(boolean enable) {
+    public void setDtx(final boolean enable) {
         setInt(OpusLib.OPUS_SET_DTX_REQUEST(), enable ? 1 : 0);
     }
 
@@ -315,7 +316,7 @@ public final class OpusEncoder implements AutoCloseable {
      *
      * @param enable {@code true} to enable constrained VBR
      */
-    public void setVbrConstraint(boolean enable) {
+    public void setVbrConstraint(final boolean enable) {
         setInt(OpusLib.OPUS_SET_VBR_CONSTRAINT_REQUEST(), enable ? 1 : 0);
     }
 
@@ -337,7 +338,7 @@ public final class OpusEncoder implements AutoCloseable {
      *
      * @param bandwidth the desired output bandwidth
      */
-    public void setBandwidth(OpusBandwidth bandwidth) {
+    public void setBandwidth(final OpusBandwidth bandwidth) {
         setInt(OpusLib.OPUS_SET_BANDWIDTH_REQUEST(), bandwidth.value());
     }
 
@@ -355,7 +356,7 @@ public final class OpusEncoder implements AutoCloseable {
      *
      * @param bandwidth the maximum allowed output bandwidth
      */
-    public void setMaxBandwidth(OpusBandwidth bandwidth) {
+    public void setMaxBandwidth(final OpusBandwidth bandwidth) {
         setInt(OpusLib.OPUS_SET_MAX_BANDWIDTH_REQUEST(), bandwidth.value());
     }
 
@@ -378,7 +379,7 @@ public final class OpusEncoder implements AutoCloseable {
      *
      * @param channels 1 for mono, 2 for stereo, or {@code OpusLib.OPUS_AUTO()} to follow the input
      */
-    public void setForceChannels(int channels) {
+    public void setForceChannels(final int channels) {
         setInt(OpusLib.OPUS_SET_FORCE_CHANNELS_REQUEST(), channels);
     }
 
@@ -397,7 +398,7 @@ public final class OpusEncoder implements AutoCloseable {
      *
      * @param frameSize the desired frame duration
      */
-    public void setExpertFrameDuration(OpusFrameSize frameSize) {
+    public void setExpertFrameDuration(final OpusFrameSize frameSize) {
         setInt(OpusLib.OPUS_SET_EXPERT_FRAME_DURATION_REQUEST(), frameSize.value());
     }
 
@@ -416,7 +417,7 @@ public final class OpusEncoder implements AutoCloseable {
      *
      * @param disabled {@code true} to disable phase inversion
      */
-    public void setPhaseInversionDisabled(boolean disabled) {
+    public void setPhaseInversionDisabled(final boolean disabled) {
         setInt(OpusLib.OPUS_SET_PHASE_INVERSION_DISABLED_REQUEST(), disabled ? 1 : 0);
     }
 
@@ -434,7 +435,7 @@ public final class OpusEncoder implements AutoCloseable {
      *
      * @param disabled {@code true} to disable prediction
      */
-    public void setPredictionDisabled(boolean disabled) {
+    public void setPredictionDisabled(final boolean disabled) {
         setInt(OpusLib.OPUS_SET_PREDICTION_DISABLED_REQUEST(), disabled ? 1 : 0);
     }
 
@@ -511,19 +512,19 @@ public final class OpusEncoder implements AutoCloseable {
     // Helpers
     // -------------------------------------------------------------------------
 
-    private void setInt(int request, int value) {
+    private void setInt(final int request, final int value) {
         checkError(SET_INT_CTL.apply(encoder, request, value));
     }
 
-    private int getInt(int request) {
+    private int getInt(final int request) {
         try (Arena arena = Arena.ofConfined()) {
-            MemorySegment ptr = arena.allocate(ValueLayout.JAVA_INT);
+            final MemorySegment ptr = arena.allocate(ValueLayout.JAVA_INT);
             checkError(GET_INT_CTL.apply(encoder, request, ptr));
             return ptr.get(ValueLayout.JAVA_INT, 0);
         }
     }
 
-    private static void checkError(int err) {
+    private static void checkError(final int err) {
         if (err < 0) {
             throw new OpusException(Opus.strerror(err), err);
         }

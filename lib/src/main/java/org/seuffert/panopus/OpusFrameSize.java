@@ -31,7 +31,7 @@ public enum OpusFrameSize {
 
     private final int value;
 
-    OpusFrameSize(int value) {
+    OpusFrameSize(final int value) {
         this.value = value;
     }
 
@@ -51,8 +51,8 @@ public enum OpusFrameSize {
      * @return the corresponding {@code OpusFrameSize}
      * @throws OpusException if {@code value} does not match any known constant
      */
-    public static OpusFrameSize fromValue(int value) {
-        for (OpusFrameSize f : values()) {
+    public static OpusFrameSize fromValue(final int value) {
+        for (final OpusFrameSize f : values()) {
             if (f.value == value) {
                 return f;
             }

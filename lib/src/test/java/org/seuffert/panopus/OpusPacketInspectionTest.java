@@ -47,7 +47,7 @@ class OpusPacketInspectionTest {
 
     @Test
     void getBandwidthReturnsConcreteValue() {
-        OpusBandwidth bw = OpusPacket.getBandwidth(stereoPacket);
+        final OpusBandwidth bw = OpusPacket.getBandwidth(stereoPacket);
         assertNotNull(bw);
         // A real packet always has a concrete bandwidth (not AUTO)
         assertNotEquals(OpusBandwidth.AUTO, bw);

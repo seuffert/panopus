@@ -20,7 +20,7 @@ public enum OpusBandwidth {
 
     private final int value;
 
-    OpusBandwidth(int value) {
+    OpusBandwidth(final int value) {
         this.value = value;
     }
 
@@ -40,8 +40,8 @@ public enum OpusBandwidth {
      * @return the corresponding {@code OpusBandwidth}
      * @throws OpusException if {@code value} does not match any known constant
      */
-    public static OpusBandwidth fromValue(int value) {
-        for (OpusBandwidth b : values()) {
+    public static OpusBandwidth fromValue(final int value) {
+        for (final OpusBandwidth b : values()) {
             if (b.value == value) {
                 return b;
             }

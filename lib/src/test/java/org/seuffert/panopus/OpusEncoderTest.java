@@ -108,7 +108,7 @@ class OpusEncoderTest {
     @Test
     void encodeSilenceProducesNonEmptyPacket() {
         try (var enc = new OpusEncoder(SAMPLE_RATE, CHANNELS, OpusApplication.AUDIO)) {
-            byte[] packet = enc.encode(new short[FRAME_SIZE * CHANNELS], FRAME_SIZE);
+            final byte[] packet = enc.encode(new short[FRAME_SIZE * CHANNELS], FRAME_SIZE);
             assertNotNull(packet);
             assertTrue(packet.length > 0);
             assertTrue(packet.length <= OpusEncoder.MAX_PACKET_BYTES);
@@ -118,7 +118,7 @@ class OpusEncoderTest {
     @Test
     void encodeFloatSilenceProducesNonEmptyPacket() {
         try (var enc = new OpusEncoder(SAMPLE_RATE, CHANNELS, OpusApplication.AUDIO)) {
-            byte[] packet = enc.encodeFloat(new float[FRAME_SIZE * CHANNELS], FRAME_SIZE);
+            final byte[] packet = enc.encodeFloat(new float[FRAME_SIZE * CHANNELS], FRAME_SIZE);
             assertNotNull(packet);
             assertTrue(packet.length > 0);
         }

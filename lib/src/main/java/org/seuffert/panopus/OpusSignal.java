@@ -14,7 +14,7 @@ public enum OpusSignal {
 
     private final int value;
 
-    OpusSignal(int value) {
+    OpusSignal(final int value) {
         this.value = value;
     }
 
@@ -34,8 +34,8 @@ public enum OpusSignal {
      * @return the corresponding {@code OpusSignal}
      * @throws OpusException if {@code value} does not match any known constant
      */
-    public static OpusSignal fromValue(int value) {
-        for (OpusSignal s : values()) {
+    public static OpusSignal fromValue(final int value) {
+        for (final OpusSignal s : values()) {
             if (s.value == value) {
                 return s;
             }

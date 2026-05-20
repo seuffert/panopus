@@ -3,6 +3,7 @@
 [![Pipeline](https://gitlab.com/org.seuffert/panopus/badges/main/pipeline.svg)](https://gitlab.com/org.seuffert/panopus/-/pipelines)
 [![Latest Release](https://gitlab.com/org.seuffert/panopus/-/badges/release.svg)](https://gitlab.com/org.seuffert/panopus/-/releases)
 [![Maven Central](https://img.shields.io/maven-central/v/org.seuffert/panopus)](https://central.sonatype.com/artifact/org.seuffert/panopus)
+[![Javadoc](https://javadoc.io/badge2/org.seuffert/panopus/javadoc.svg)](https://javadoc.io/doc/org.seuffert/panopus)
 
 High-level Java bindings for [libopus](https://opus-codec.org/), built on top of the
 **JDK 25 Panama Foreign Function & Memory (FFM) API**.
@@ -44,13 +45,13 @@ brew install opus
 <dependency>
     <groupId>org.seuffert</groupId>
     <artifactId>panopus</artifactId>
-    <version>0.2.0</version>
+    <version>0.3.0</version>
 </dependency>
 ```
 
 ```kotlin
 // Gradle (Kotlin DSL)
-implementation("org.seuffert:panopus:0.2.0")
+implementation("org.seuffert:panopus:0.3.0")
 ```
 
 panopus is a **named JPMS module** (`org.seuffert.panopus`). Add the following JVM flag

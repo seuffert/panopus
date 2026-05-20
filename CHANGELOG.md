@@ -6,10 +6,14 @@ versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.3.0] — 2026-05-20
+
 ### Added
 - Maven Central publishing via `com.vanniktech.maven.publish` 0.36.0; artifacts are signed
   with GPG and uploaded directly to the Central Portal. CI publishes automatically on version
   tags when the signing credentials are configured.
+- Javadoc hosted on [javadoc.io](https://javadoc.io/doc/org.seuffert/panopus) and linked
+  from the README badge.
 - Real audio round-trip tests across all Opus-supported sample rates (8 / 16 / 48 kHz)
   using raw PCM test resources derived from a 3-second stereo reference recording.
 - External packet decoder compatibility tests: 151 Opus packets pre-encoded by ffmpeg
@@ -35,6 +39,7 @@ versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Full static analysis pipeline: Spotless, Error Prone + NullAway, Checkstyle, SpotBugs, PMD.
 - GitLab CI/CD pipeline with build, test, and release stages.
 
-[Unreleased]: https://gitlab.com/org.seuffert/panopus/-/compare/v0.2.0...HEAD
+[Unreleased]: https://gitlab.com/org.seuffert/panopus/-/compare/v0.3.0...HEAD
+[0.3.0]: https://gitlab.com/org.seuffert/panopus/-/compare/v0.2.0...v0.3.0
 [0.2.0]: https://gitlab.com/org.seuffert/panopus/-/compare/v0.1.0...v0.2.0
 [0.1.0]: https://gitlab.com/org.seuffert/panopus/-/releases/v0.1.0

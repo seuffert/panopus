@@ -123,14 +123,9 @@ publish-maven-central:
   needs:
     - job: build
       artifacts: true
+    - job: release
   rules:
-    - if: >
-        $CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/ &&
-        $ORG_GRADLE_PROJECT_mavenCentralUsername &&
-        $ORG_GRADLE_PROJECT_mavenCentralPassword &&
-        $MAVEN_SIGNING_KEY_BASE64 &&
-        $ORG_GRADLE_PROJECT_signingInMemoryKeyId &&
-        $ORG_GRADLE_PROJECT_signingInMemoryKeyPassword
+    - if: "$CI_COMMIT_TAG =~ /^v\\d+\\.\\d+\\.\\d+$/ && $ORG_GRADLE_PROJECT_mavenCentralUsername && $ORG_GRADLE_PROJECT_mavenCentralPassword && $MAVEN_SIGNING_KEY_BASE64 && $ORG_GRADLE_PROJECT_signingInMemoryKeyId && $ORG_GRADLE_PROJECT_signingInMemoryKeyPassword"
   cache:
     key:
       files:

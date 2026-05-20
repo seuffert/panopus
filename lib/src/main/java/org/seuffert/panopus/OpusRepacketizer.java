@@ -4,23 +4,18 @@ import java.lang.foreign.Arena;
 import java.lang.foreign.MemorySegment;
 import java.lang.foreign.ValueLayout;
 import java.util.Objects;
-
 import org.seuffert.panopus.internal.OpusLib;
 
 /**
  * High-level wrapper for the Opus repacketizer.
  *
- * <p>
- * The repacketizer allows combining multiple Opus frames (from separate
- * {@link OpusEncoder#encode} calls sharing the same configuration) into a
- * single
- * larger packet, or extracting a sub-range of frames from an existing packet.
- * This is particularly useful in WebRTC SFUs and jitter buffers for packet
- * aggregation and re-framing.
+ * <p>The repacketizer allows combining multiple Opus frames (from separate {@link
+ * OpusEncoder#encode} calls sharing the same configuration) into a single larger packet, or
+ * extracting a sub-range of frames from an existing packet. This is particularly useful in WebRTC
+ * SFUs and jitter buffers for packet aggregation and re-framing.
  *
- * <p>
- * Typical aggregation usage (three 20 ms frames → one 60 ms packet):
- * 
+ * <p>Typical aggregation usage (three 20 ms frames → one 60 ms packet):
+ *
  * <pre>{@code
  * try (OpusRepacketizer rpkt = new OpusRepacketizer()) {
  *     rpkt.cat(frame1);
@@ -30,9 +25,8 @@ import org.seuffert.panopus.internal.OpusLib;
  * }
  * }</pre>
  *
- * <p>
- * Typical splitting usage (one 60 ms packet → three 20 ms frames):
- * 
+ * <p>Typical splitting usage (one 60 ms packet → three 20 ms frames):
+ *
  * <pre>{@code
  * try (OpusRepacketizer rpkt = new OpusRepacketizer()) {
  *     rpkt.cat(packet60ms);
@@ -42,20 +36,19 @@ import org.seuffert.panopus.internal.OpusLib;
  * }
  * }</pre>
  *
- * <p>
- * <b>Constraints:</b> all frames fed into one repacketizer must share the same
- * sample rate, channel count, and codec mode. The maximum number of frames that
- * can be accumulated before calling {@link #out()} or {@link #outRange} is 48.
- * Call {@link #reset()} between groups of frames that should not be merged.
+ * <p><b>Constraints:</b> all frames fed into one repacketizer must share the same sample rate,
+ * channel count, and codec mode. The maximum number of frames that can be accumulated before
+ * calling {@link #out()} or {@link #outRange} is 48. Call {@link #reset()} between groups of frames
+ * that should not be merged.
  */
 public final class OpusRepacketizer implements AutoCloseable {
 
     private final MemorySegment rp;
 
     /**
-     * Owns native copies of all packets added via {@link #cat}.
-     * The repacketizer holds raw pointers into this memory, so it must stay alive
-     * until the next {@link #out}, {@link #outRange}, or {@link #reset} call.
+     * Owns native copies of all packets added via {@link #cat}. The repacketizer holds raw pointers
+     * into this memory, so it must stay alive until the next {@link #out}, {@link #outRange}, or
+     * {@link #reset} call.
      */
     private Arena packetArena;
 
@@ -72,15 +65,11 @@ public final class OpusRepacketizer implements AutoCloseable {
     /**
      * Appends a single-frame Opus packet to the repacketizer.
      *
-     * <p>
-     * All packets added to a single repacketizer instance must use the same
-     * configuration (same sample rate, channel count, and mode as the encoder
-     * that produced them).
+     * <p>All packets added to a single repacketizer instance must use the same configuration (same
+     * sample rate, channel count, and mode as the encoder that produced them).
      *
-     * @param packet a single-frame Opus packet as produced by
-     *               {@link OpusEncoder#encode}
-     * @throws OpusException        if the packet is invalid or incompatible with
-     *                              previously added packets
+     * @param packet a single-frame Opus packet as produced by {@link OpusEncoder#encode}
+     * @throws OpusException if the packet is invalid or incompatible with previously added packets
      * @throws NullPointerException if {@code packet} is null
      */
     public void cat(byte[] packet) {
@@ -104,8 +93,8 @@ public final class OpusRepacketizer implements AutoCloseable {
     // -------------------------------------------------------------------------
 
     /**
-     * Emits all accumulated frames as a single merged packet, then resets
-     * the accumulation state so the repacketizer can be reused.
+     * Emits all accumulated frames as a single merged packet, then resets the accumulation state so
+     * the repacketizer can be reused.
      *
      * @return the merged Opus packet
      * @throws OpusException if the accumulated frames cannot form a valid packet
@@ -117,24 +106,23 @@ public final class OpusRepacketizer implements AutoCloseable {
     }
 
     /**
-     * Emits a sub-range of the accumulated frames as a single packet.
-     * Indices are zero-based; {@code end} is exclusive.
+     * Emits a sub-range of the accumulated frames as a single packet. Indices are zero-based;
+     * {@code end} is exclusive.
      *
-     * <p>
-     * Does <em>not</em> reset the accumulation state, so you can call
-     * {@link #outRange} multiple times to extract different sub-ranges from
-     * the same set of accumulated frames.
+     * <p>Does <em>not</em> reset the accumulation state, so you can call {@link #outRange} multiple
+     * times to extract different sub-ranges from the same set of accumulated frames.
      *
      * @param begin index of the first frame to include (inclusive, 0-based)
-     * @param end   index beyond the last frame to include (exclusive)
+     * @param end index beyond the last frame to include (exclusive)
      * @return the merged Opus packet covering frames [{@code begin}, {@code end})
-     * @throws OpusException if the range is invalid or the output packet cannot be
-     *                       formed
+     * @throws OpusException if the range is invalid or the output packet cannot be formed
      */
     public byte[] outRange(int begin, int end) {
         try (Arena arena = Arena.ofConfined()) {
             MemorySegment buf = arena.allocate(OpusEncoder.MAX_PACKET_BYTES);
-            int len = OpusLib.opus_repacketizer_out_range(rp, begin, end, buf, OpusEncoder.MAX_PACKET_BYTES);
+            int len =
+                    OpusLib.opus_repacketizer_out_range(
+                            rp, begin, end, buf, OpusEncoder.MAX_PACKET_BYTES);
             if (len < 0) {
                 throw new OpusException(Opus.strerror(len), len);
             }
@@ -147,9 +135,9 @@ public final class OpusRepacketizer implements AutoCloseable {
     // -------------------------------------------------------------------------
 
     /**
-     * Discards all accumulated frames, preparing the repacketizer for a new group.
-     * Call this between groups of frames that should not be merged together,
-     * or call {@link #out()} which resets automatically after emitting.
+     * Discards all accumulated frames, preparing the repacketizer for a new group. Call this
+     * between groups of frames that should not be merged together, or call {@link #out()} which
+     * resets automatically after emitting.
      */
     public void reset() {
         packetArena.close();

@@ -3,21 +3,18 @@ package org.seuffert.panopus;
 import java.lang.foreign.Arena;
 import java.lang.foreign.MemorySegment;
 import java.lang.foreign.ValueLayout;
-
 import org.seuffert.panopus.internal.OpusLib;
 
 /**
  * Static utilities for inspecting Opus packets without a decoder instance.
  *
- * <p>
- * These methods operate directly on the packet bytes and are useful in an
- * RTP/WebRTC pipeline for routing, jitter-buffer decisions, and pre-allocating
- * decode buffers without instantiating an {@link OpusDecoder}.
+ * <p>These methods operate directly on the packet bytes and are useful in an RTP/WebRTC pipeline
+ * for routing, jitter-buffer decisions, and pre-allocating decode buffers without instantiating an
+ * {@link OpusDecoder}.
  */
 public final class OpusPacket {
 
-    private OpusPacket() {
-    }
+    private OpusPacket() {}
 
     /**
      * Returns the bandwidth encoded in the packet TOC byte.
@@ -28,7 +25,9 @@ public final class OpusPacket {
      */
     public static OpusBandwidth getBandwidth(byte[] packet) {
         try (Arena arena = Arena.ofConfined()) {
-            int result = OpusLib.opus_packet_get_bandwidth(arena.allocateFrom(ValueLayout.JAVA_BYTE, packet));
+            int result =
+                    OpusLib.opus_packet_get_bandwidth(
+                            arena.allocateFrom(ValueLayout.JAVA_BYTE, packet));
             if (result < 0) {
                 throw new OpusException(Opus.strerror(result), result);
             }
@@ -45,7 +44,9 @@ public final class OpusPacket {
      */
     public static int getNbChannels(byte[] packet) {
         try (Arena arena = Arena.ofConfined()) {
-            int result = OpusLib.opus_packet_get_nb_channels(arena.allocateFrom(ValueLayout.JAVA_BYTE, packet));
+            int result =
+                    OpusLib.opus_packet_get_nb_channels(
+                            arena.allocateFrom(ValueLayout.JAVA_BYTE, packet));
             if (result < 0) {
                 throw new OpusException(Opus.strerror(result), result);
             }
@@ -62,8 +63,9 @@ public final class OpusPacket {
      */
     public static int getNbFrames(byte[] packet) {
         try (Arena arena = Arena.ofConfined()) {
-            int result = OpusLib.opus_packet_get_nb_frames(arena.allocateFrom(ValueLayout.JAVA_BYTE, packet),
-                    packet.length);
+            int result =
+                    OpusLib.opus_packet_get_nb_frames(
+                            arena.allocateFrom(ValueLayout.JAVA_BYTE, packet), packet.length);
             if (result < 0) {
                 throw new OpusException(Opus.strerror(result), result);
             }
@@ -72,22 +74,23 @@ public final class OpusPacket {
     }
 
     /**
-     * Returns the total number of PCM samples per channel in the packet at
-     * the given sample rate.
+     * Returns the total number of PCM samples per channel in the packet at the given sample rate.
      *
-     * <p>
-     * Use this to size the output buffer before calling
-     * {@link OpusDecoder#decode} when the frame size is not fixed.
+     * <p>Use this to size the output buffer before calling {@link OpusDecoder#decode} when the
+     * frame size is not fixed.
      *
-     * @param packet     encoded Opus packet
+     * @param packet encoded Opus packet
      * @param sampleRate decoder output sample rate in Hz
      * @return total number of PCM samples per channel in the packet
      * @throws OpusException if {@code packet} is not a valid Opus packet
      */
     public static int getNbSamples(byte[] packet, int sampleRate) {
         try (Arena arena = Arena.ofConfined()) {
-            int result = OpusLib.opus_packet_get_nb_samples(
-                    arena.allocateFrom(ValueLayout.JAVA_BYTE, packet), packet.length, sampleRate);
+            int result =
+                    OpusLib.opus_packet_get_nb_samples(
+                            arena.allocateFrom(ValueLayout.JAVA_BYTE, packet),
+                            packet.length,
+                            sampleRate);
             if (result < 0) {
                 throw new OpusException(Opus.strerror(result), result);
             }
@@ -96,18 +99,19 @@ public final class OpusPacket {
     }
 
     /**
-     * Returns the number of samples per frame at the given sample rate,
-     * as indicated by the packet TOC byte.
+     * Returns the number of samples per frame at the given sample rate, as indicated by the packet
+     * TOC byte.
      *
-     * @param packet     encoded Opus packet
+     * @param packet encoded Opus packet
      * @param sampleRate decoder output sample rate in Hz
      * @return number of PCM samples per frame at the given sample rate
      * @throws OpusException if {@code packet} is not a valid Opus packet
      */
     public static int getSamplesPerFrame(byte[] packet, int sampleRate) {
         try (Arena arena = Arena.ofConfined()) {
-            int result = OpusLib.opus_packet_get_samples_per_frame(
-                    arena.allocateFrom(ValueLayout.JAVA_BYTE, packet), sampleRate);
+            int result =
+                    OpusLib.opus_packet_get_samples_per_frame(
+                            arena.allocateFrom(ValueLayout.JAVA_BYTE, packet), sampleRate);
             if (result < 0) {
                 throw new OpusException(Opus.strerror(result), result);
             }
@@ -116,9 +120,8 @@ public final class OpusPacket {
     }
 
     /**
-     * Returns {@code true} if the packet contains LBRR (low-bitrate redundancy) FEC
-     * data.
-     * Useful to decide whether to attempt FEC recovery on a previously lost packet.
+     * Returns {@code true} if the packet contains LBRR (low-bitrate redundancy) FEC data. Useful to
+     * decide whether to attempt FEC recovery on a previously lost packet.
      *
      * @param packet encoded Opus packet
      * @return {@code true} if the packet contains LBRR FEC data
@@ -126,7 +129,9 @@ public final class OpusPacket {
      */
     public static boolean hasLbrr(byte[] packet) {
         try (Arena arena = Arena.ofConfined()) {
-            int result = OpusLib.opus_packet_has_lbrr(arena.allocateFrom(ValueLayout.JAVA_BYTE, packet), packet.length);
+            int result =
+                    OpusLib.opus_packet_has_lbrr(
+                            arena.allocateFrom(ValueLayout.JAVA_BYTE, packet), packet.length);
             if (result < 0) {
                 throw new OpusException(Opus.strerror(result), result);
             }
@@ -137,16 +142,13 @@ public final class OpusPacket {
     /**
      * Parses a multi-frame Opus packet into its constituent frames.
      *
-     * <p>
-     * This is the low-level parse of the packet envelope defined in RFC 6716 §3.
-     * Use it when you need to inspect or route individual frames without a decoder,
-     * for example in an SFU that needs to re-emit frames at a different
-     * granularity.
+     * <p>This is the low-level parse of the packet envelope defined in RFC 6716 §3. Use it when you
+     * need to inspect or route individual frames without a decoder, for example in an SFU that
+     * needs to re-emit frames at a different granularity.
      *
      * @param packet the Opus packet to parse
-     * @return a {@link ParsedPacket} containing the TOC byte, individual frame
-     *         bytes,
-     *         and the byte offset of the first frame within {@code packet}
+     * @return a {@link ParsedPacket} containing the TOC byte, individual frame bytes, and the byte
+     *     offset of the first frame within {@code packet}
      * @throws OpusException if {@code packet} is not a valid Opus packet
      */
     public static ParsedPacket parse(byte[] packet) {
@@ -161,8 +163,9 @@ public final class OpusPacket {
             MemorySegment sizePtr = arena.allocate(ValueLayout.JAVA_SHORT, 48);
             MemorySegment payloadOffsetPtr = arena.allocate(ValueLayout.JAVA_INT);
 
-            int nbFrames = OpusLib.opus_packet_parse(
-                    dataSeg, packet.length, tocPtr, framesPtr, sizePtr, payloadOffsetPtr);
+            int nbFrames =
+                    OpusLib.opus_packet_parse(
+                            dataSeg, packet.length, tocPtr, framesPtr, sizePtr, payloadOffsetPtr);
             if (nbFrames < 0) {
                 throw new OpusException(Opus.strerror(nbFrames), nbFrames);
             }
@@ -173,23 +176,25 @@ public final class OpusPacket {
             byte[][] frames = new byte[nbFrames][];
             for (int i = 0; i < nbFrames; i++) {
                 int frameSize = Short.toUnsignedInt(sizePtr.getAtIndex(ValueLayout.JAVA_SHORT, i));
-                frames[i] = framesPtr.getAtIndex(ValueLayout.ADDRESS, i)
-                        .reinterpret(frameSize)
-                        .toArray(ValueLayout.JAVA_BYTE);
+                frames[i] =
+                        framesPtr
+                                .getAtIndex(ValueLayout.ADDRESS, i)
+                                .reinterpret(frameSize)
+                                .toArray(ValueLayout.JAVA_BYTE);
             }
             return new ParsedPacket(toc, frames, payloadOffset);
         }
     }
 
     /**
-     * Pads a packet to the given target length.
-     * The target length must be at least {@code packet.length}.
+     * Pads a packet to the given target length. The target length must be at least {@code
+     * packet.length}.
      *
      * @param packet existing Opus packet
      * @param newLen desired padded length in bytes
      * @return padded packet
-     * @throws OpusException if {@code newLen} is less than {@code packet.length}
-     *                       or the packet is otherwise invalid
+     * @throws OpusException if {@code newLen} is less than {@code packet.length} or the packet is
+     *     otherwise invalid
      */
     public static byte[] pad(byte[] packet, int newLen) {
         try (Arena arena = Arena.ofConfined()) {

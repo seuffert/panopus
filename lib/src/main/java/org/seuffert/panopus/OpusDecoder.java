@@ -4,46 +4,42 @@ import java.lang.foreign.Arena;
 import java.lang.foreign.MemorySegment;
 import java.lang.foreign.ValueLayout;
 import java.util.Objects;
-
 import org.seuffert.panopus.internal.OpusLib;
 
 /**
  * High-level wrapper for an Opus decoder.
  *
- * <p>
- * Typical usage:
- * 
+ * <p>Typical usage:
+ *
  * <pre>{@code
  * try (OpusDecoder dec = new OpusDecoder(48000, 2)) {
  *     short[] pcm = dec.decode(packet, 960);
  * }
  * }</pre>
  *
- * <p>
- * When a packet is lost, call {@link #decodePLC} instead of {@link #decode} to
- * generate concealment audio. The maximum safe frame size is 5760 samples (120
- * ms at 48 kHz).
+ * <p>When a packet is lost, call {@link #decodePLC} instead of {@link #decode} to generate
+ * concealment audio. The maximum safe frame size is 5760 samples (120 ms at 48 kHz).
  */
 public final class OpusDecoder implements AutoCloseable {
 
-    private static final OpusLib.opus_decoder_ctl SET_INT_CTL = OpusLib.opus_decoder_ctl.makeInvoker(OpusLib.C_INT);
-    private static final OpusLib.opus_decoder_ctl GET_INT_CTL = OpusLib.opus_decoder_ctl.makeInvoker(OpusLib.C_POINTER);
-    private static final OpusLib.opus_decoder_ctl RESET_CTL = OpusLib.opus_decoder_ctl.makeInvoker();
+    private static final OpusLib.opus_decoder_ctl SET_INT_CTL =
+            OpusLib.opus_decoder_ctl.makeInvoker(OpusLib.C_INT);
+    private static final OpusLib.opus_decoder_ctl GET_INT_CTL =
+            OpusLib.opus_decoder_ctl.makeInvoker(OpusLib.C_POINTER);
+    private static final OpusLib.opus_decoder_ctl RESET_CTL =
+            OpusLib.opus_decoder_ctl.makeInvoker();
 
     private final MemorySegment decoder;
     private final int channels;
-    /**
-     * Per-channel soft-clip state; lazily initialised when {@link #softClip} is
-     * first called.
-     */
+
+    /** Per-channel soft-clip state; lazily initialised when {@link #softClip} is first called. */
     private float[] softclipMem;
 
     /**
      * Creates a new decoder.
      *
-     * @param sampleRate output sampling rate in Hz (8000, 12000, 16000, 24000, or
-     *                   48000)
-     * @param channels   number of channels (1 = mono, 2 = stereo)
+     * @param sampleRate output sampling rate in Hz (8000, 12000, 16000, 24000, or 48000)
+     * @param channels number of channels (1 = mono, 2 = stereo)
      * @throws OpusException if libopus rejects the parameters
      */
     public OpusDecoder(int sampleRate, int channels) {
@@ -65,20 +61,25 @@ public final class OpusDecoder implements AutoCloseable {
     /**
      * Decodes an Opus packet to 16-bit PCM.
      *
-     * @param data         encoded Opus packet
-     * @param maxFrameSize maximum number of samples per channel to decode;
-     *                     use {@link #getNbSamples} for an exact value
-     * @return interleaved signed 16-bit PCM ({@code samplesDecoded * channels}
-     *         elements)
-     * @throws OpusException        if decoding fails
+     * @param data encoded Opus packet
+     * @param maxFrameSize maximum number of samples per channel to decode; use {@link
+     *     #getNbSamples} for an exact value
+     * @return interleaved signed 16-bit PCM ({@code samplesDecoded * channels} elements)
+     * @throws OpusException if decoding fails
      * @throws NullPointerException if {@code data} is null
      */
     public short[] decode(byte[] data, int maxFrameSize) {
         Objects.requireNonNull(data, "data must not be null");
         try (Arena arena = Arena.ofConfined()) {
             MemorySegment pcm = arena.allocate((long) maxFrameSize * channels * Short.BYTES);
-            int samples = OpusLib.opus_decode(
-                    decoder, arena.allocateFrom(ValueLayout.JAVA_BYTE, data), data.length, pcm, maxFrameSize, 0);
+            int samples =
+                    OpusLib.opus_decode(
+                            decoder,
+                            arena.allocateFrom(ValueLayout.JAVA_BYTE, data),
+                            data.length,
+                            pcm,
+                            maxFrameSize,
+                            0);
             if (samples < 0) {
                 throw new OpusException(Opus.strerror(samples), samples);
             }
@@ -88,8 +89,8 @@ public final class OpusDecoder implements AutoCloseable {
     }
 
     /**
-     * Performs packet loss concealment (PLC) or generates comfort noise.
-     * Call this when a packet is lost instead of {@link #decode}.
+     * Performs packet loss concealment (PLC) or generates comfort noise. Call this when a packet is
+     * lost instead of {@link #decode}.
      *
      * @param frameSize expected frame size in samples per channel
      * @return concealed PCM samples
@@ -98,8 +99,7 @@ public final class OpusDecoder implements AutoCloseable {
     public short[] decodePLC(int frameSize) {
         try (Arena arena = Arena.ofConfined()) {
             MemorySegment pcm = arena.allocate((long) frameSize * channels * Short.BYTES);
-            int samples = OpusLib.opus_decode(
-                    decoder, MemorySegment.NULL, 0, pcm, frameSize, 0);
+            int samples = OpusLib.opus_decode(decoder, MemorySegment.NULL, 0, pcm, frameSize, 0);
             if (samples < 0) {
                 throw new OpusException(Opus.strerror(samples), samples);
             }
@@ -109,22 +109,28 @@ public final class OpusDecoder implements AutoCloseable {
     }
 
     /**
-     * Decodes an Opus packet to floating-point PCM.
-     * Convenient when the consumer is Web Audio API or any float pipeline.
+     * Decodes an Opus packet to floating-point PCM. Convenient when the consumer is Web Audio API
+     * or any float pipeline.
      *
-     * @param data         encoded Opus packet
+     * @param data encoded Opus packet
      * @param maxFrameSize maximum number of samples per channel to decode
-     * @return interleaved float PCM samples in [-1.0, 1.0]
-     *         ({@code samplesDecoded * channels} elements)
-     * @throws OpusException        if decoding fails
+     * @return interleaved float PCM samples in [-1.0, 1.0] ({@code samplesDecoded * channels}
+     *     elements)
+     * @throws OpusException if decoding fails
      * @throws NullPointerException if {@code data} is null
      */
     public float[] decodeFloat(byte[] data, int maxFrameSize) {
         Objects.requireNonNull(data, "data must not be null");
         try (Arena arena = Arena.ofConfined()) {
             MemorySegment pcm = arena.allocate((long) maxFrameSize * channels * Float.BYTES);
-            int samples = OpusLib.opus_decode_float(
-                    decoder, arena.allocateFrom(ValueLayout.JAVA_BYTE, data), data.length, pcm, maxFrameSize, 0);
+            int samples =
+                    OpusLib.opus_decode_float(
+                            decoder,
+                            arena.allocateFrom(ValueLayout.JAVA_BYTE, data),
+                            data.length,
+                            pcm,
+                            maxFrameSize,
+                            0);
             if (samples < 0) {
                 throw new OpusException(Opus.strerror(samples), samples);
             }
@@ -134,8 +140,7 @@ public final class OpusDecoder implements AutoCloseable {
     }
 
     /**
-     * PLC variant of {@link #decodeFloat}: generates concealment audio for a lost
-     * packet.
+     * PLC variant of {@link #decodeFloat}: generates concealment audio for a lost packet.
      *
      * @param frameSize expected frame size in samples per channel
      * @return concealed float PCM samples
@@ -144,8 +149,8 @@ public final class OpusDecoder implements AutoCloseable {
     public float[] decodeFloatPLC(int frameSize) {
         try (Arena arena = Arena.ofConfined()) {
             MemorySegment pcm = arena.allocate((long) frameSize * channels * Float.BYTES);
-            int samples = OpusLib.opus_decode_float(
-                    decoder, MemorySegment.NULL, 0, pcm, frameSize, 0);
+            int samples =
+                    OpusLib.opus_decode_float(decoder, MemorySegment.NULL, 0, pcm, frameSize, 0);
             if (samples < 0) {
                 throw new OpusException(Opus.strerror(samples), samples);
             }
@@ -155,30 +160,33 @@ public final class OpusDecoder implements AutoCloseable {
     }
 
     /**
-     * Decodes FEC data embedded in {@code nextPacket} to reconstruct a previously
-     * lost packet as 16-bit PCM.
+     * Decodes FEC data embedded in {@code nextPacket} to reconstruct a previously lost packet as
+     * 16-bit PCM.
      *
-     * <p>
-     * Call this <em>after</em> {@link #decodePLC} for the lost frame slot, once the
-     * following packet arrives, to improve audio quality for the lost period. FEC
-     * data is only present when the encoder had in-band FEC enabled
-     * ({@link OpusEncoder#setInbandFec}) and the packet actually carries redundancy
-     * ({@link OpusPacket#hasLbrr}).
+     * <p>Call this <em>after</em> {@link #decodePLC} for the lost frame slot, once the following
+     * packet arrives, to improve audio quality for the lost period. FEC data is only present when
+     * the encoder had in-band FEC enabled ({@link OpusEncoder#setInbandFec}) and the packet
+     * actually carries redundancy ({@link OpusPacket#hasLbrr}).
      *
      * @param nextPacket the packet received <em>after</em> the lost one
-     * @param frameSize  expected frame size in samples per channel (must match the
-     *                   encoder's frame size)
+     * @param frameSize expected frame size in samples per channel (must match the encoder's frame
+     *     size)
      * @return reconstructed 16-bit PCM samples for the lost frame
-     * @throws OpusException        if FEC decoding fails
+     * @throws OpusException if FEC decoding fails
      * @throws NullPointerException if {@code nextPacket} is null
      */
     public short[] decodeWithFec(byte[] nextPacket, int frameSize) {
         Objects.requireNonNull(nextPacket, "nextPacket must not be null");
         try (Arena arena = Arena.ofConfined()) {
             MemorySegment pcm = arena.allocate((long) frameSize * channels * Short.BYTES);
-            int samples = OpusLib.opus_decode(
-                    decoder, arena.allocateFrom(ValueLayout.JAVA_BYTE, nextPacket), nextPacket.length, pcm, frameSize,
-                    1);
+            int samples =
+                    OpusLib.opus_decode(
+                            decoder,
+                            arena.allocateFrom(ValueLayout.JAVA_BYTE, nextPacket),
+                            nextPacket.length,
+                            pcm,
+                            frameSize,
+                            1);
             if (samples < 0) {
                 throw new OpusException(Opus.strerror(samples), samples);
             }
@@ -188,22 +196,27 @@ public final class OpusDecoder implements AutoCloseable {
     }
 
     /**
-     * Floating-point variant of {@link #decodeWithFec}: reconstructs a lost frame
-     * from the FEC data in {@code nextPacket}.
+     * Floating-point variant of {@link #decodeWithFec}: reconstructs a lost frame from the FEC data
+     * in {@code nextPacket}.
      *
      * @param nextPacket the packet received <em>after</em> the lost one
-     * @param frameSize  expected frame size in samples per channel
+     * @param frameSize expected frame size in samples per channel
      * @return reconstructed float PCM samples in [-1.0, 1.0] for the lost frame
-     * @throws OpusException        if FEC decoding fails
+     * @throws OpusException if FEC decoding fails
      * @throws NullPointerException if {@code nextPacket} is null
      */
     public float[] decodeFloatWithFec(byte[] nextPacket, int frameSize) {
         Objects.requireNonNull(nextPacket, "nextPacket must not be null");
         try (Arena arena = Arena.ofConfined()) {
             MemorySegment pcm = arena.allocate((long) frameSize * channels * Float.BYTES);
-            int samples = OpusLib.opus_decode_float(
-                    decoder, arena.allocateFrom(ValueLayout.JAVA_BYTE, nextPacket), nextPacket.length, pcm, frameSize,
-                    1);
+            int samples =
+                    OpusLib.opus_decode_float(
+                            decoder,
+                            arena.allocateFrom(ValueLayout.JAVA_BYTE, nextPacket),
+                            nextPacket.length,
+                            pcm,
+                            frameSize,
+                            1);
             if (samples < 0) {
                 throw new OpusException(Opus.strerror(samples), samples);
             }
@@ -217,8 +230,7 @@ public final class OpusDecoder implements AutoCloseable {
     // -------------------------------------------------------------------------
 
     /**
-     * Sets a gain adjustment in Q8 dB units (256 = +1 dB).
-     * Range: -32768 to 32767.
+     * Sets a gain adjustment in Q8 dB units (256 = +1 dB). Range: -32768 to 32767.
      *
      * @param gain gain value in Q8 dB units
      */
@@ -236,8 +248,8 @@ public final class OpusDecoder implements AutoCloseable {
     }
 
     /**
-     * Disables phase inversion for the stereo side channel on decode.
-     * Use for better mono compatibility.
+     * Disables phase inversion for the stereo side channel on decode. Use for better mono
+     * compatibility.
      *
      * @param disabled {@code true} to disable phase inversion
      */
@@ -295,8 +307,7 @@ public final class OpusDecoder implements AutoCloseable {
     }
 
     /**
-     * Returns the number of channels this decoder was created with (1 = mono, 2 =
-     * stereo).
+     * Returns the number of channels this decoder was created with (1 = mono, 2 = stereo).
      *
      * @return number of channels (1 or 2)
      */
@@ -305,9 +316,8 @@ public final class OpusDecoder implements AutoCloseable {
     }
 
     /**
-     * Returns the pitch period of the last decoded frame in samples.
-     * Returns 0 if the last frame was not voiced.
-     * Useful for voice activity detection on the receive path.
+     * Returns the pitch period of the last decoded frame in samples. Returns 0 if the last frame
+     * was not voiced. Useful for voice activity detection on the receive path.
      *
      * @return pitch period in samples, or 0 if the last frame was not voiced
      */
@@ -316,8 +326,8 @@ public final class OpusDecoder implements AutoCloseable {
     }
 
     /**
-     * Returns {@code true} if the decoder is currently in a DTX silence period
-     * (i.e. the last packet decoded was a comfort-noise or DTX frame).
+     * Returns {@code true} if the decoder is currently in a DTX silence period (i.e. the last
+     * packet decoded was a comfort-noise or DTX frame).
      *
      * @return {@code true} if the decoder is in a DTX silence period
      */
@@ -326,20 +336,23 @@ public final class OpusDecoder implements AutoCloseable {
     }
 
     /**
-     * Returns the number of samples per channel contained in an Opus packet,
-     * at this decoder's sample rate. Use this to size your output buffer before
-     * calling {@link #decode} when the frame size is not known in advance.
+     * Returns the number of samples per channel contained in an Opus packet, at this decoder's
+     * sample rate. Use this to size your output buffer before calling {@link #decode} when the
+     * frame size is not known in advance.
      *
      * @param packet encoded Opus packet
      * @return number of PCM samples per channel in the packet
-     * @throws OpusException        if {@code packet} is not a valid Opus packet
+     * @throws OpusException if {@code packet} is not a valid Opus packet
      * @throws NullPointerException if {@code packet} is null
      */
     public int getNbSamples(byte[] packet) {
         Objects.requireNonNull(packet, "packet must not be null");
         try (Arena arena = Arena.ofConfined()) {
-            int result = OpusLib.opus_decoder_get_nb_samples(
-                    decoder, arena.allocateFrom(ValueLayout.JAVA_BYTE, packet), packet.length);
+            int result =
+                    OpusLib.opus_decoder_get_nb_samples(
+                            decoder,
+                            arena.allocateFrom(ValueLayout.JAVA_BYTE, packet),
+                            packet.length);
             if (result < 0) {
                 throw new OpusException(Opus.strerror(result), result);
             }
@@ -352,30 +365,22 @@ public final class OpusDecoder implements AutoCloseable {
     // -------------------------------------------------------------------------
 
     /**
-     * Applies soft-clipping to bring a float PCM frame within the [-1.0, 1.0]
-     * range.
-     * If every sample is already within range nothing is done; values outside the
-     * range
-     * are smoothly limited using a cubic soft-clipper rather than hard-clipped,
-     * avoiding
-     * the spectral artefacts of hard clipping.
+     * Applies soft-clipping to bring a float PCM frame within the [-1.0, 1.0] range. If every
+     * sample is already within range nothing is done; values outside the range are smoothly limited
+     * using a cubic soft-clipper rather than hard-clipped, avoiding the spectral artefacts of hard
+     * clipping.
      *
-     * <p>
-     * This is typically applied after {@link #decodeFloat} or
-     * {@link #decodeFloatPLC}
-     * when the decoder's gain has been set above unity ({@link #setGain}) or the
-     * source
-     * material is close to 0 dBFS. The clipper maintains per-channel state across
-     * calls
-     * so that transitions at frame boundaries remain smooth:
-     * 
+     * <p>This is typically applied after {@link #decodeFloat} or {@link #decodeFloatPLC} when the
+     * decoder's gain has been set above unity ({@link #setGain}) or the source material is close to
+     * 0 dBFS. The clipper maintains per-channel state across calls so that transitions at frame
+     * boundaries remain smooth:
+     *
      * <pre>{@code
      * float[] pcm = dec.softClip(dec.decodeFloat(packet, frameSize), frameSize);
      * }</pre>
      *
-     * @param pcm       interleaved float PCM to clip ({@code frameSize * channels}
-     *                  elements);
-     *                  modified in-place
+     * @param pcm interleaved float PCM to clip ({@code frameSize * channels} elements); modified
+     *     in-place
      * @param frameSize number of samples per channel
      * @return the same {@code pcm} array, now soft-clipped
      * @throws NullPointerException if {@code pcm} is null

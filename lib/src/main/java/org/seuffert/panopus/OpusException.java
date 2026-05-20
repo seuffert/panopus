@@ -9,7 +9,7 @@ public class OpusException extends RuntimeException {
     /**
      * Creates a new {@code OpusException} with the given message and error code.
      *
-     * @param message   human-readable error description
+     * @param message human-readable error description
      * @param errorCode the native Opus error code (negative integer)
      */
     public OpusException(String message, int errorCode) {

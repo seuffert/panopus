@@ -12,13 +12,10 @@ import org.junit.jupiter.params.provider.ValueSource;
 /**
  * Scenario-level tests modelling real WebRTC streaming workflows.
  *
- * Covers:
- * - Multi-frame PLC sequences (burst packet loss)
- * - Decoder state reset between streams
- * - SoftClip post-processing for float PCM pipelines
- * - Multiple standard sample rates used in WebRTC (8 / 16 / 48 kHz)
- * - Gain adjustment at the receiver
- * - Phase-inversion control for mono-compatibility
+ * <p>Covers: - Multi-frame PLC sequences (burst packet loss) - Decoder state reset between streams
+ * - SoftClip post-processing for float PCM pipelines - Multiple standard sample rates used in
+ * WebRTC (8 / 16 / 48 kHz) - Gain adjustment at the receiver - Phase-inversion control for
+ * mono-compatibility
  */
 class OpusWebRtcWorkflowTest {
 
@@ -31,9 +28,8 @@ class OpusWebRtcWorkflowTest {
     // -------------------------------------------------------------------------
 
     /**
-     * Simulates a typical burst-loss scenario:
-     * decode 2 good frames, then conceal 3 consecutive lost frames,
-     * then resume normal decode. Each call must yield the expected PCM length.
+     * Simulates a typical burst-loss scenario: decode 2 good frames, then conceal 3 consecutive
+     * lost frames, then resume normal decode. Each call must yield the expected PCM length.
      */
     @Test
     void plcBurstSequenceProducesConsistentOutput() {
@@ -103,7 +99,8 @@ class OpusWebRtcWorkflowTest {
             // Use a loud tone to increase chance of clipping
             short[] tone = new short[FRAME_SIZE * CHANNELS];
             for (int i = 0; i < tone.length; i++) {
-                tone[i] = (short) (Short.MAX_VALUE * Math.sin(2 * Math.PI * 1000 * i / SAMPLE_RATE));
+                tone[i] =
+                        (short) (Short.MAX_VALUE * Math.sin(2 * Math.PI * 1000 * i / SAMPLE_RATE));
             }
             byte[] pkt = enc.encode(tone, FRAME_SIZE);
 
@@ -112,7 +109,8 @@ class OpusWebRtcWorkflowTest {
 
             assertSame(pcm, clipped, "softClip should return the same array (in-place)");
             for (float sample : clipped) {
-                assertTrue(sample >= -1.0f && sample <= 1.0f,
+                assertTrue(
+                        sample >= -1.0f && sample <= 1.0f,
                         "Sample out of [-1, 1] after softClip: " + sample);
             }
         }
@@ -123,7 +121,7 @@ class OpusWebRtcWorkflowTest {
     // -------------------------------------------------------------------------
 
     @ParameterizedTest
-    @ValueSource(ints = { 8_000, 16_000, 24_000, 48_000 })
+    @ValueSource(ints = {8_000, 16_000, 24_000, 48_000})
     void roundTripAtVariousSampleRates(int sampleRate) {
         // Frame size scales with sample rate: 20 ms worth of samples
         int frameSize = sampleRate / 50; // 20 ms
@@ -149,7 +147,11 @@ class OpusWebRtcWorkflowTest {
             // Encode a tone so the signal is detectable
             short[] tone = new short[FRAME_SIZE * CHANNELS];
             for (int i = 0; i < tone.length; i++) {
-                tone[i] = (short) (Short.MAX_VALUE / 4 * Math.sin(2 * Math.PI * 440 * i / SAMPLE_RATE));
+                tone[i] =
+                        (short)
+                                (Short.MAX_VALUE
+                                        / 4
+                                        * Math.sin(2 * Math.PI * 440 * i / SAMPLE_RATE));
             }
             byte[] pkt = enc.encode(tone, FRAME_SIZE);
 
@@ -194,7 +196,9 @@ class OpusWebRtcWorkflowTest {
                 var dec = new OpusDecoder(SAMPLE_RATE, CHANNELS)) {
 
             byte[] pkt = enc.encode(new short[FRAME_SIZE * CHANNELS], FRAME_SIZE);
-            assertEquals(FRAME_SIZE, dec.getNbSamples(pkt),
+            assertEquals(
+                    FRAME_SIZE,
+                    dec.getNbSamples(pkt),
                     "getNbSamples should allow exact output-buffer pre-allocation");
         }
     }

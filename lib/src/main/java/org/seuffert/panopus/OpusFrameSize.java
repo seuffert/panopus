@@ -3,8 +3,8 @@ package org.seuffert.panopus;
 import org.seuffert.panopus.internal.OpusLib;
 
 /**
- * Type-safe representation of Opus frame duration modes.
- * Used with {@link OpusEncoder#setExpertFrameDuration}.
+ * Type-safe representation of Opus frame duration modes. Used with {@link
+ * OpusEncoder#setExpertFrameDuration}.
  */
 public enum OpusFrameSize {
 
@@ -53,8 +53,7 @@ public enum OpusFrameSize {
      */
     public static OpusFrameSize fromValue(int value) {
         for (OpusFrameSize f : values()) {
-            if (f.value == value)
-                return f;
+            if (f.value == value) return f;
         }
         throw new OpusException("Unknown frame size value: " + value, value);
     }

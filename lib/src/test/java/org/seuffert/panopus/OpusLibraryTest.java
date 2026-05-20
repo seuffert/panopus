@@ -12,7 +12,9 @@ class OpusLibraryTest {
     void versionStringStartsWithLibopus() {
         String version = Opus.getVersion();
         assertNotNull(version);
-        assertTrue(version.startsWith("libopus"), "Expected version to start with 'libopus', got: " + version);
+        assertTrue(
+                version.startsWith("libopus"),
+                "Expected version to start with 'libopus', got: " + version);
     }
 
     @Test

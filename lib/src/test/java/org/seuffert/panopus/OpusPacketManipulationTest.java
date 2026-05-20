@@ -10,8 +10,8 @@ import org.junit.jupiter.api.Test;
 /**
  * Tests for OpusPacket static utilities beyond basic inspection.
  *
- * Covers padding (used by SRTP padding mode), unpacking, multi-frame
- * parsing (needed by SFU forwarding paths), and per-frame sample counting.
+ * <p>Covers padding (used by SRTP padding mode), unpacking, multi-frame parsing (needed by SFU
+ * forwarding paths), and per-frame sample counting.
  */
 class OpusPacketManipulationTest {
 

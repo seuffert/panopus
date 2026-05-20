@@ -36,8 +36,7 @@ public enum OpusSignal {
      */
     public static OpusSignal fromValue(int value) {
         for (OpusSignal s : values()) {
-            if (s.value == value)
-                return s;
+            if (s.value == value) return s;
         }
         throw new OpusException("Unknown signal value: " + value, value);
     }

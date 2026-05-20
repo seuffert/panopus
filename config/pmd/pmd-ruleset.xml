@@ -1,0 +1,81 @@
+<?xml version="1.0"?>
+<ruleset name="panopus"
+         xmlns="http://pmd.sourceforge.net/ruleset/2.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0
+                             https://pmd.sourceforge.io/ruleset_2_0_0.xsd">
+
+    <description>PMD rules for panopus</description>
+
+    <!-- Best Practices -->
+    <rule ref="category/java/bestpractices.xml">
+        <!-- JUnit rules that don't apply to JUnit Jupiter -->
+        <exclude name="JUnit4SuitesShouldUseSuiteAnnotation"/>
+        <exclude name="JUnit4TestShouldUseAfterAnnotation"/>
+        <exclude name="JUnit4TestShouldUseBeforeAnnotation"/>
+        <exclude name="JUnit4TestShouldUseTestAnnotation"/>
+        <!-- Allow non-final method params where needed -->
+        <exclude name="MethodReturnsInternalArray"/>
+        <!-- We accept array returns in PCM-centric APIs -->
+        <exclude name="ArrayIsStoredDirectly"/>
+    </rule>
+
+    <!-- Error Prone patterns -->
+    <rule ref="category/java/errorprone.xml">
+        <!-- Allow assignment in conditionals in some cases -->
+        <exclude name="AssignmentInOperand"/>
+        <!-- Avoid false positives on intentional null returns -->
+        <exclude name="NullAssignment"/>
+        <!-- Data class records don't need this -->
+        <exclude name="BeanMembersShouldSerialize"/>
+        <!-- Triggered by intentional patterns in Panama code -->
+        <exclude name="AvoidLiteralsInIfCondition"/>
+    </rule>
+
+    <!-- Performance -->
+    <rule ref="category/java/performance.xml">
+        <!-- Avoid blocking StringBuilder warnings on string concatenation in log/exception messages -->
+        <exclude name="InsufficientStringBufferDeclaration"/>
+    </rule>
+
+    <!-- Design -->
+    <rule ref="category/java/design.xml">
+        <!-- Small focused library — cyclomatic complexity limits can be strict -->
+        <exclude name="CyclomaticComplexity"/>
+        <exclude name="NPathComplexity"/>
+        <!-- Cognitive complexity is noise for Panama-heavy low-level code -->
+        <exclude name="CognitiveComplexity"/>
+        <!-- Allow top-level public classes to be in a file with the same name -->
+        <exclude name="TooManyMethods"/>
+        <exclude name="ExcessivePublicCount"/>
+        <!-- Allow classes with many fields in data-heavy contexts -->
+        <exclude name="TooManyFields"/>
+        <!-- Avoid false positives from FFM-style code -->
+        <exclude name="LawOfDemeter"/>
+        <exclude name="LoosePackageCoupling"/>
+    </rule>
+
+    <!-- Code Style -->
+    <rule ref="category/java/codestyle.xml">
+        <!-- Formatting handled by Spotless -->
+        <exclude name="AtLeastOneConstructor"/>
+        <exclude name="OnlyOneReturn"/>
+        <exclude name="ConfusingTernary"/>
+        <exclude name="UnnecessaryLocalBeforeReturn"/>
+        <exclude name="LongVariable"/>
+        <exclude name="ShortVariable"/>
+        <exclude name="ShortClassName"/>
+        <exclude name="ShortMethodName"/>
+        <!-- Standard Java convention, not enforced here -->
+        <exclude name="CommentDefaultAccessModifier"/>
+        <!-- package-private test classes are idiomatic JUnit Jupiter -->
+        <exclude name="UseExplicitTypes"/>
+    </rule>
+
+    <!-- Multithreading -->
+    <rule ref="category/java/multithreading.xml"/>
+
+    <!-- Security -->
+    <rule ref="category/java/security.xml"/>
+
+</ruleset>

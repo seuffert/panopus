@@ -1,6 +1,9 @@
+import com.diffplug.gradle.spotless.SpotlessExtension
+
 plugins {
     // Apply the java-library plugin for API and implementation separation.
     `java-library`
+    alias(libs.plugins.spotless)
 }
 
 group = providers.gradleProperty("group").get()
@@ -13,6 +16,20 @@ repositories {
 
 dependencies {
 }
+
+// ---------------------------------------------------------------------------
+// Spotless (formatting)
+// ---------------------------------------------------------------------------
+configure<SpotlessExtension> {
+    java {
+        // google-java-format AOSP style: 4-space indent, 100-char line limit
+        // Version pinned explicitly for JDK 25 compatibility
+        googleJavaFormat("1.27.0").aosp()
+        // Never reformat jextract-generated bindings
+        targetExclude("**/internal/OpusLib.java", "**/internal/OpusLib\$shared.java")
+    }
+}
+
 
 tasks.withType<JavaCompile>().configureEach {
     options.compilerArgs.add("-Werror")

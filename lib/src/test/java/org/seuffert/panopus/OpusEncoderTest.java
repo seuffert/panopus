@@ -23,13 +23,15 @@ class OpusEncoderTest {
 
     @Test
     void createEncoderWithInvalidSampleRateThrows() {
-        assertThrows(OpusException.class,
+        assertThrows(
+                OpusException.class,
                 () -> new OpusEncoder(99999, CHANNELS, OpusApplication.AUDIO).close());
     }
 
     @Test
     void createEncoderNullApplicationThrows() {
-        assertThrows(NullPointerException.class,
+        assertThrows(
+                NullPointerException.class,
                 () -> new OpusEncoder(SAMPLE_RATE, CHANNELS, null).close());
     }
 

@@ -8,11 +8,10 @@ import org.junit.jupiter.api.Test;
 /**
  * Tests for the Opus repacketizer.
  *
- * In WebRTC / SFU deployments the repacketizer is used to:
- * - Aggregate multiple 20 ms frames into a single larger packet (lower
- * header overhead on good-quality links).
- * - Split a received 60 ms packet back into individual 20 ms frames for
- * per-frame jitter-buffer processing or re-forwarding.
+ * <p>In WebRTC / SFU deployments the repacketizer is used to: - Aggregate multiple 20 ms frames
+ * into a single larger packet (lower header overhead on good-quality links). - Split a received 60
+ * ms packet back into individual 20 ms frames for per-frame jitter-buffer processing or
+ * re-forwarding.
  */
 class OpusRepacketizerTest {
 
@@ -104,8 +103,8 @@ class OpusRepacketizerTest {
             rp.cat(encodeFrame(enc));
             rp.out();
 
-            assertEquals(0, rp.getNbFrames(),
-                    "out() should reset the repacketizer so it can be reused");
+            assertEquals(
+                    0, rp.getNbFrames(), "out() should reset the repacketizer so it can be reused");
         }
     }
 
@@ -128,7 +127,7 @@ class OpusRepacketizerTest {
             byte[] f1 = rp.outRange(1, 2);
             byte[] f2 = rp.outRange(2, 3);
 
-            for (byte[] frame : new byte[][] { f0, f1, f2 }) {
+            for (byte[] frame : new byte[][] {f0, f1, f2}) {
                 assertEquals(1, OpusPacket.getNbFrames(frame));
                 assertEquals(FRAME_SIZE, OpusPacket.getNbSamples(frame, SAMPLE_RATE));
 

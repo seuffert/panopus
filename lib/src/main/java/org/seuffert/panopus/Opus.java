@@ -5,18 +5,15 @@ import org.seuffert.panopus.internal.OpusLib;
 /**
  * Top-level Opus library utilities.
  *
- * <p>
- * Use as the single entry point to avoid importing {@code OpusLib} in
- * application code:
- * 
+ * <p>Use as the single entry point to avoid importing {@code OpusLib} in application code:
+ *
  * <pre>{@code
  * System.out.println(Opus.getVersion()); // "libopus 1.5.2"
  * }</pre>
  */
 public final class Opus {
 
-    private Opus() {
-    }
+    private Opus() {}
 
     /**
      * Returns the libopus version string (e.g. {@code "libopus 1.5.2"}).

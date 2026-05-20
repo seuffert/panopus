@@ -9,9 +9,8 @@ import org.junit.jupiter.api.Test;
 /**
  * Tests for in-band Forward Error Correction (FEC / LBRR).
  *
- * WebRTC streams routinely enable FEC so that a receiver can reconstruct a
- * lost packet from the redundancy embedded in the following packet, rather
- * than relying on silence-only PLC.
+ * <p>WebRTC streams routinely enable FEC so that a receiver can reconstruct a lost packet from the
+ * redundancy embedded in the following packet, rather than relying on silence-only PLC.
  */
 class OpusFecTest {
 
@@ -46,9 +45,8 @@ class OpusFecTest {
     }
 
     /**
-     * After encoding several frames with FEC + high packet-loss hint,
-     * at least one packet should carry LBRR data.
-     * (The encoder typically starts embedding LBRR after it has warmed up its
+     * After encoding several frames with FEC + high packet-loss hint, at least one packet should
+     * carry LBRR data. (The encoder typically starts embedding LBRR after it has warmed up its
      * internal state.)
      */
     @Test
@@ -61,14 +59,17 @@ class OpusFecTest {
             // Provide a non-silence signal so the encoder has something worth protecting
             short[] tone = new short[FRAME_SIZE];
             for (int i = 0; i < tone.length; i++) {
-                tone[i] = (short) (Short.MAX_VALUE / 2 * Math.sin(2 * Math.PI * 440.0 * i / SAMPLE_RATE));
+                tone[i] =
+                        (short)
+                                (Short.MAX_VALUE
+                                        / 2
+                                        * Math.sin(2 * Math.PI * 440.0 * i / SAMPLE_RATE));
             }
 
             boolean foundLbrr = false;
             for (int f = 0; f < 10 && !foundLbrr; f++) {
                 byte[] pkt = enc.encode(tone, FRAME_SIZE);
-                if (OpusPacket.hasLbrr(pkt))
-                    foundLbrr = true;
+                if (OpusPacket.hasLbrr(pkt)) foundLbrr = true;
             }
             assertTrue(foundLbrr, "Expected at least one packet to carry LBRR/FEC data");
         }
@@ -79,10 +80,8 @@ class OpusFecTest {
     // -------------------------------------------------------------------------
 
     /**
-     * Simulates a lost packet scenario:
-     * 1. Encode frame A and frame B with FEC enabled.
-     * 2. Frame A is "lost" (never decoded).
-     * 3. When frame B arrives, use decodeWithFec to reconstruct frame A.
+     * Simulates a lost packet scenario: 1. Encode frame A and frame B with FEC enabled. 2. Frame A
+     * is "lost" (never decoded). 3. When frame B arrives, use decodeWithFec to reconstruct frame A.
      * 4. Then decode frame B normally.
      */
     @Test
@@ -97,9 +96,11 @@ class OpusFecTest {
             enc.encode(new short[FRAME_SIZE], FRAME_SIZE);
             byte[] frameB = enc.encode(new short[FRAME_SIZE], FRAME_SIZE);
 
-            // Frame A is lost — recover from FEC embedded in frame B            
+            // Frame A is lost — recover from FEC embedded in frame B
             short[] reconstructed = dec.decodeWithFec(frameB, FRAME_SIZE);
-            assertEquals(FRAME_SIZE * CHANNELS, reconstructed.length,
+            assertEquals(
+                    FRAME_SIZE * CHANNELS,
+                    reconstructed.length,
                     "FEC recovery should yield exactly one frame of PCM");
 
             // Now decode frame B itself
@@ -126,8 +127,8 @@ class OpusFecTest {
     }
 
     /**
-     * FEC recovery should produce a better result than pure PLC (or at least
-     * a valid result). Both must return the expected number of samples.
+     * FEC recovery should produce a better result than pure PLC (or at least a valid result). Both
+     * must return the expected number of samples.
      */
     @Test
     void fecRecoveryProducesDifferentOutputThanPurePLC() {
@@ -142,7 +143,11 @@ class OpusFecTest {
             // Use a non-silence input so the two paths diverge
             short[] toneFrame = new short[FRAME_SIZE];
             for (int i = 0; i < toneFrame.length; i++) {
-                toneFrame[i] = (short) (Short.MAX_VALUE / 2 * Math.sin(2 * Math.PI * 440 * i / SAMPLE_RATE));
+                toneFrame[i] =
+                        (short)
+                                (Short.MAX_VALUE
+                                        / 2
+                                        * Math.sin(2 * Math.PI * 440 * i / SAMPLE_RATE));
             }
 
             enc.encode(toneFrame, FRAME_SIZE); // seed encoder

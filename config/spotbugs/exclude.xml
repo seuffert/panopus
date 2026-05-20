@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SpotBugs exclusion filter for panopus.
+
+  The jextract-generated OpusLib / OpusLib$shared classes contain raw native
+  patterns (unchecked casts, exposed arrays, etc.) that SpotBugs would otherwise
+  flag. We exclude the entire internal package from analysis.
+-->
+<FindBugsFilter
+        xmlns="https://github.com/spotbugs/filter/3.0.0"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="https://github.com/spotbugs/filter/3.0.0
+                            https://raw.githubusercontent.com/spotbugs/spotbugs/master/spotbugs/etc/findbugsfilter.xsd">
+
+    <!-- Exclude the jextract-generated FFM bindings entirely -->
+    <Match>
+        <Package name="~org\.seuffert\.panopus\.internal.*"/>
+    </Match>
+
+</FindBugsFilter>

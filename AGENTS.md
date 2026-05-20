@@ -72,6 +72,24 @@ Gradle configuration cache, parallel execution, and build caching are all enable
     field and close it in `close()`.
   - Never use `Arena.global()` or `Arena.ofShared()` in library code.
 
+### Static analysis
+
+Five Gradle plugins enforce quality on every build. Their configuration lives under `config/`:
+
+| Plugin | Config file | Scope |
+|---|---|---|
+| **Spotless** (diffplug) | *(no file — configured inline)* | Auto-formats source with Google Java Format AOSP |
+| **Error Prone + NullAway** | *(inline)* | Compiler-integrated bug patterns; NullAway checks `org.seuffert.panopus` |
+| **Checkstyle** | `config/checkstyle/checkstyle.xml` | Style, imports, Javadoc completeness |
+| **SpotBugs** | `config/spotbugs/exclude.xml` | Bytecode bug-pattern detection |
+| **PMD** | `config/pmd/pmd-ruleset.xml` | Source-level static analysis |
+
+All plugins exclude `org.seuffert.panopus.internal` and `module-info.java`.
+Do not disable or weaken these checks. If a rule is genuinely inapplicable, add a
+named `<exclude>` to the relevant config file with a comment explaining why.
+
+Boolean accessor methods must follow the `isXxx()` naming convention (not `getXxx()`).
+
 ### Compile-time quality
 - `-Werror` is set — **all compiler warnings are errors**. Fix warnings rather than
   suppressing them.
@@ -132,5 +150,8 @@ unless there is a compelling reason; this is a zero-dependency library.
 |---|---|
 | `module-info.java` exports | Public API contract |
 | `OpusLib*.java` | Generated — re-run jextract instead |
+| `config/checkstyle/checkstyle.xml` | Agreed style rules — tighten, don't loosen |
+| `config/spotbugs/exclude.xml` | Only exclude with a code comment explaining why |
+| `config/pmd/pmd-ruleset.xml` | Only exclude with a code comment explaining why |
 | Gradle build cache / parallel / config-cache flags | Performance; disabling breaks CI assumptions |
 | `-Werror` compiler flag | Enforced quality gate |

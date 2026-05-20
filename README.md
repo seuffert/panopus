@@ -161,12 +161,12 @@ byte[] unpadded = OpusPacket.unpad(padded);
 | `encodeFloat(float[], int)` | Encode float PCM → Opus packet |
 | `setBitrate(int)` / `getBitrate()` | Target bitrate in bps; `BITRATE_AUTO` or `BITRATE_MAX` |
 | `setComplexity(int)` / `getComplexity()` | Encoder complexity 0–10 |
-| `setVbr(boolean)` / `getVbr()` | Variable bitrate |
-| `setVbrConstraint(boolean)` | Constrained VBR |
-| `setInbandFec(boolean)` / `getInbandFec()` | In-band Forward Error Correction |
+| `setVbr(boolean)` / `isVbr()` | Variable bitrate |
+| `setVbrConstraint(boolean)` / `isVbrConstrained()` | Constrained VBR |
+| `setInbandFec(boolean)` / `isInbandFec()` | In-band Forward Error Correction |
 | `setPacketLossPerc(int)` / `getPacketLossPerc()` | Expected packet loss % (drives FEC) |
-| `setDtx(boolean)` / `getDtx()` | Discontinuous transmission |
-| `getInDtx()` | Whether encoder is currently in DTX silence |
+| `setDtx(boolean)` / `isDtx()` | Discontinuous transmission |
+| `isInDtx()` | Whether encoder is currently in DTX silence |
 | `setApplication(OpusApplication)` | Switch application mode at runtime |
 | `setSignal(OpusSignal)` | Signal type hint (voice / music / auto) |
 | `setBandwidth(OpusBandwidth)` / `getBandwidth()` | Restrict encoded bandwidth |
@@ -187,11 +187,11 @@ byte[] unpadded = OpusPacket.unpad(padded);
 | `softClip(float[], int)` | Soft-clip float PCM to `[-1.0, 1.0]` |
 | `getNbSamples(byte[])` | Samples per channel in a packet at this decoder's rate |
 | `setGain(int)` / `getGain()` | Output gain in Q8 dB units |
-| `setPhaseInversionDisabled(boolean)` | Disable phase inversion (mono downmix compatibility) |
+| `setPhaseInversionDisabled(boolean)` / `isPhaseInversionDisabled()` | Disable phase inversion (mono downmix compatibility) |
 | `getLastBandwidth()` | Bandwidth of the last decoded packet |
 | `getPitch()` | Pitch of the last decoded frame |
 | `getLastPacketDuration()` | Duration of the last decoded packet in samples |
-| `getInDtx()` | Whether decoder is in DTX silence |
+| `isInDtx()` | Whether decoder is in DTX silence |
 | `getSampleRate()` / `getChannels()` | Configured decoder parameters |
 | `reset()` | Reset decoder state |
 

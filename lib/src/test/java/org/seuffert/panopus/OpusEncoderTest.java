@@ -1,11 +1,13 @@
 package org.seuffert.panopus;
 
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.Arrays;
 import org.junit.jupiter.api.Test;
 
 class OpusEncoderTest {
@@ -137,6 +139,43 @@ class OpusEncoderTest {
     void encodeFloatNullPcmThrows() {
         try (var enc = new OpusEncoder(SAMPLE_RATE, CHANNELS, OpusApplication.AUDIO)) {
             assertThrows(NullPointerException.class, () -> enc.encodeFloat(null, FRAME_SIZE));
+        }
+    }
+
+    @Test
+    void consecutiveEncodeCallsReturnIndependentPackets() {
+        try (var enc = new OpusEncoder(SAMPLE_RATE, CHANNELS, OpusApplication.AUDIO)) {
+            final short[] silence = new short[FRAME_SIZE * CHANNELS];
+            final byte[] first = enc.encode(silence, FRAME_SIZE);
+            final byte[] snapshot = Arrays.copyOf(first, first.length);
+
+            // Second encode reuses the internal nativePacketBuf.
+            enc.encode(silence, FRAME_SIZE);
+
+            // The first returned byte[] is a heap copy; it must be unaffected.
+            assertArrayEquals(snapshot, first);
+        }
+    }
+
+    @Test
+    void consecutiveEncodeCallsWithDifferentInputsProduceDistinctPackets() {
+        try (var enc = new OpusEncoder(SAMPLE_RATE, CHANNELS, OpusApplication.AUDIO)) {
+            final byte[] silencePacket = enc.encode(new short[FRAME_SIZE * CHANNELS], FRAME_SIZE);
+
+            final short[] tone = new short[FRAME_SIZE * CHANNELS];
+            for (int i = 0; i < tone.length; i++) {
+                tone[i] =
+                        (short)
+                                (Short.MAX_VALUE
+                                        * 0.5
+                                        * Math.sin(2 * Math.PI * 440.0 * i / SAMPLE_RATE));
+            }
+            final byte[] tonePacket = enc.encode(tone, FRAME_SIZE);
+
+            // Verifies that nativePcmShortBuf.copyFrom actually refreshes the buffer content.
+            assertFalse(
+                    Arrays.equals(silencePacket, tonePacket),
+                    "Silence and a loud tone must encode to distinct packets");
         }
     }
 }

@@ -40,8 +40,17 @@ public final class OpusEncoder implements AutoCloseable {
     private static final OpusLib.opus_encoder_ctl RESET_CTL =
             OpusLib.opus_encoder_ctl.makeInvoker();
 
+    /**
+     * Maximum number of PCM samples per channel accepted by an Opus encode call (60 ms at 48 kHz).
+     */
+    private static final int MAX_ENCODE_FRAME_SAMPLES = 2880;
+
     private final int channels;
     private final MemorySegment encoder;
+    private final Arena arena;
+    private final MemorySegment nativePacketBuf;
+    private final MemorySegment nativePcmShortBuf;
+    private final MemorySegment nativePcmFloatBuf;
 
     /**
      * Creates a new encoder.
@@ -66,6 +75,12 @@ public final class OpusEncoder implements AutoCloseable {
                 throw new OpusException(Opus.strerror(err), err);
             }
         }
+        this.arena = Arena.ofConfined();
+        this.nativePacketBuf = this.arena.allocate(MAX_PACKET_BYTES);
+        this.nativePcmShortBuf =
+                this.arena.allocate((long) MAX_ENCODE_FRAME_SAMPLES * channels * Short.BYTES);
+        this.nativePcmFloatBuf =
+                this.arena.allocate((long) MAX_ENCODE_FRAME_SAMPLES * channels * Float.BYTES);
     }
 
     /**
@@ -79,20 +94,14 @@ public final class OpusEncoder implements AutoCloseable {
      */
     public byte[] encode(final short[] pcm, final int frameSize) {
         Objects.requireNonNull(pcm, "pcm must not be null");
-        try (Arena arena = Arena.ofConfined()) {
-            final MemorySegment output = arena.allocate(MAX_PACKET_BYTES);
-            final int written =
-                    OpusLib.opus_encode(
-                            encoder,
-                            arena.allocateFrom(ValueLayout.JAVA_SHORT, pcm),
-                            frameSize,
-                            output,
-                            MAX_PACKET_BYTES);
-            if (written < 0) {
-                throw new OpusException(Opus.strerror(written), written);
-            }
-            return output.asSlice(0, written).toArray(ValueLayout.JAVA_BYTE);
+        nativePcmShortBuf.copyFrom(MemorySegment.ofArray(pcm));
+        final int written =
+                OpusLib.opus_encode(
+                        encoder, nativePcmShortBuf, frameSize, nativePacketBuf, MAX_PACKET_BYTES);
+        if (written < 0) {
+            throw new OpusException(Opus.strerror(written), written);
         }
+        return nativePacketBuf.asSlice(0, written).toArray(ValueLayout.JAVA_BYTE);
     }
 
     /**
@@ -108,20 +117,14 @@ public final class OpusEncoder implements AutoCloseable {
      */
     public byte[] encodeFloat(final float[] pcm, final int frameSize) {
         Objects.requireNonNull(pcm, "pcm must not be null");
-        try (Arena arena = Arena.ofConfined()) {
-            final MemorySegment output = arena.allocate(MAX_PACKET_BYTES);
-            final int written =
-                    OpusLib.opus_encode_float(
-                            encoder,
-                            arena.allocateFrom(ValueLayout.JAVA_FLOAT, pcm),
-                            frameSize,
-                            output,
-                            MAX_PACKET_BYTES);
-            if (written < 0) {
-                throw new OpusException(Opus.strerror(written), written);
-            }
-            return output.asSlice(0, written).toArray(ValueLayout.JAVA_BYTE);
+        nativePcmFloatBuf.copyFrom(MemorySegment.ofArray(pcm));
+        final int written =
+                OpusLib.opus_encode_float(
+                        encoder, nativePcmFloatBuf, frameSize, nativePacketBuf, MAX_PACKET_BYTES);
+        if (written < 0) {
+            throw new OpusException(Opus.strerror(written), written);
         }
+        return nativePacketBuf.asSlice(0, written).toArray(ValueLayout.JAVA_BYTE);
     }
 
     // -------------------------------------------------------------------------
@@ -506,6 +509,7 @@ public final class OpusEncoder implements AutoCloseable {
     @Override
     public void close() {
         OpusLib.opus_encoder_destroy(encoder);
+        arena.close();
     }
 
     // -------------------------------------------------------------------------

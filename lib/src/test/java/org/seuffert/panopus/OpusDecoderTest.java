@@ -1,9 +1,11 @@
 package org.seuffert.panopus;
 
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import java.util.Arrays;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
@@ -108,6 +110,20 @@ class OpusDecoderTest {
     void decodeFloatNullThrows() {
         try (var dec = new OpusDecoder(SAMPLE_RATE, CHANNELS)) {
             assertThrows(NullPointerException.class, () -> dec.decodeFloat(null, FRAME_SIZE));
+        }
+    }
+
+    @Test
+    void consecutiveDecodeCallsReturnIndependentResults() {
+        try (var dec = new OpusDecoder(SAMPLE_RATE, CHANNELS)) {
+            final short[] first = dec.decode(encodedPacket, FRAME_SIZE);
+            final short[] snapshot = Arrays.copyOf(first, first.length);
+
+            // Second decode reuses the internal nativePcmShortBuf.
+            dec.decode(encodedPacket, FRAME_SIZE);
+
+            // The first returned short[] is a heap copy; it must be unaffected.
+            assertArrayEquals(snapshot, first);
         }
     }
 }

@@ -43,19 +43,20 @@ import org.seuffert.panopus.internal.OpusLib;
  */
 public final class OpusRepacketizer implements AutoCloseable {
 
-    private final MemorySegment rp;
+    private static final int MAX_CAT_FRAMES = 48;
 
-    /**
-     * Owns native copies of all packets added via {@link #cat}. The repacketizer holds raw pointers
-     * into this memory, so it must stay alive until the next {@link #out}, {@link #outRange}, or
-     * {@link #reset} call.
-     */
-    private Arena packetArena;
+    private final MemorySegment rp;
+    private final Arena arena;
+    private final MemorySegment packetSlab;
+    private long packetSlabCursor;
+    private final MemorySegment outputBuf;
 
     /** Creates a new repacketizer. */
     public OpusRepacketizer() {
         this.rp = OpusLib.opus_repacketizer_create();
-        this.packetArena = Arena.ofConfined();
+        this.arena = Arena.ofConfined();
+        this.packetSlab = arena.allocate((long) MAX_CAT_FRAMES * OpusEncoder.MAX_PACKET_BYTES);
+        this.outputBuf = arena.allocate(OpusEncoder.MAX_PACKET_BYTES);
     }
 
     // -------------------------------------------------------------------------
@@ -74,8 +75,9 @@ public final class OpusRepacketizer implements AutoCloseable {
      */
     public void cat(final byte[] packet) {
         Objects.requireNonNull(packet, "packet must not be null");
-        final MemorySegment buf = packetArena.allocate(packet.length);
+        final MemorySegment buf = packetSlab.asSlice(packetSlabCursor, packet.length);
         buf.copyFrom(MemorySegment.ofArray(packet));
+        packetSlabCursor += packet.length;
         checkError(OpusLib.opus_repacketizer_cat(rp, buf, packet.length));
     }
 
@@ -118,16 +120,13 @@ public final class OpusRepacketizer implements AutoCloseable {
      * @throws OpusException if the range is invalid or the output packet cannot be formed
      */
     public byte[] outRange(final int begin, final int end) {
-        try (Arena arena = Arena.ofConfined()) {
-            final MemorySegment buf = arena.allocate(OpusEncoder.MAX_PACKET_BYTES);
-            final int len =
-                    OpusLib.opus_repacketizer_out_range(
-                            rp, begin, end, buf, OpusEncoder.MAX_PACKET_BYTES);
-            if (len < 0) {
-                throw new OpusException(Opus.strerror(len), len);
-            }
-            return buf.asSlice(0, len).toArray(ValueLayout.JAVA_BYTE);
+        final int len =
+                OpusLib.opus_repacketizer_out_range(
+                        rp, begin, end, outputBuf, OpusEncoder.MAX_PACKET_BYTES);
+        if (len < 0) {
+            throw new OpusException(Opus.strerror(len), len);
         }
+        return outputBuf.asSlice(0, len).toArray(ValueLayout.JAVA_BYTE);
     }
 
     // -------------------------------------------------------------------------
@@ -140,15 +139,14 @@ public final class OpusRepacketizer implements AutoCloseable {
      * resets automatically after emitting.
      */
     public void reset() {
-        packetArena.close();
-        packetArena = Arena.ofConfined();
+        packetSlabCursor = 0;
         OpusLib.opus_repacketizer_init(rp);
     }
 
     @Override
     public void close() {
         OpusLib.opus_repacketizer_destroy(rp);
-        packetArena.close();
+        arena.close();
     }
 
     // -------------------------------------------------------------------------

@@ -7,6 +7,9 @@ versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## [Unreleased]
 
 ### Added
+- Maven Central publishing via `com.vanniktech.maven.publish` 0.36.0; artifacts are signed
+  with GPG and uploaded directly to the Central Portal. CI publishes automatically on version
+  tags when the signing credentials are configured.
 - Real audio round-trip tests across all Opus-supported sample rates (8 / 16 / 48 kHz)
   using raw PCM test resources derived from a 3-second stereo reference recording.
 - External packet decoder compatibility tests: 151 Opus packets pre-encoded by ffmpeg

@@ -2,6 +2,7 @@
 
 [![Pipeline](https://gitlab.com/org.seuffert/panopus/badges/main/pipeline.svg)](https://gitlab.com/org.seuffert/panopus/-/pipelines)
 [![Latest Release](https://gitlab.com/org.seuffert/panopus/-/badges/release.svg)](https://gitlab.com/org.seuffert/panopus/-/releases)
+[![Maven Central](https://img.shields.io/maven-central/v/org.seuffert/panopus)](https://central.sonatype.com/artifact/org.seuffert/panopus)
 
 High-level Java bindings for [libopus](https://opus-codec.org/), built on top of the
 **JDK 25 Panama Foreign Function & Memory (FFM) API**.
@@ -37,9 +38,6 @@ brew install opus
 ---
 
 ## Dependency
-
-> **Note:** panopus is not yet published to Maven Central. This section will be updated
-> once the first release is available.
 
 ```xml
 <!-- Maven -->

@@ -75,6 +75,7 @@ The pipeline is defined in `.gitlab-ci.yml` at the repository root.
 |---|---|---|
 | `build` | Compile + static analysis + test (`./gradlew build`) | MRs, main, tags |
 | `release` | Upload JAR → Generic Package Registry; create GitLab Release | Tags only |
+| `release` | `publish-maven-central` — publish to Maven Central via `publishAndReleaseToMavenCentral` | Tags only (skipped when signing/credentials CI variables are absent) |
 
 **Gradle cache** is keyed on `gradle/libs.versions.toml` and stored in GitLab's CI cache
 (paths: `.gradle-home/caches/`, `.gradle-home/wrapper/`, `.gradle/build-cache/`).
@@ -83,7 +84,18 @@ Do not remove or change the cache key without understanding the implications for
 **Creating a release**: push a tag matching the pattern above. The `build` job runs first;
 if it passes, the `release` job uploads `lib/build/libs/lib-<version>.jar` as
 `panopus-<tag>.jar` to the Generic Package Registry and creates a GitLab Release with a
-download link. No manual steps are needed.
+download link. If the five Maven Central CI variables are set (see below), the
+`publish-maven-central` job also runs automatically to publish to Maven Central.
+
+**Maven Central CI variables** (set as masked variables in GitLab → Settings → CI/CD → Variables):
+
+| Variable | Description |
+|---|---|
+| `ORG_GRADLE_PROJECT_mavenCentralUsername` | Central Portal token username |
+| `ORG_GRADLE_PROJECT_mavenCentralPassword` | Central Portal token password |
+| `ORG_GRADLE_PROJECT_signingInMemoryKeyId` | Last 8 chars of GPG key ID (`40A7E994`) |
+| `ORG_GRADLE_PROJECT_signingInMemoryKeyPassword` | GPG passphrase |
+| `ORG_GRADLE_PROJECT_signingInMemoryKey` | Armored private key (`gpg --export-secret-keys --armor <keyid>`) |
 
 ## Conventions
 

@@ -47,7 +47,9 @@ class OpusRoundTripTest {
             byte[] packet = enc.encode(new short[FRAME_SIZE], FRAME_SIZE);
             short[] pcm = dec.decode(packet, FRAME_SIZE);
             double rms = 0;
-            for (short s : pcm) rms += (double) s * s;
+            for (short s : pcm) {
+                rms += (double) s * s;
+            }
             rms = Math.sqrt(rms / pcm.length);
             // Opus introduces a tiny amount of noise even for silence; RMS must be very
             // small

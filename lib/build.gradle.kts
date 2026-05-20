@@ -5,6 +5,7 @@ import net.ltgt.gradle.errorprone.errorprone
 plugins {
     // Apply the java-library plugin for API and implementation separation.
     `java-library`
+    checkstyle
     alias(libs.plugins.errorprone)
     alias(libs.plugins.spotless)
 }
@@ -33,6 +34,22 @@ configure<SpotlessExtension> {
         // Never reformat jextract-generated bindings
         targetExclude("**/internal/OpusLib.java", "**/internal/OpusLib\$shared.java")
     }
+}
+
+
+// ---------------------------------------------------------------------------
+// Checkstyle (style / code-quality rules)
+// ---------------------------------------------------------------------------
+checkstyle {
+    toolVersion = libs.versions.checkstyle.get()
+    configFile = rootProject.file("config/checkstyle/checkstyle.xml")
+    isIgnoreFailures = false
+}
+
+tasks.withType<Checkstyle>().configureEach {
+    // Skip jextract-generated bindings and module declarations (ANTLR grammar limitation)
+    exclude("**/internal/**")
+    exclude("module-info.java")
 }
 
 

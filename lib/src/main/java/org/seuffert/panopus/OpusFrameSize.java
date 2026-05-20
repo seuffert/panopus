@@ -53,7 +53,9 @@ public enum OpusFrameSize {
      */
     public static OpusFrameSize fromValue(int value) {
         for (OpusFrameSize f : values()) {
-            if (f.value == value) return f;
+            if (f.value == value) {
+                return f;
+            }
         }
         throw new OpusException("Unknown frame size value: " + value, value);
     }

@@ -69,7 +69,9 @@ class OpusFecTest {
             boolean foundLbrr = false;
             for (int f = 0; f < 10 && !foundLbrr; f++) {
                 byte[] pkt = enc.encode(tone, FRAME_SIZE);
-                if (OpusPacket.hasLbrr(pkt)) foundLbrr = true;
+                if (OpusPacket.hasLbrr(pkt)) {
+                    foundLbrr = true;
+                }
             }
             assertTrue(foundLbrr, "Expected at least one packet to carry LBRR/FEC data");
         }

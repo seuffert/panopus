@@ -161,6 +161,45 @@ PMD enforces this via `LocalVariableCouldBeFinal` and `MethodArgumentCouldBeFina
 - Tests require a live `libopus` shared library; they will fail on a machine that does not
   have it installed.
 
+### Test resources
+
+Real audio resources live in `lib/src/test/resources/` and are committed to the repository:
+
+| File | Format | Description |
+|---|---|---|
+| `48khz_16bit_2ch.s16le` | Raw PCM s16le | 3 s stereo reference recording at 48 kHz |
+| `48khz_16bit_1ch.s16le` | Raw PCM s16le | Mono downmix of the reference |
+| `16khz_16bit_1ch.s16le` | Raw PCM s16le | 16 kHz mono (VOIP wideband) |
+| `8khz_16bit_1ch.s16le` | Raw PCM s16le | 8 kHz mono (VOIP narrowband) |
+| `48khz_32bit_float_2ch.f32le` | Raw PCM f32le | 32-bit float stereo at 48 kHz |
+| `48khz_opus_128k_2ch.opus_packets` | Length-prefixed raw Opus | 151 packets encoded by ffmpeg at 128 kbps |
+
+All `.s16le` / `.f32le` files contain exactly 3 seconds (150 × 20 ms frames). The
+`.opus_packets` file has 151 packets: 150 audio frames plus one pre-skip frame from
+Opus's 312-sample algorithmic delay.
+
+**Regenerating test resources** requires `ffmpeg` and Python 3. Run from the repository root:
+
+```bash
+cd lib/src/test/resources
+
+# Regenerate s16le / f32le variants from the WAV reference
+ffmpeg -i 48khz_16bit_2ch.wav -f s16le 48khz_16bit_2ch.s16le
+ffmpeg -i 48khz_16bit_2ch.wav -ac 1 -f s16le 48khz_16bit_1ch.s16le
+ffmpeg -i 48khz_16bit_2ch.wav -ar 16000 -ac 1 -f s16le 16khz_16bit_1ch.s16le
+ffmpeg -i 48khz_16bit_2ch.wav -ar 8000 -ac 1 -f s16le 8khz_16bit_1ch.s16le
+ffmpeg -i 48khz_16bit_2ch.wav -f f32le 48khz_32bit_float_2ch.f32le
+
+# Regenerate the pre-encoded Opus packet resource
+ffmpeg -f s16le -ar 48000 -ac 2 -i 48khz_16bit_2ch.s16le \
+       -c:a libopus -b:a 128k -frame_duration 20 /tmp/ref.ogg
+python3 tools/extract_opus_packets.py /tmp/ref.ogg 48khz_opus_128k_2ch.opus_packets
+```
+
+`tools/extract_opus_packets.py` parses the Ogg container and writes audio packets in a
+simple `[4-byte BE length][packet bytes]` format. If the packet count changes after
+regeneration, update `EXPECTED_PACKET_COUNT` in `OpusExternalPacketsTest`.
+
 ### Regenerating FFM bindings
 Use the bundled `jextract` tool (in `jextract/bin/`) against the installed opus headers:
 

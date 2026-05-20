@@ -62,7 +62,7 @@ class OpusFecTest {
                 tone[i] =
                         (short)
                                 (Short.MAX_VALUE
-                                        / 2
+                                        / 2.0
                                         * Math.sin(2 * Math.PI * 440.0 * i / SAMPLE_RATE));
             }
 
@@ -146,7 +146,7 @@ class OpusFecTest {
                 toneFrame[i] =
                         (short)
                                 (Short.MAX_VALUE
-                                        / 2
+                                        / 2.0
                                         * Math.sin(2 * Math.PI * 440 * i / SAMPLE_RATE));
             }
 

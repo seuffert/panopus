@@ -2,6 +2,7 @@ package org.seuffert.panopus;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
@@ -11,7 +12,9 @@ class OpusExceptionTest {
     @Test
     void messageIncludesErrorCode() {
         var ex = new OpusException("Something went wrong", -1);
-        assertTrue(ex.getMessage().contains("-1"));
+        var msg = ex.getMessage();
+        assertNotNull(msg);
+        assertTrue(msg.contains("-1"));
     }
 
     @Test

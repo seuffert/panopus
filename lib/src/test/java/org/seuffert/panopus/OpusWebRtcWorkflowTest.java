@@ -150,7 +150,7 @@ class OpusWebRtcWorkflowTest {
                 tone[i] =
                         (short)
                                 (Short.MAX_VALUE
-                                        / 4
+                                        / 4.0
                                         * Math.sin(2 * Math.PI * 440 * i / SAMPLE_RATE));
             }
             byte[] pkt = enc.encode(tone, FRAME_SIZE);

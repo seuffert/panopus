@@ -96,6 +96,7 @@ class OpusDecoderTest {
     }
 
     @Test
+    @SuppressWarnings("NullAway") // intentionally passing null to verify rejection
     void decodeNullThrows() {
         try (var dec = new OpusDecoder(SAMPLE_RATE, CHANNELS)) {
             assertThrows(NullPointerException.class, () -> dec.decode(null, FRAME_SIZE));
@@ -103,6 +104,7 @@ class OpusDecoderTest {
     }
 
     @Test
+    @SuppressWarnings("NullAway") // intentionally passing null to verify rejection
     void decodeFloatNullThrows() {
         try (var dec = new OpusDecoder(SAMPLE_RATE, CHANNELS)) {
             assertThrows(NullPointerException.class, () -> dec.decodeFloat(null, FRAME_SIZE));

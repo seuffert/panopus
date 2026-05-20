@@ -33,6 +33,7 @@ public final class OpusDecoder implements AutoCloseable {
     private final int channels;
 
     /** Per-channel soft-clip state; lazily initialised when {@link #softClip} is first called. */
+    @SuppressWarnings("NullAway.Init") // intentionally null until first softClip() call
     private float[] softclipMem;
 
     /**

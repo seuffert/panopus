@@ -29,6 +29,7 @@ class OpusEncoderTest {
     }
 
     @Test
+    @SuppressWarnings("NullAway") // intentionally passing null to verify rejection
     void createEncoderNullApplicationThrows() {
         assertThrows(
                 NullPointerException.class,
@@ -124,6 +125,7 @@ class OpusEncoderTest {
     }
 
     @Test
+    @SuppressWarnings("NullAway") // intentionally passing null to verify rejection
     void encodeNullPcmThrows() {
         try (var enc = new OpusEncoder(SAMPLE_RATE, CHANNELS, OpusApplication.AUDIO)) {
             assertThrows(NullPointerException.class, () -> enc.encode(null, FRAME_SIZE));
@@ -131,6 +133,7 @@ class OpusEncoderTest {
     }
 
     @Test
+    @SuppressWarnings("NullAway") // intentionally passing null to verify rejection
     void encodeFloatNullPcmThrows() {
         try (var enc = new OpusEncoder(SAMPLE_RATE, CHANNELS, OpusApplication.AUDIO)) {
             assertThrows(NullPointerException.class, () -> enc.encodeFloat(null, FRAME_SIZE));

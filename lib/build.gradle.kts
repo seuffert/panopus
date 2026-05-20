@@ -1,8 +1,11 @@
 import com.diffplug.gradle.spotless.SpotlessExtension
+import net.ltgt.gradle.errorprone.CheckSeverity
+import net.ltgt.gradle.errorprone.errorprone
 
 plugins {
     // Apply the java-library plugin for API and implementation separation.
     `java-library`
+    alias(libs.plugins.errorprone)
     alias(libs.plugins.spotless)
 }
 
@@ -15,6 +18,8 @@ repositories {
 }
 
 dependencies {
+    errorprone(libs.errorprone.core)
+    errorprone(libs.nullaway)
 }
 
 // ---------------------------------------------------------------------------
@@ -33,6 +38,16 @@ configure<SpotlessExtension> {
 
 tasks.withType<JavaCompile>().configureEach {
     options.compilerArgs.add("-Werror")
+    // Error Prone + NullAway
+    options.errorprone {
+        // NullAway: null-safety violations are errors
+        check("NullAway", CheckSeverity.ERROR)
+        option("NullAway:AnnotatedPackages", "org.seuffert.panopus")
+        // Skip jextract-generated bindings — no null annotations there
+        excludedPaths.set(".*/org/seuffert/panopus/internal/.*")
+        // byte[][] record component is an intentional public API choice
+        check("ArrayRecordComponent", CheckSeverity.OFF)
+    }
 }
 
 tasks.withType<Javadoc> {

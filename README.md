@@ -36,6 +36,38 @@ sudo dnf install opus
 brew install opus
 ```
 
+### Custom library path
+
+panopus loads `libopus` via the Panama FFM `SymbolLookup.libraryLookup()` call, which
+delegates directly to the OS dynamic linker (`dlopen` on Linux/macOS). The JVM flag
+`-Djava.library.path` has **no effect** here — it only applies to `System.loadLibrary()`.
+
+To use a custom or newer build of `libopus` instead of the system-installed one, use
+OS-level mechanisms before launching the JVM.
+
+**Linux**
+
+```bash
+# Prepend the directory that contains your custom libopus.so
+LD_LIBRARY_PATH=/opt/myapp/lib:$LD_LIBRARY_PATH java \
+    --enable-native-access=org.seuffert.panopus -jar myapp.jar
+
+# Or preload the exact file — takes precedence even over the linker cache
+LD_PRELOAD=/opt/myapp/lib/libopus.so java \
+    --enable-native-access=org.seuffert.panopus -jar myapp.jar
+```
+
+**macOS**
+
+```bash
+DYLD_LIBRARY_PATH=/opt/myapp/lib:$DYLD_LIBRARY_PATH java \
+    --enable-native-access=org.seuffert.panopus -jar myapp.jar
+```
+
+> **Note (macOS):** `DYLD_LIBRARY_PATH` is silently ignored for processes protected by
+> System Integrity Protection (SIP). If that is a concern, place the library in a
+> standard location such as `/usr/local/lib`.
+
 ---
 
 ## Dependency

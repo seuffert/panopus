@@ -6,6 +6,8 @@ versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.4.0] — 2026-05-21
+
 ### Added
 - Zero-copy `ByteBuffer` overloads on `OpusEncoder` and `OpusDecoder`:
   `encode(ByteBuffer, int, ByteBuffer)`, `encodeFloat(ByteBuffer, int, ByteBuffer)`,
@@ -88,7 +90,8 @@ versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Full static analysis pipeline: Spotless, Error Prone + NullAway, Checkstyle, SpotBugs, PMD.
 - GitLab CI/CD pipeline with build, test, and release stages.
 
-[Unreleased]: https://gitlab.com/org.seuffert/panopus/-/compare/v0.3.2...HEAD
+[Unreleased]: https://gitlab.com/org.seuffert/panopus/-/compare/v0.4.0...HEAD
+[0.4.0]: https://gitlab.com/org.seuffert/panopus/-/compare/v0.3.2...v0.4.0
 [0.3.2]: https://gitlab.com/org.seuffert/panopus/-/compare/v0.3.1...v0.3.2
 [0.3.1]: https://gitlab.com/org.seuffert/panopus/-/compare/v0.3.0...v0.3.1
 [0.3.0]: https://gitlab.com/org.seuffert/panopus/-/compare/v0.2.0...v0.3.0

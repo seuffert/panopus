@@ -107,14 +107,17 @@ download link. If the five Maven Central CI variables are set (see below), the
   - Per-call temporary native allocations: open `Arena.ofConfined()` with try-with-resources
     inside the method body.
   - Long-lived native buffers that span multiple calls: store the `Arena` as a `private final`
-    field and close it in `close()`.
-  - Never use `Arena.global()` or `Arena.ofShared()` in library code.
-  - **Thread-confinement consequence**: `Arena.ofConfined()` binds all allocated
-    `MemorySegment`s to the creating thread. An instance of `OpusEncoder`,
-    `OpusDecoder`, or `OpusRepacketizer` must therefore be created, used, and closed
-    by the **same thread**. Multiple instances can safely run in parallel on different
-    threads; sharing a single instance across threads is not supported and will cause
-    `WrongThreadException` at runtime.
+    field and close it in `close()`. Use `Arena.ofShared()` for these long-lived arenas so
+    that the instance can be created, used, and closed on different threads (the common
+    pattern in real-time streaming pipelines).
+  - Never use `Arena.global()` in library code.
+  - Never use `Arena.ofShared()` for per-call allocations — use `Arena.ofConfined()` there.
+  - **Thread-safety consequence**: `Arena.ofShared()` removes thread affinity from the
+    long-lived native buffers, so create/use/close may happen on different threads. However,
+    libopus state is **not** concurrently thread-safe: calling two methods simultaneously from
+    separate threads on the same instance will silently corrupt encoder/decoder state. External
+    serialization (e.g. a single-thread executor or `synchronized` block) is required if the
+    same instance is shared across threads that may call it concurrently.
 
 ### Static analysis
 

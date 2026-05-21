@@ -19,6 +19,11 @@ import org.seuffert.panopus.internal.OpusLib;
  *
  * <p>When a packet is lost, call {@link #decodePLC} instead of {@link #decode} to generate
  * concealment audio. The maximum safe frame size is 5760 samples (120 ms at 48 kHz).
+ *
+ * <p><b>Thread safety:</b> create, use, and close may happen on different threads provided calls
+ * are not concurrent — i.e. each method call must complete before the next begins. Invoking any two
+ * methods simultaneously from separate threads is not safe: libopus decoder state is inherently
+ * single-threaded, and concurrent calls will silently corrupt it.
  */
 public final class OpusDecoder implements AutoCloseable {
 
@@ -63,7 +68,7 @@ public final class OpusDecoder implements AutoCloseable {
                 throw new OpusException(Opus.strerror(err), err);
             }
         }
-        this.arena = Arena.ofConfined();
+        this.arena = Arena.ofShared();
         this.nativePcmShortBuf =
                 this.arena.allocate((long) MAX_PCM_FRAME_SAMPLES * channels * Short.BYTES);
         this.nativePcmFloatBuf =

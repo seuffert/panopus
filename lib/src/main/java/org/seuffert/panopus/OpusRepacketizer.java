@@ -40,6 +40,11 @@ import org.seuffert.panopus.internal.OpusLib;
  * channel count, and codec mode. The maximum number of frames that can be accumulated before
  * calling {@link #out()} or {@link #outRange} is 48. Call {@link #reset()} between groups of frames
  * that should not be merged.
+ *
+ * <p><b>Thread safety:</b> create, use, and close may happen on different threads provided calls
+ * are not concurrent — i.e. each method call must complete before the next begins. Invoking any two
+ * methods simultaneously from separate threads is not safe: libopus repacketizer state is
+ * inherently single-threaded, and concurrent calls will silently corrupt it.
  */
 public final class OpusRepacketizer implements AutoCloseable {
 
@@ -54,7 +59,7 @@ public final class OpusRepacketizer implements AutoCloseable {
     /** Creates a new repacketizer. */
     public OpusRepacketizer() {
         this.rp = OpusLib.opus_repacketizer_create();
-        this.arena = Arena.ofConfined();
+        this.arena = Arena.ofShared();
         this.packetSlab = arena.allocate((long) MAX_CAT_FRAMES * OpusEncoder.MAX_PACKET_BYTES);
         this.outputBuf = arena.allocate(OpusEncoder.MAX_PACKET_BYTES);
     }

@@ -20,6 +20,11 @@ import org.seuffert.panopus.internal.OpusLib;
  *
  * <p>Frame size must be one of: 120, 240, 480, 960, 1920, 2880 samples (at 48 kHz: 2.5 / 5 / 10 /
  * 20 / 40 / 60 ms). The {@code pcm} array must have {@code frameSize * channels} elements.
+ *
+ * <p><b>Thread safety:</b> create, use, and close may happen on different threads provided calls
+ * are not concurrent — i.e. each method call must complete before the next begins. Invoking any two
+ * methods simultaneously from separate threads is not safe: libopus encoder state is inherently
+ * single-threaded, and concurrent calls will silently corrupt it.
  */
 public final class OpusEncoder implements AutoCloseable {
 
@@ -75,7 +80,7 @@ public final class OpusEncoder implements AutoCloseable {
                 throw new OpusException(Opus.strerror(err), err);
             }
         }
-        this.arena = Arena.ofConfined();
+        this.arena = Arena.ofShared();
         this.nativePacketBuf = this.arena.allocate(MAX_PACKET_BYTES);
         this.nativePcmShortBuf =
                 this.arena.allocate((long) MAX_ENCODE_FRAME_SAMPLES * channels * Short.BYTES);

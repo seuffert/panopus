@@ -3,6 +3,7 @@ package org.seuffert.panopus;
 import java.lang.foreign.Arena;
 import java.lang.foreign.MemorySegment;
 import java.lang.foreign.ValueLayout;
+import java.nio.ByteBuffer;
 import java.util.Objects;
 import org.seuffert.panopus.internal.OpusLib;
 
@@ -130,6 +131,70 @@ public final class OpusEncoder implements AutoCloseable {
             throw new OpusException(Opus.strerror(written), written);
         }
         return nativePacketBuf.asSlice(0, written).toArray(ValueLayout.JAVA_BYTE);
+    }
+
+    /**
+     * Zero-copy variant of {@link #encode(short[], int)}: encodes directly from and into
+     * caller-supplied direct {@link ByteBuffer}s without copying through intermediate heap arrays.
+     *
+     * <p>Both buffers must be direct (allocated with {@link ByteBuffer#allocateDirect}). PCM
+     * samples are read from {@code pcmIn}'s current position; the encoded packet is written into
+     * {@code packetOut} starting at its current position. Neither buffer's position is advanced by
+     * this call.
+     *
+     * <p>Allocate {@code packetOut} with at least {@link #MAX_PACKET_BYTES} bytes of remaining
+     * capacity.
+     *
+     * @param pcmIn direct {@code ByteBuffer} containing interleaved signed 16-bit PCM samples
+     *     ({@code frameSize * channels * 2} bytes)
+     * @param frameSize number of samples per channel
+     * @param packetOut direct {@code ByteBuffer} to write the encoded Opus packet into
+     * @return number of bytes written to {@code packetOut}
+     * @throws OpusException if encoding fails
+     * @throws NullPointerException if {@code pcmIn} or {@code packetOut} is null
+     * @throws IllegalArgumentException if either buffer is not direct
+     */
+    public int encode(final ByteBuffer pcmIn, final int frameSize, final ByteBuffer packetOut) {
+        final MemorySegment inSeg = requireDirectBuffer(pcmIn, "pcmIn");
+        final MemorySegment outSeg = requireDirectBuffer(packetOut, "packetOut");
+        final int written =
+                OpusLib.opus_encode(encoder, inSeg, frameSize, outSeg, MAX_PACKET_BYTES);
+        if (written < 0) {
+            throw new OpusException(Opus.strerror(written), written);
+        }
+        return written;
+    }
+
+    /**
+     * Zero-copy variant of {@link #encodeFloat(float[], int)}: encodes directly from and into
+     * caller-supplied direct {@link ByteBuffer}s without copying through intermediate heap arrays.
+     *
+     * <p>Both buffers must be direct. Float PCM samples are read from {@code pcmIn}'s current
+     * position; the encoded packet is written into {@code packetOut} starting at its current
+     * position. Neither buffer's position is advanced by this call.
+     *
+     * <p>Allocate {@code packetOut} with at least {@link #MAX_PACKET_BYTES} bytes of remaining
+     * capacity.
+     *
+     * @param pcmIn direct {@code ByteBuffer} containing interleaved float PCM samples in [-1.0,
+     *     1.0] ({@code frameSize * channels * 4} bytes)
+     * @param frameSize number of samples per channel
+     * @param packetOut direct {@code ByteBuffer} to write the encoded Opus packet into
+     * @return number of bytes written to {@code packetOut}
+     * @throws OpusException if encoding fails
+     * @throws NullPointerException if {@code pcmIn} or {@code packetOut} is null
+     * @throws IllegalArgumentException if either buffer is not direct
+     */
+    public int encodeFloat(
+            final ByteBuffer pcmIn, final int frameSize, final ByteBuffer packetOut) {
+        final MemorySegment inSeg = requireDirectBuffer(pcmIn, "pcmIn");
+        final MemorySegment outSeg = requireDirectBuffer(packetOut, "packetOut");
+        final int written =
+                OpusLib.opus_encode_float(encoder, inSeg, frameSize, outSeg, MAX_PACKET_BYTES);
+        if (written < 0) {
+            throw new OpusException(Opus.strerror(written), written);
+        }
+        return written;
     }
 
     // -------------------------------------------------------------------------
@@ -537,5 +602,13 @@ public final class OpusEncoder implements AutoCloseable {
         if (err < 0) {
             throw new OpusException(Opus.strerror(err), err);
         }
+    }
+
+    private static MemorySegment requireDirectBuffer(final ByteBuffer buf, final String name) {
+        Objects.requireNonNull(buf, name + " must not be null");
+        if (!buf.isDirect()) {
+            throw new IllegalArgumentException(name + " must be a direct ByteBuffer");
+        }
+        return MemorySegment.ofBuffer(buf);
     }
 }

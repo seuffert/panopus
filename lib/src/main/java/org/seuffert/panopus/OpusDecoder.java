@@ -3,6 +3,7 @@ package org.seuffert.panopus;
 import java.lang.foreign.Arena;
 import java.lang.foreign.MemorySegment;
 import java.lang.foreign.ValueLayout;
+import java.nio.ByteBuffer;
 import java.util.Objects;
 import org.seuffert.panopus.internal.OpusLib;
 
@@ -36,9 +37,12 @@ public final class OpusDecoder implements AutoCloseable {
 
     /**
      * Maximum number of PCM samples per channel that libopus can produce in one decode call (120 ms
-     * at 48 kHz).
+     * at 48 kHz). Use with {@link #getChannels()} to size a direct {@link ByteBuffer} for the
+     * zero-copy decode overloads.
      */
-    private static final int MAX_PCM_FRAME_SAMPLES = 5760;
+    public static final int MAX_PCM_FRAME_SAMPLES = 5760;
+
+    private static final String PCM_OUT = "pcmOut";
 
     private final MemorySegment decoder;
     private final int channels;
@@ -77,6 +81,30 @@ public final class OpusDecoder implements AutoCloseable {
     }
 
     // -------------------------------------------------------------------------
+    // Buffer sizing helpers
+    // -------------------------------------------------------------------------
+
+    /**
+     * Returns the maximum number of bytes a 16-bit PCM output buffer must hold for a single decode
+     * call with this decoder ({@link #MAX_PCM_FRAME_SAMPLES} samples × channels × 2 bytes).
+     *
+     * @return maximum 16-bit PCM output buffer size in bytes
+     */
+    public int getMaxPcmFrameBytes() {
+        return MAX_PCM_FRAME_SAMPLES * channels * Short.BYTES;
+    }
+
+    /**
+     * Returns the maximum number of bytes a float PCM output buffer must hold for a single decode
+     * call with this decoder ({@link #MAX_PCM_FRAME_SAMPLES} samples × channels × 4 bytes).
+     *
+     * @return maximum float PCM output buffer size in bytes
+     */
+    public int getMaxPcmFrameFloatBytes() {
+        return MAX_PCM_FRAME_SAMPLES * channels * Float.BYTES;
+    }
+
+    // -------------------------------------------------------------------------
     // Decode
     // -------------------------------------------------------------------------
 
@@ -102,6 +130,41 @@ public final class OpusDecoder implements AutoCloseable {
         return nativePcmShortBuf
                 .asSlice(0, (long) samples * channels * Short.BYTES)
                 .toArray(ValueLayout.JAVA_SHORT);
+    }
+
+    /**
+     * Zero-copy variant of {@link #decode(byte[], int)}: decodes directly from and into
+     * caller-supplied direct {@link ByteBuffer}s without copying through intermediate heap arrays.
+     *
+     * <p>Both buffers must be direct (allocated with {@link ByteBuffer#allocateDirect}). The packet
+     * data is read from {@code packetIn}'s current position for {@code packetLen} bytes; decoded
+     * PCM is written into {@code pcmOut} starting at its current position. Neither buffer's
+     * position is advanced by this call.
+     *
+     * <p>Allocate {@code pcmOut} with at least {@link #getMaxPcmFrameBytes()} bytes of remaining
+     * capacity.
+     *
+     * @param packetIn direct {@code ByteBuffer} containing the encoded Opus packet
+     * @param packetLen number of packet bytes to read from {@code packetIn}
+     * @param pcmOut direct {@code ByteBuffer} to write interleaved signed 16-bit PCM into
+     * @param maxFrameSize maximum number of samples per channel to decode
+     * @return number of PCM samples decoded per channel
+     * @throws OpusException if decoding fails
+     * @throws NullPointerException if {@code packetIn} or {@code pcmOut} is null
+     * @throws IllegalArgumentException if either buffer is not direct
+     */
+    public int decode(
+            final ByteBuffer packetIn,
+            final int packetLen,
+            final ByteBuffer pcmOut,
+            final int maxFrameSize) {
+        final MemorySegment inSeg = requireDirectBuffer(packetIn, "packetIn");
+        final MemorySegment outSeg = requireDirectBuffer(pcmOut, PCM_OUT);
+        final int samples = OpusLib.opus_decode(decoder, inSeg, packetLen, outSeg, maxFrameSize, 0);
+        if (samples < 0) {
+            throw new OpusException(Opus.strerror(samples), samples);
+        }
+        return samples;
     }
 
     /**
@@ -147,6 +210,42 @@ public final class OpusDecoder implements AutoCloseable {
         return nativePcmFloatBuf
                 .asSlice(0, (long) samples * channels * Float.BYTES)
                 .toArray(ValueLayout.JAVA_FLOAT);
+    }
+
+    /**
+     * Zero-copy variant of {@link #decodeFloat(byte[], int)}: decodes directly from and into
+     * caller-supplied direct {@link ByteBuffer}s without copying through intermediate heap arrays.
+     *
+     * <p>Both buffers must be direct (allocated with {@link ByteBuffer#allocateDirect}). The packet
+     * data is read from {@code packetIn}'s current position for {@code packetLen} bytes; decoded
+     * PCM is written into {@code pcmOut} starting at its current position. Neither buffer's
+     * position is advanced by this call.
+     *
+     * <p>Allocate {@code pcmOut} with at least {@link #getMaxPcmFrameFloatBytes()} bytes of
+     * remaining capacity.
+     *
+     * @param packetIn direct {@code ByteBuffer} containing the encoded Opus packet
+     * @param packetLen number of packet bytes to read from {@code packetIn}
+     * @param pcmOut direct {@code ByteBuffer} to write interleaved float PCM into
+     * @param maxFrameSize maximum number of samples per channel to decode
+     * @return number of PCM samples decoded per channel
+     * @throws OpusException if decoding fails
+     * @throws NullPointerException if {@code packetIn} or {@code pcmOut} is null
+     * @throws IllegalArgumentException if either buffer is not direct
+     */
+    public int decodeFloat(
+            final ByteBuffer packetIn,
+            final int packetLen,
+            final ByteBuffer pcmOut,
+            final int maxFrameSize) {
+        final MemorySegment inSeg = requireDirectBuffer(packetIn, "packetIn");
+        final MemorySegment outSeg = requireDirectBuffer(pcmOut, PCM_OUT);
+        final int samples =
+                OpusLib.opus_decode_float(decoder, inSeg, packetLen, outSeg, maxFrameSize, 0);
+        if (samples < 0) {
+            throw new OpusException(Opus.strerror(samples), samples);
+        }
+        return samples;
     }
 
     /**
@@ -204,6 +303,37 @@ public final class OpusDecoder implements AutoCloseable {
     }
 
     /**
+     * Zero-copy variant of {@link #decodeWithFec(byte[], int)}: reconstructs a lost frame directly
+     * from and into caller-supplied direct {@link ByteBuffer}s.
+     *
+     * <p>Both buffers must be direct. The packet data is read from {@code nextPacket}'s current
+     * position for {@code packetLen} bytes; reconstructed PCM is written into {@code pcmOut}
+     * starting at its current position. Neither buffer's position is advanced by this call.
+     *
+     * @param nextPacket direct {@code ByteBuffer} containing the packet after the lost one
+     * @param packetLen number of packet bytes to read from {@code nextPacket}
+     * @param pcmOut direct {@code ByteBuffer} to write reconstructed 16-bit PCM into
+     * @param frameSize expected frame size in samples per channel
+     * @return number of PCM samples reconstructed per channel
+     * @throws OpusException if FEC decoding fails
+     * @throws NullPointerException if {@code nextPacket} or {@code pcmOut} is null
+     * @throws IllegalArgumentException if either buffer is not direct
+     */
+    public int decodeWithFec(
+            final ByteBuffer nextPacket,
+            final int packetLen,
+            final ByteBuffer pcmOut,
+            final int frameSize) {
+        final MemorySegment inSeg = requireDirectBuffer(nextPacket, "nextPacket");
+        final MemorySegment outSeg = requireDirectBuffer(pcmOut, PCM_OUT);
+        final int samples = OpusLib.opus_decode(decoder, inSeg, packetLen, outSeg, frameSize, 1);
+        if (samples < 0) {
+            throw new OpusException(Opus.strerror(samples), samples);
+        }
+        return samples;
+    }
+
+    /**
      * Floating-point variant of {@link #decodeWithFec}: reconstructs a lost frame from the FEC data
      * in {@code nextPacket}.
      *
@@ -230,6 +360,38 @@ public final class OpusDecoder implements AutoCloseable {
         return nativePcmFloatBuf
                 .asSlice(0, (long) samples * channels * Float.BYTES)
                 .toArray(ValueLayout.JAVA_FLOAT);
+    }
+
+    /**
+     * Zero-copy floating-point variant of {@link #decodeFloatWithFec(byte[], int)}: reconstructs a
+     * lost frame directly from and into caller-supplied direct {@link ByteBuffer}s.
+     *
+     * <p>Both buffers must be direct. The packet data is read from {@code nextPacket}'s current
+     * position for {@code packetLen} bytes; reconstructed PCM is written into {@code pcmOut}
+     * starting at its current position. Neither buffer's position is advanced by this call.
+     *
+     * @param nextPacket direct {@code ByteBuffer} containing the packet after the lost one
+     * @param packetLen number of packet bytes to read from {@code nextPacket}
+     * @param pcmOut direct {@code ByteBuffer} to write reconstructed float PCM into
+     * @param frameSize expected frame size in samples per channel
+     * @return number of PCM samples reconstructed per channel
+     * @throws OpusException if FEC decoding fails
+     * @throws NullPointerException if {@code nextPacket} or {@code pcmOut} is null
+     * @throws IllegalArgumentException if either buffer is not direct
+     */
+    public int decodeFloatWithFec(
+            final ByteBuffer nextPacket,
+            final int packetLen,
+            final ByteBuffer pcmOut,
+            final int frameSize) {
+        final MemorySegment inSeg = requireDirectBuffer(nextPacket, "nextPacket");
+        final MemorySegment outSeg = requireDirectBuffer(pcmOut, PCM_OUT);
+        final int samples =
+                OpusLib.opus_decode_float(decoder, inSeg, packetLen, outSeg, frameSize, 1);
+        if (samples < 0) {
+            throw new OpusException(Opus.strerror(samples), samples);
+        }
+        return samples;
     }
 
     // -------------------------------------------------------------------------
@@ -437,5 +599,13 @@ public final class OpusDecoder implements AutoCloseable {
         if (err < 0) {
             throw new OpusException(Opus.strerror(err), err);
         }
+    }
+
+    private static MemorySegment requireDirectBuffer(final ByteBuffer buf, final String name) {
+        Objects.requireNonNull(buf, name + " must not be null");
+        if (!buf.isDirect()) {
+            throw new IllegalArgumentException(name + " must be a direct ByteBuffer");
+        }
+        return MemorySegment.ofBuffer(buf);
     }
 }

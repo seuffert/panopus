@@ -51,6 +51,8 @@
         <exclude name="ExcessivePublicCount"/>
         <!-- Allow classes with many fields in data-heavy contexts -->
         <exclude name="TooManyFields"/>
+        <!-- Comprehensive API wrappers for a native library are intentionally large -->
+        <exclude name="GodClass"/>
         <!-- Avoid false positives from FFM-style code -->
         <exclude name="LawOfDemeter"/>
         <exclude name="LoosePackageCoupling"/>

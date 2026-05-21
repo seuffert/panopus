@@ -6,6 +6,27 @@ versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+- Zero-copy `ByteBuffer` overloads on `OpusEncoder` and `OpusDecoder`:
+  `encode(ByteBuffer, int, ByteBuffer)`, `encodeFloat(ByteBuffer, int, ByteBuffer)`,
+  `decode(ByteBuffer, int, ByteBuffer, int)`, `decodeFloat(ByteBuffer, int, ByteBuffer, int)`,
+  `decodeWithFec(ByteBuffer, int, ByteBuffer, int)`, and
+  `decodeFloatWithFec(ByteBuffer, int, ByteBuffer, int)`. Both buffers must be direct; data
+  flows straight from the caller's native memory to libopus and back with no intermediate heap
+  copies. Returns the number of samples decoded (decode variants) or bytes written (encode
+  variants).
+- `OpusDecoder.MAX_PCM_FRAME_SAMPLES` promoted to `public` for use in buffer-sizing
+  calculations outside the library.
+- `OpusDecoder.getMaxPcmFrameBytes()` and `getMaxPcmFrameFloatBytes()` — return the exact
+  maximum output buffer size in bytes for this decoder's channel count.
+
+### Changed
+- `OpusEncoder`, `OpusDecoder`, and `OpusRepacketizer` now use `Arena.ofShared()` for their
+  long-lived native buffers. Create, use, and close may now happen on different threads — the
+  common pattern in real-time streaming pipelines (e.g. init on startup thread, decode on
+  network thread, close on teardown thread). Concurrent calls on the same instance remain
+  unsafe; libopus state is inherently single-threaded.
+
 ## [0.3.2] — 2026-05-21
 
 ### Added

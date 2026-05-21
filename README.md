@@ -121,6 +121,43 @@ Or, if your application is in the unnamed module:
 --enable-native-access=ALL-UNNAMED
 ```
 
+### Zero-copy path (direct `ByteBuffer`)
+
+For high-throughput pipelines where packets already arrive in off-heap memory (NIO
+`SocketChannel`, Netty, etc.) the standard overloads incur two heap copies per
+call (Java array → native and native → Java array). The zero-copy overloads eliminate
+both by working directly with **direct** `ByteBuffer`s:
+
+```java
+// Allocate once
+ByteBuffer packetIn  = ByteBuffer.allocateDirect(OpusEncoder.MAX_PACKET_BYTES);
+ByteBuffer pcmOut    = ByteBuffer.allocateDirect(dec.getMaxPcmFrameBytes());
+
+// Decode loop — zero heap copies
+while (running) {
+    // fill packetIn from network (e.g. channel.read(packetIn))
+    packetIn.flip();
+    int samples = dec.decode(packetIn, packetIn.remaining(), pcmOut, 960);
+    // consume pcmOut[0 .. samples * channels * 2) bytes
+    packetIn.clear();
+    pcmOut.clear();
+}
+```
+
+For encoding:
+
+```java
+ByteBuffer pcmIn    = ByteBuffer.allocateDirect(enc.getChannels() * 960 * Short.BYTES);
+ByteBuffer packetOut = ByteBuffer.allocateDirect(OpusEncoder.MAX_PACKET_BYTES);
+
+// fill pcmIn with interleaved 16-bit PCM samples
+int written = enc.encode(pcmIn, 960, packetOut);
+// send packetOut[0..written) over RTP
+```
+
+Both buffers **must** be direct (`ByteBuffer.allocateDirect`). Passing a heap
+`ByteBuffer` throws `IllegalArgumentException`.
+
 ---
 
 ## Quick start
@@ -242,6 +279,8 @@ byte[] unpadded = OpusPacket.unpad(padded);
 |---|---|
 | `encode(short[], int)` | Encode 16-bit PCM → Opus packet |
 | `encodeFloat(float[], int)` | Encode float PCM → Opus packet |
+| `encode(ByteBuffer, int, ByteBuffer)` | Zero-copy encode; both buffers must be direct; returns bytes written |
+| `encodeFloat(ByteBuffer, int, ByteBuffer)` | Zero-copy float encode; returns bytes written |
 | `setBitrate(int)` / `getBitrate()` | Target bitrate in bps; `BITRATE_AUTO` or `BITRATE_MAX` |
 | `setComplexity(int)` / `getComplexity()` | Encoder complexity 0–10 |
 | `setVbr(boolean)` / `isVbr()` | Variable bitrate |
@@ -263,10 +302,16 @@ byte[] unpadded = OpusPacket.unpad(padded);
 |---|---|
 | `decode(byte[], int)` | Decode Opus packet → 16-bit PCM |
 | `decodeFloat(byte[], int)` | Decode Opus packet → float PCM |
+| `decode(ByteBuffer, int, ByteBuffer, int)` | Zero-copy decode; both buffers must be direct; returns samples per channel |
+| `decodeFloat(ByteBuffer, int, ByteBuffer, int)` | Zero-copy float decode; returns samples per channel |
 | `decodePLC(int)` | Packet Loss Concealment → 16-bit PCM |
 | `decodeFloatPLC(int)` | Packet Loss Concealment → float PCM |
 | `decodeWithFec(byte[], int)` | Recover lost frame from next packet's FEC data → 16-bit |
 | `decodeFloatWithFec(byte[], int)` | Recover lost frame from next packet's FEC data → float |
+| `decodeWithFec(ByteBuffer, int, ByteBuffer, int)` | Zero-copy FEC decode; returns samples per channel |
+| `decodeFloatWithFec(ByteBuffer, int, ByteBuffer, int)` | Zero-copy float FEC decode; returns samples per channel |
+| `getMaxPcmFrameBytes()` | Max 16-bit PCM output buffer size in bytes for this decoder's channel count |
+| `getMaxPcmFrameFloatBytes()` | Max float PCM output buffer size in bytes for this decoder's channel count |
 | `softClip(float[], int)` | Soft-clip float PCM to `[-1.0, 1.0]` |
 | `getNbSamples(byte[])` | Samples per channel in a packet at this decoder's rate |
 | `setGain(int)` / `getGain()` | Output gain in Q8 dB units |
@@ -342,36 +387,33 @@ exported and not part of the public API.
 ## Thread safety
 
 All wrapper classes (`OpusEncoder`, `OpusDecoder`, `OpusRepacketizer`) use
-`Arena.ofConfined()` internally, which binds every native memory segment to the
-thread that created it. This has two practical consequences:
+`Arena.ofShared()` internally, which removes thread affinity from the underlying
+native memory. This means:
 
-1. **Multiple instances in parallel — safe.** Each instance owns its own native
-   resources and internal buffers. As long as each instance is accessed by only one
-   thread at a time, any number of instances can be used concurrently across
-   different threads.
+1. **Create, use, and close may happen on different threads.** The common real-time
+   streaming pattern — init on a startup thread, decode on a network thread, close on
+   a teardown thread — works without any extra coordination:
 
-2. **A single instance must be confined to one thread.** The thread that calls the
-   constructor must be the same thread that calls every method — including `close()`.
-   Passing an instance to a different thread (e.g. handing off to a thread pool) will
-   cause the FFM runtime to throw `WrongThreadException` when that thread touches a
-   native buffer.
+   ```java
+   // Thread 1 — initialization
+   OpusDecoder dec = new OpusDecoder(48000, 2);
 
-The recommended pattern for thread pools and reactive frameworks is to create and
-close each instance within a single task or to store instances in a `ThreadLocal`:
+   // Thread 2 — network / decode loop (after Thread 1 has finished constructing)
+   short[] pcm = dec.decode(packet, 960);
 
-```java
-// Per-task lifecycle (safe)
-executor.submit(() -> {
-    try (OpusDecoder dec = new OpusDecoder(48000, 2)) {
-        short[] pcm = dec.decode(packet, frameSize);
-        // ... process pcm ...
-    }
-});
+   // Thread 3 — teardown (after Thread 2 has stopped using the instance)
+   dec.close();
+   ```
 
-// ThreadLocal lifecycle (safe for long-lived use with a fixed thread pool)
-private static final ThreadLocal<OpusDecoder> DECODER =
-        ThreadLocal.withInitial(() -> new OpusDecoder(48000, 2));
-```
+2. **Concurrent calls on the same instance are not safe.** libopus encoder/decoder
+   state is inherently single-threaded. Two threads calling methods on the same instance
+   simultaneously will silently corrupt internal state. External serialization — a
+   `synchronized` block, a `ReentrantLock`, or a single-thread executor — is required
+   if the instance is shared across threads that may call it concurrently.
+
+3. **Multiple instances in parallel — safe.** Each instance owns its own native
+   resources. Any number of instances may be used concurrently on different threads
+   without coordination.
 
 ---
 

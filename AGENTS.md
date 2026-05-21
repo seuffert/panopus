@@ -156,7 +156,12 @@ PMD enforces this via `LocalVariableCouldBeFinal` and `MethodArgumentCouldBeFina
 - Concrete wrapper and utility classes must be `final`. The only intended exception is
   `OpusException`, which is left non-final so callers can subclass it.
 - Use `record` for immutable value types in the public API (e.g. `ParsedPacket`).
-- Expose `short[]` / `float[]` PCM arrays, not `MemorySegment`, in the public API.
+- Expose `short[]` / `float[]` PCM arrays, not `MemorySegment`, in the public API for the
+  standard (copying) overloads.
+- Zero-copy overloads accepting direct `ByteBuffer` are allowed as additional overloads
+  on `OpusEncoder` and `OpusDecoder`. Both buffers must be direct; validate with
+  `buf.isDirect()` and throw `IllegalArgumentException` if not. These overloads return `int`
+  (samples decoded or bytes written) rather than an array.
 - Throw `OpusException` (never raw error codes) for libopus failures.
 - Validate all reference parameters with `Objects.requireNonNull` at the start of every
   public method, and document the check with `@throws NullPointerException` in Javadoc.

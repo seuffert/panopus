@@ -33,7 +33,7 @@ configure<SpotlessExtension> {
     java {
         // google-java-format AOSP style: 4-space indent, 100-char line limit
         // Version pinned explicitly for JDK 25 compatibility
-        googleJavaFormat("1.27.0").aosp()
+        googleJavaFormat("2.0.0").aosp()
         // Never reformat jextract-generated bindings
         targetExclude("**/internal/OpusLib.java", "**/internal/OpusLib\$shared.java")
     }
@@ -90,8 +90,13 @@ tasks.withType<Pmd>().configureEach {
     // Skip jextract-generated bindings and module declarations
     exclude("**/internal/**")
     exclude("module-info.java")
+    // Put the toolchain's jrt-fs.jar on PMD's auxclasspath so it does not warn about guessing it
+    val toolchainJrtFs =
+        javaToolchains.launcherFor(java.toolchain).map {
+            it.metadata.installationPath.file("lib/jrt-fs.jar")
+        }
+    classpath = classpath?.plus(files(toolchainJrtFs)) ?: files(toolchainJrtFs)
 }
-
 
 tasks.withType<JavaCompile>().configureEach {
     options.compilerArgs.add("-Werror")

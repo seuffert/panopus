@@ -62,6 +62,8 @@ public final class OpusDecoder implements AutoCloseable {
      * @param channels number of channels (1 = mono, 2 = stereo)
      * @throws OpusException if libopus rejects the parameters
      */
+    // The shared arena is a long-lived field closed in close().
+    @SuppressWarnings("MustBeClosed")
     public OpusDecoder(final int sampleRate, final int channels) {
         this.channels = channels;
         try (Arena arena = Arena.ofConfined()) {

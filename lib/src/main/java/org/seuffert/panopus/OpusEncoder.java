@@ -67,6 +67,8 @@ public final class OpusEncoder implements AutoCloseable {
      * @throws OpusException if libopus rejects the parameters
      * @throws NullPointerException if {@code application} is null
      */
+    // The shared arena is a long-lived field closed in close().
+    @SuppressWarnings("MustBeClosed")
     public OpusEncoder(
             final int sampleRate, final int channels, final OpusApplication application) {
         Objects.requireNonNull(application, "application must not be null");

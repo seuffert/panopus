@@ -57,6 +57,8 @@ public final class OpusRepacketizer implements AutoCloseable {
     private final MemorySegment outputBuf;
 
     /** Creates a new repacketizer. */
+    // The shared arena is a long-lived field closed in close().
+    @SuppressWarnings("MustBeClosed")
     public OpusRepacketizer() {
         this.rp = OpusLib.opus_repacketizer_create();
         this.arena = Arena.ofShared();

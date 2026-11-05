@@ -69,6 +69,8 @@
         <exclude name="ShortVariable"/>
         <exclude name="ShortClassName"/>
         <exclude name="ShortMethodName"/>
+        <!-- C-style rule (new in PMD 7.2x); declaring locals where first used is idiomatic Java -->
+        <exclude name="LocalVariableDeclarationShouldBeAtStartOfBlock"/>
         <!-- Standard Java convention, not enforced here -->
         <exclude name="CommentDefaultAccessModifier"/>
         <!-- package-private test classes are idiomatic JUnit Jupiter -->

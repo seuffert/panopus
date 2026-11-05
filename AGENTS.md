@@ -318,6 +318,11 @@ To bump the project version (e.g. to `vX.Y.Z`):
 7. **Commit** — `git add -A && git commit -m "bumping version to vX.Y.Z"`.
 8. **Tag** (triggers CI release) — `git tag vX.Y.Z && git push --follow-tags`.
 
+## Commits
+
+Never add a `Co-authored-by: Copilot` trailer (or any similar co-author/attribution line) to
+commit messages. Keep commit messages short and compact.
+
 ## What not to change
 
 | Item | Reason |
